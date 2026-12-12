@@ -1,0 +1,85 @@
+# Dúvidas e erros frequentes
+
+<!-- Nota para quem edita: este texto é a fonte única. O programa mostra a mesma coisa na página "Dúvidas
+frequentes" e ele será usado no site. Comentários como este não aparecem em nenhum dos dois. -->
+
+## Antes de enviar qualquer coisa
+
+**O que eu preciso fazer no PS3 toda vez que ligo?**
+Ative o HEN e espere o aviso do webMAN aparecer na tela. Sem esse aviso o webMAN não está carregado e o
+programa não consegue falar com o console. Isso vale a cada vez que o PS3 é ligado.
+
+**O PS3 não aparece na busca. O que faço?**
+Confira, nesta ordem: o HEN está ativado e o aviso do webMAN apareceu; o PS3 e o computador estão ligados
+no mesmo roteador; o PS3 não está numa rede de convidados. Se nada ajudar, digite o endereço do PS3 à mão
+(no console: Configurações > Configurações de Rede > Configurações e Status da Conexão).
+
+**O PS3 abre sozinho a página de configuração do webMAN (`setup.ps3`) e às vezes trava. É o programa?**
+Não é o PS3 Kit: ele nunca pede essa página. Quem abre é o menu de jogos do webMAN (a opção "sMAN GUI"),
+chamado quando alguém aperta START sozinho ou L2 + R2 juntos no menu do PS3. O controle largado sobre a
+mesa costuma apertar L2 e R2 com o próprio peso. Com a lista de jogos vazia, como num console recém-formatado,
+esse menu manda atualizar a lista e abre a configuração no navegador do PS3; se isso se repete, o console
+pode travar. Para resolver, desmarque "sMAN GUI" na configuração do webMAN e salve, ou apoie o controle
+sem peso nos gatilhos.
+
+## Rede
+
+**O PS3 está no Wi-Fi e o envio demora demais. É normal?**
+É. O Wi-Fi do PS3 é lento, às vezes menos de 3 MB/s. Prefira ligar o PS3 por cabo de rede. Com cabo, um
+jogo de 10 GB costuma levar de 10 a 15 minutos.
+
+**Meu computador está no Wi-Fi e o PS3 no cabo. Funciona?**
+Funciona. O jeito de o computador se ligar não importa, desde que ele esteja no mesmo roteador que o PS3.
+O que pesa na velocidade é a ligação do PS3.
+
+**O programa diz que o PS3 está em outra rede.**
+O endereço digitado pertence a uma rede diferente da do computador. Confira se os dois estão no mesmo
+roteador e se o endereço do PS3 não mudou.
+
+**O PS3 não responde nem ao ping, mesmo ligado.**
+Rede de convidados e a opção "isolamento de clientes" (ou "isolamento de AP") do roteador escondem os
+aparelhos uns dos outros. Ligue o computador e o PS3 na rede principal e desative o isolamento.
+
+**O endereço do PS3 muda de vez em quando.**
+O roteador pode dar um endereço novo ao console. Para resolver de vez, fixe o endereço do PS3 no
+roteador (reserva de DHCP, em geral na tela "DHCP" ou "LAN" do roteador).
+
+**O PS3 responde mas o envio por FTP falha.**
+Algum programa de segurança ou firewall do computador, ou o próprio webMAN, está bloqueando a porta do
+FTP. Libere o PS3 Kit no firewall do Windows quando ele pedir. Se o webMAN estiver com limite de
+endereços ou modo ADMIN, veja a pergunta sobre segurança abaixo.
+
+## Envio e instalação
+
+**Posso instalar a partir de um pendrive ligado no PS3?**
+Não use. O programa envia para o disco interno do PS3, que é muito mais rápido e confiável.
+
+**Quanto espaço livre eu preciso?**
+O dobro do tamanho do item. O arquivo enviado e o jogo instalado existem juntos até o fim da instalação.
+Ao terminar, o PS3 apaga sozinho o arquivo de um jogo grande; o de um pacote pequeno o programa apaga
+quando consegue confirmar a instalação. O programa avisa quando o espaço não basta.
+
+**O que acontece com um jogo que foi pulado?**
+O programa pula o que não cabe no disco do PS3 ou que já foi enviado antes. Ele mostra o motivo na lista.
+Libere espaço (apague jogos que você não usa mais) e envie de novo só o item pulado.
+
+**O PS3 não instalou sozinho (`install.ps3` falhou).**
+Isso depende da versão do webMAN e pode falhar. Nesse caso o arquivo já está no PS3, e você instala à mão:
+no menu do console, vá em Jogo > Package Manager > Install Package Files > Standard e escolha o arquivo.
+
+**Marquei o modo rede instável e um arquivo grande foi por FTP mesmo assim. Por quê?**
+Nesse modo é o PS3 que busca o arquivo no computador, e o baixador do PS3 não aceita arquivo com mais de 4 GB.
+Para não travar o console, o programa manda esses arquivos por FTP, que retoma do ponto em que parou se a rede cair.
+
+**No modo rede instável o envio parou e não volta. O que faço?**
+Olhe a TV: quando um download falha, o PS3 pode deixar um aviso aberto que segura os pedidos seguintes. Feche o
+aviso e tente de novo. Se não resolver, reinicie o PS3 e ative o HEN outra vez.
+
+**O programa mexe em arquivos que não são dele?**
+Nunca troca um arquivo que já existe no PS3 (ele renomeia o novo) e só apaga o que ele mesmo enviou.
+
+## Segurança
+
+**Como deixar o webMAN mais seguro?**
+Ative o modo ADMIN do webMAN, ou limite o acesso ao endereço do seu computador, nas configurações do
+webMAN. Assim, outros aparelhos da sua rede não mexem no console. Se você ligar isso e o programa deixar de achar o PS3, confira essa configuração.

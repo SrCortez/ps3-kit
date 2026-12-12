@@ -1,0 +1,65 @@
+<UserControl x:Class="PS3Kit.App.Views.ToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="clr-namespace:PS3Kit.App">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="24,20,24,24" MaxWidth="900" HorizontalAlignment="Stretch">
+            <DockPanel Margin="0,0,0,12">
+                <Button DockPanel.Dock="Right" Content="{x:Static app:Strings.Console_Back}" Command="{Binding BackCommand}" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static app:Strings.Tools_Title}" Style="{StaticResource PageTitle}" AutomationProperties.HeadingLevel="Level1" />
+            </DockPanel>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{x:Static app:Strings.Tools_DescribeTitle}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock Text="{x:Static app:Strings.Tools_DescribeNote}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                    <Button Content="{x:Static app:Strings.Tools_DescribeButton}" Command="{Binding DescribeCommand}" HorizontalAlignment="Left" />
+                    <TextBlock Text="{Binding CardTitle, NotifyOnTargetUpdated=True}" TargetUpdated="OnSpoken" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,12,0,4"
+                               Visibility="{Binding CardTitle, Converter={StaticResource NullToCollapsed}}" />
+                    <ItemsControl ItemsSource="{Binding Card}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,0,0,2" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Border Style="{StaticResource WarningBanner}" Margin="0,8,0,0" Visibility="{Binding CardProblem, Converter={StaticResource NullToCollapsed}}">
+                        <TextBlock Text="{Binding CardProblem}" TextWrapping="Wrap" Foreground="{DynamicResource BrushWarning}" />
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{x:Static app:Strings.Tools_ExtractTitle}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock Text="{x:Static app:Strings.Tools_ExtractNote}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="{x:Static app:Strings.Tools_ExtractButton}" Command="{Binding ExtractCommand}" Margin="0,0,8,0" />
+                        <Button Content="{x:Static app:Strings.Tools_ExtractCancel}" Command="{Binding CancelExtractCommand}"
+                                Visibility="{Binding IsExtracting, Converter={StaticResource BoolToVisible}}" />
+                    </StackPanel>
+                    <ProgressBar Minimum="0" Maximum="1" Value="{Binding ExtractProgress, Mode=OneWay}" Height="6" Margin="0,8,0,0"
+                                 AutomationProperties.Name="{x:Static app:Strings.Tools_ExtractTitle}"
+                                 Visibility="{Binding IsExtracting, Converter={StaticResource BoolToVisible}}" />
+                    <TextBlock Text="{Binding ExtractText, NotifyOnTargetUpdated=True}" TargetUpdated="OnSpoken" TextWrapping="Wrap" Margin="0,8,0,0"
+                               AutomationProperties.LiveSetting="Polite"
+                               Visibility="{Binding ExtractText, Converter={StaticResource NullToCollapsed}}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{x:Static app:Strings.Tools_CompareTitle}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock Text="{x:Static app:Strings.Tools_CompareNote}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                    <Button Content="{x:Static app:Strings.Tools_CompareButton}" Command="{Binding CompareCommand}" HorizontalAlignment="Left" />
+                    <ProgressBar Minimum="0" Maximum="1" Value="{Binding Progress, Mode=OneWay}" Height="6" Margin="0,8,0,0"
+                                 AutomationProperties.Name="{x:Static app:Strings.Tools_CompareTitle}"
+                                 Visibility="{Binding IsComparing, Converter={StaticResource BoolToVisible}}" />
+                    <TextBlock Text="{Binding CompareText, NotifyOnTargetUpdated=True}" TargetUpdated="OnSpoken" TextWrapping="Wrap" Margin="0,8,0,0"
+                               AutomationProperties.LiveSetting="Polite"
+                               Visibility="{Binding CompareText, Converter={StaticResource NullToCollapsed}}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

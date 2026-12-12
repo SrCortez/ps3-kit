@@ -1,0 +1,53 @@
+<UserControl x:Class="PS3Kit.App.Views.ProgramsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="clr-namespace:PS3Kit.App"
+             Loaded="OnLoaded">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="24,20,24,24" MaxWidth="900" HorizontalAlignment="Stretch">
+            <DockPanel Margin="0,0,0,8">
+                <Button DockPanel.Dock="Right" Content="{x:Static app:Strings.Console_Back}" Command="{Binding BackCommand}" VerticalAlignment="Center" />
+                <Button DockPanel.Dock="Right" Content="{x:Static app:Strings.Programs_CheckVersions}" Command="{Binding CheckVersionsCommand}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBlock Text="{x:Static app:Strings.Programs_Title}" Style="{StaticResource PageTitle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
+            </DockPanel>
+            <TextBlock Text="{x:Static app:Strings.Programs_Intro}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" />
+            <TextBlock Text="{Binding Status, NotifyOnTargetUpdated=True}" TargetUpdated="OnSpoken" TextWrapping="Wrap" Margin="0,0,0,12"
+                       AutomationProperties.LiveSetting="Polite"
+                       Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}" />
+
+            <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />
+                                <TextBlock Text="{Binding Purpose}" TextWrapping="Wrap" Margin="0,4,0,4" />
+                                <TextBlock Text="{Binding Credit}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSizeSmall}" />
+                                <TextBlock Text="{Binding InstalledText}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSizeSmall}" />
+                                <TextBlock Text="{Binding AvailableText}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSizeSmall}"
+                                           Visibility="{Binding AvailableText, Converter={StaticResource NullToCollapsed}}" />
+                                <TextBlock Text="{Binding PageOnlyNote}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSizeSmall}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                           Visibility="{Binding PageOnlyNote, Converter={StaticResource NullToCollapsed}}" />
+                                <WrapPanel Margin="0,8,0,0">
+                                    <Button Content="{x:Static app:Strings.Programs_Download}" Command="{Binding DownloadCommand}" Margin="0,0,8,4"
+                                            AutomationProperties.HelpText="{Binding Name}"
+                                            Visibility="{Binding CanDownload, Converter={StaticResource BoolToVisible}}" />
+                                    <Button Content="{x:Static app:Strings.Programs_AlreadyHave}" Command="{Binding AlreadyHaveCommand}" Margin="0,0,8,4"
+                                            AutomationProperties.HelpText="{Binding Name}" />
+                                    <Button Content="{x:Static app:Strings.Programs_OpenPage}" Command="{Binding OpenPageCommand}" Margin="0,0,8,4"
+                                            AutomationProperties.HelpText="{Binding Name}" />
+                                </WrapPanel>
+                                <ProgressBar Minimum="0" Maximum="1" Value="{Binding Progress, Mode=OneWay}" Height="6" Margin="0,6,0,0"
+                                             AutomationProperties.Name="{x:Static app:Strings.Programs_Downloading}"
+                                             Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisible}}" />
+                                <TextBlock Text="{Binding Status, NotifyOnTargetUpdated=True}" TargetUpdated="OnSpoken" TextWrapping="Wrap" Margin="0,6,0,0"
+                                           AutomationProperties.LiveSetting="Polite"
+                                           Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

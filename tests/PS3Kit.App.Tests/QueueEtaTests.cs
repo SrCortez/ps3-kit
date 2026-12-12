@@ -1,0 +1,105 @@
+using PS3Kit.App.Progress;
+
+namespace PS3Kit.App.Tests;
+
+public class QueueEtaTests
+{
+    private const long Gb = 1024L * 1024 * 1024;
+    private const long Mb = 1024L * 1024;
+    private TimeSpan _now = TimeSpan.Zero;
+
+    private QueueEta Make(params (long Bytes, bool Installs)[] parts) => new(() => _now, parts);
+
+    /// <summary>Sends part <paramref name="index"/> from <paramref name="from"/> to <paramref name="to"/> at 10 MB/s, one report per second.</summary>
+    private void Send(QueueEta eta, int index, long from, long to)
+    {
+        eta.SendStarted(index);
+        eta.SendProgress(index, from);
+        for (var sent = from; sent < to;)
+        {
+            var step = Math.Min(10 * Mb, to - sent);
+            _now += TimeSpan.FromSeconds((double)step / (10 * Mb));   // a shorter last step keeps the pace exact
+            sent += step;
+            eta.SendProgress(index, sent);
+        }
+    }
+
+    [Fact]
+    public void Remaining_CountsSendOfAllParts_AndInstallOfEach()
+    {
+        var eta = Make((4 * Gb, true), (4 * Gb, true));
+        Send(eta, 0, 0, 1 * Gb);
+
+        // Left: 7 GB at 10 MB/s (716,8 s) plus two installs of 4 GB at the starting figure (215 s per GB).
+        var expected = 7 * 1024 / 10.0 + 2 * 4 * QueueEta.DefaultInstallSecondsPerGb;
+        Assert.Equal(expected, eta.Remaining!.Value.TotalSeconds, 0);
+    }
+
+    [Fact]
+    public void Remaining_UnknownBeforeSpeedIsMeasured()
+    {
+        var eta = Make((4 * Gb, true));
+        eta.SendStarted(0);
+        eta.SendProgress(0, 0);
+        Assert.Null(eta.Remaining);
+    }
+
+    [Fact]
+    public void InstallTime_DoesNotLowerSendSpeed_AndIsLearned()
+    {
+        var eta = Make((4 * Gb, true), (4 * Gb, true));
+        Send(eta, 0, 0, 4 * Gb);
+        eta.InstallStarted(0);
+        _now += TimeSpan.FromSeconds(400);   // this PS3 installs 4 GB in 400 s
+        eta.PartEnded(0);
+
+        eta.SendStarted(1);
+        eta.SendProgress(1, 0);
+        // Left: 4 GB at the same 10 MB/s (409,6 s) plus one install at the measured pace (400 s).
+        Assert.Equal(409.6 + 400, eta.Remaining!.Value.TotalSeconds, 0);
+    }
+
+    [Fact]
+    public void DuringInstall_CountsDown()
+    {
+        var eta = Make((4 * Gb, true));
+        Send(eta, 0, 0, 4 * Gb);
+        eta.InstallStarted(0);
+        var atStart = eta.Remaining!.Value;
+        _now += TimeSpan.FromSeconds(100);
+        Assert.Equal(atStart.TotalSeconds - 100, eta.Remaining!.Value.TotalSeconds, 0);
+
+        _now += TimeSpan.FromHours(1);   // longer than estimated: never negative
+        Assert.Equal(TimeSpan.Zero, eta.Remaining!.Value);
+    }
+
+    [Fact]
+    public void ResumedSend_DoesNotCountWhatWasAlreadyThere()
+    {
+        var eta = Make((4 * Gb, false));
+        Send(eta, 0, 3 * Gb, 3 * Gb + 100 * Mb);   // resumed at 3 GB: 100 MB in 10 s
+
+        // Left: 924 MB at 10 MB/s; a theme or ISO has no install.
+        Assert.Equal(92.4, eta.Remaining!.Value.TotalSeconds, 0);
+    }
+
+    [Fact]
+    public void FailedPart_LeavesTheCount()
+    {
+        var eta = Make((4 * Gb, true), (4 * Gb, true), (1 * Gb, true));
+        Send(eta, 0, 0, 1 * Gb);
+        eta.PartEnded(0);   // failed mid-send
+        eta.PartEnded(1);   // same game: dropped with it
+
+        Assert.Equal(1024 / 10.0 + QueueEta.DefaultInstallSecondsPerGb, eta.Remaining!.Value.TotalSeconds, 0);
+    }
+
+    [Fact]
+    public void SmallPackage_UsesFixedInstallTime()
+    {
+        var eta = Make((100 * Mb, true));
+        Send(eta, 0, 0, 100 * Mb);
+        eta.InstallStarted(0);
+        Assert.Equal(QueueEta.SmallInstall, eta.Remaining!.Value);
+    }
+}

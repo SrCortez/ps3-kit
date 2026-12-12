@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PS3Kit.Core\PS3Kit.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyTitle>PS3 Kit</AssemblyTitle>
+    <Product>PS3 Kit</Product>
+    <NeutralLanguage>pt-BR</NeutralLanguage>
+    <!-- DPI per monitor (PerMonitorV2): without it the screen is stretched and blurred at 125-150%. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <!-- WPF trims the implicit usings (System.IO clashes with System.Windows.Shapes.Path); the App never imports Shapes. -->
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PS3Kit.App.Tests" />
+  </ItemGroup>
+
+  <!-- The license and the FAQ travel inside the program: the About window and the "Dúvidas frequentes" page show the same text. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="PS3Kit.App.LICENSE.txt" />
+    <EmbeddedResource Include="..\..\docs\duvidas-frequentes.md" LogicalName="PS3Kit.App.duvidas-frequentes.md" />
+  </ItemGroup>
+
+  <!-- pt-BR texts shown by the ViewModels; the class is generated at build time (no designer file to keep in sync). -->
+  <ItemGroup>
+    <EmbeddedResource Update="Strings.resx" StronglyTypedLanguage="CSharp" StronglyTypedClassName="Strings"
+                      StronglyTypedNamespace="PS3Kit.App" StronglyTypedFileName="$(IntermediateOutputPath)Strings.Designer.cs"
+                      PublicClass="true" />
+  </ItemGroup>
+
+  <!-- WPF compiles a temporary assembly for the XAML before the normal resource step: generate Strings first. -->
+  <Target Name="GenerateStringsBeforeXaml" BeforeTargets="MarkupCompilePass1" DependsOnTargets="PrepareResourceNames;ResGen" />
+  <ItemGroup Condition="'$(_TargetAssemblyProjectName)' != ''">
+    <Compile Include="$(IntermediateOutputPath)Strings.Designer.cs" />
+  </ItemGroup>
+
+</Project>

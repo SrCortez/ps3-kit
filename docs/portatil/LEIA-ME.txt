@@ -1,0 +1,50 @@
+PS3 KIT - versão de testes
+
+COMO ABRIR
+  Dois cliques em "PS3 Kit.exe". Não precisa instalar nada, nem o .NET.
+  Na primeira vez o Windows pode mostrar "O Windows protegeu o computador" ou "Editor desconhecido", porque o
+  programa não é assinado. Clique em "Mais informações" e em "Executar assim mesmo".
+  Se o Windows perguntar se o programa pode usar a rede, permita em "Redes privadas": é pela rede da sua casa
+  que ele fala com o PS3.
+
+O QUE O PS3 PRECISA TER
+  - PS3 desbloqueado (HEN ou CFW) com o webMAN MOD instalado. O PS3 Kit não instala nenhum dos dois.
+  - A cada vez que ligar o PS3: ative o HEN e espere o aviso do webMAN aparecer na tela.
+  - PS3 e computador no mesmo roteador. Por cabo de rede o envio é bem mais rápido que por Wi-Fi.
+
+COMO USAR
+  1. Clique em "Procurar PS3" (ou digite o endereço do console) e em "Conectar".
+  2. Arraste para a janela os arquivos que você já tem (pacotes .pkg, temas .p3t, imagens .iso) ou use
+     "Adicionar arquivos".
+  3. Clique em "Enviar e instalar" e espere o resumo.
+  Dúvidas e erros comuns: botão "Dúvidas frequentes", no topo da janela.
+
+ONDE O PROGRAMA GUARDA AS COISAS DELE
+  Em %LOCALAPPDATA%\PS3Kit: as configurações, a lista do que foi enviado e os registros de erro (pasta "log").
+  Apagar essa pasta faz o programa esquecer os consoles salvos e o que ele enviou.
+  O programa não se atualiza sozinho e não tem conta nem coleta de dados. Ele só fala com a internet para
+  consultar o GitHub em dois casos: na tela "Console", para dizer se existe webMAN MOD mais novo (dá para
+  desligar ali mesmo), e na tela "Programas", quando você pede para ver ou baixar um programa de PS3.
+
+LICENCAS.txt
+  Avisos de licença do que vem junto com o programa. Se passar a pasta para alguém, mande esse arquivo também.
+
+AVISO LEGAL
+  O PS3 Kit não fornece jogos, firmware nem chaves, e não diz onde consegui-los. Use o programa só com arquivos
+  que você já tem. O autor não apoia a pirataria e não responde pelo uso que cada pessoa faz do programa.
+  O programa é oferecido como está, sem garantia de nenhum tipo.
+
+LICENÇA
+  PS3 Kit, Copyright (C) 2026 SrCortez.
+  O PS3 Kit é software livre, sob a licença GNU GPL versão 3 (arquivo LICENCA-GPL-3.0.txt, nesta pasta).
+  Você pode usar, estudar, modificar e redistribuir; quem redistribuir uma versão modificada tem de manter a mesma
+  licença e oferecer o código-fonte.
+  O código-fonte está em https://github.com/SrCortez/ps3-kit
+
+ACHOU UM ERRO?
+  Avise em https://github.com/SrCortez/ps3-kit/issues. Junte o texto de "Copiar detalhes" da janela de erro e
+  conte o que você estava fazendo.
+
+MARCAS
+  PlayStation e PS3 são marcas da Sony Interactive Entertainment. O PS3 Kit é um projeto independente, sem ligação
+  com a Sony nem com os autores do webMAN MOD e dos outros programas de PS3 que ele ajuda a instalar.
