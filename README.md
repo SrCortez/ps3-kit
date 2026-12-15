@@ -1,7 +1,6 @@
 # PS3 Kit
 
-> **Versão de testes (0.2.0).** Foi testada com um único PS3 (firmware 4.93 com HEN e webMAN MOD 1.47.50). Em outro
-> modelo, outro firmware ou outra versão do webMAN pode se comportar diferente. Se algo der errado, avise.
+> **Versão de testes (0.2.0).** Pode ter falhas. Se algo der errado, avise.
 
 Programa grátis para Windows que envia pela rede de casa, para um PS3 desbloqueado, os arquivos que você já tem
 (pacotes `.pkg`, temas `.p3t`, imagens `.iso`) e manda o console instalar. Conversa com o

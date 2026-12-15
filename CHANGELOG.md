@@ -24,7 +24,7 @@ janela **Sobre** mostra esse número.
 
 ## [0.1.0] — versão de testes
 
-Primeira versão. Testada com um único PS3 (firmware 4.93 com HEN, webMAN MOD 1.47.50).
+Primeira versão.
 
 - **Conectar:** procura o PS3 na rede, aceita endereço digitado, guarda os consoles usados e diz o que conferir quando
   não conecta. FTP com usuário e senha, para quem configurou no webMAN.
