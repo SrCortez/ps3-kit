@@ -280,7 +280,17 @@ public sealed partial class LibraryViewModel : ObservableObject
             return;
         }
         await LoadAsync();
-        Status ??= string.Format(Format.PtBr, Strings.Library_Removed, row.Name);
+        // Packages and themes are not in webMAN's game list; a removed disc image stays there until the list is remade.
+        if (row.Item.Kind is LibraryKind.Package or LibraryKind.Theme)
+        {
+            Status ??= string.Format(Format.PtBr, Strings.Library_Removed, row.Name);
+            return;
+        }
+        Status = string.Format(Format.PtBr, Strings.Library_RefreshingList, row.Name);
+        var done = Strings.Library_Removed;
+        try { await session.Web.RefreshAsync(CancellationToken.None); }
+        catch (WebManUnreachableException) { done = Strings.Library_RemovedNotRefreshed; }
+        if (ReferenceEquals(session, _session)) Status = string.Format(Format.PtBr, done, row.Name);
     }
 
     /// <summary>Asks for the new name (the extension is not the person's to change) and renames the file and its cover.</summary>

@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Net;
-using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace PS3Kit.Core.Programs;
@@ -128,59 +127,8 @@ public sealed class GitHubProgramSource(HttpClient http) : IProgramSource
         // Conferido de novo aqui: quem chama pode ter montado o registro à mão.
         if (!release.Url.AbsoluteUri.StartsWith(release.Program.DownloadPrefix, StringComparison.Ordinal) || release.Size is <= 0 or > MaxBytes)
             throw new DownloadMismatchException("o endereço do arquivo não é da página de versões do autor");
-        Directory.CreateDirectory(folder);
-        var final = Path.Combine(folder, release.FileName);
-        var part = final + ".part";
-        var ok = false;
-        try
-        {
-            using var request = new HttpRequestMessage(HttpMethod.Get, release.Url);
-            request.Headers.UserAgent.ParseAdd("PS3Kit");
-            using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
-            response.EnsureSuccessStatusCode();
-            using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-            long total = 0;
-            await using (var input = await response.Content.ReadAsStreamAsync(ct))
-            await using (var output = new FileStream(part, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 16, useAsync: true))
-            {
-                var buffer = new byte[1 << 16];
-                int read;
-                // Conexão que para de entregar sem fechar: sem isto o download ficaria esperando para sempre.
-                using var idle = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                while (true)
-                {
-                    idle.CancelAfter(IdleTimeout);
-                    try { read = await input.ReadAsync(buffer, idle.Token); }
-                    catch (OperationCanceledException) when (!ct.IsCancellationRequested)
-                    {
-                        throw new IOException("o download parou de receber dados");
-                    }
-                    if (read <= 0) break;
-                    total += read;
-                    // Mais do que o anunciado: para já, sem encher o disco.
-                    if (total > release.Size) throw new DownloadMismatchException("o arquivo é maior do que a página do autor anuncia");
-                    sha.AppendData(buffer, 0, read);
-                    await output.WriteAsync(buffer.AsMemory(0, read), ct);
-                    progress?.Report((double)total / release.Size);
-                }
-            }
-            if (total != release.Size) throw new DownloadMismatchException("o arquivo chegou incompleto");
-            if (!string.Equals(Convert.ToHexStringLower(sha.GetHashAndReset()), release.Sha256, StringComparison.Ordinal))
-                throw new DownloadMismatchException("a soma do arquivo baixado não confere com a publicada pelo autor");
-            File.Move(part, final, overwrite: true);
-            ok = true;
-            return final;
-        }
-        finally
-        {
-            if (!ok) TryDelete(part);
-        }
-    }
-
-    private static void TryDelete(string path)
-    {
-        try { File.Delete(path); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        return await Net.VerifiedDownload.ToFileAsync(http, release.Url, folder, release.FileName, release.Size, release.Sha256, IdleTimeout,
+            progress, ct);
     }
 
     private static bool Flag(JsonElement e, string name) => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.True;

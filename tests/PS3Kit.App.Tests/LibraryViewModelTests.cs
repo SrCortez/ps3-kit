@@ -202,6 +202,41 @@ public sealed class LibraryViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task Remove_DiscImage_UpdatesTheWebManGameList()
+    {
+        var vm = await Loaded();
+
+        await Row(vm, "Nosso.iso").RemoveCommand.ExecuteAsync(null);
+
+        Assert.Equal(1, _net.Web.Refreshes);
+        Assert.Contains("Nosso.iso", vm.Status);
+    }
+
+    [Fact]
+    public async Task Remove_Package_DoesNotTouchTheGameList()
+    {
+        var vm = await Loaded();
+
+        await Row(vm, "parado.pkg").RemoveCommand.ExecuteAsync(null);
+
+        Assert.Equal(["/dev_hdd0/packages/parado.pkg"], _net.Web.Deleted);
+        Assert.Equal(0, _net.Web.Refreshes);
+    }
+
+    [Fact]
+    public async Task Remove_GameListNotUpdated_SaysTheFileWentAnyway()
+    {
+        var vm = await Loaded();
+        _net.Web.RefreshFails = true;
+
+        await Row(vm, "Nosso.iso").RemoveCommand.ExecuteAsync(null);
+
+        Assert.Equal(string.Format(Strings.Library_RemovedNotRefreshed, Row_Name), vm.Status);
+    }
+
+    private const string Row_Name = "Nosso.iso";
+
+    [Fact]
     public async Task Remove_AnswerNo_DeletesNothing()
     {
         _dialogs.Answer = false;

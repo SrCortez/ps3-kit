@@ -1,6 +1,6 @@
 # PS3 Kit
 
-> **Versão de testes (0.1.0).** Foi testada com um único PS3 (firmware 4.93 com HEN e webMAN MOD 1.47.50). Em outro
+> **Versão de testes (0.2.0).** Foi testada com um único PS3 (firmware 4.93 com HEN e webMAN MOD 1.47.50). Em outro
 > modelo, outro firmware ou outra versão do webMAN pode se comportar diferente. Se algo der errado, avise.
 
 Programa grátis para Windows que envia pela rede de casa, para um PS3 desbloqueado, os arquivos que você já tem
@@ -14,7 +14,7 @@ navegador do console.
 
 ## Baixar
 
-Página de versões: <https://github.com/SrCortez/ps3-kit/releases>.
+Página de versões: <https://github.com/SrCortez/ps3-kit/releases>. Site do programa: <https://ps3kit.pages.dev>.
 
 - Windows 10 ou 11, de 64 bits.
 - Nada a instalar: extraia o zip, abra a pasta `PS3 Kit` e dê dois cliques em **PS3 Kit.exe**.
@@ -43,6 +43,8 @@ Página de versões: <https://github.com/SrCortez/ps3-kit/releases>.
 - **Saves:** guarda no computador os saves do console e devolve ao mesmo console e ao mesmo usuário.
 - **Programas:** instala e atualiza programas livres de PS3 (webMAN MOD, lançadores de PS2 e PSP, prepISO e outros),
   baixados só da página de versões do autor de cada um no GitHub, com conferência de tamanho e de soma.
+- **Temas:** mostra os temas de PS3 do catálogo do ThemeLab PS, com prévia, autor e licença; baixa o escolhido, confere
+  tamanho e soma e põe na fila. Tema novo publicado no catálogo aparece na lista sem versão nova do programa.
 - **Ferramentas:** diz o que é um arquivo, extrai uma `.iso` para uma pasta e confere se a cópia que está no PS3 é
   igual à do computador.
 - **Dúvidas frequentes:** as respostas de [docs/duvidas-frequentes.md](docs/duvidas-frequentes.md), dentro do programa.
@@ -51,15 +53,18 @@ Página de versões: <https://github.com/SrCortez/ps3-kit/releases>.
 
 ![A tela Programas, com a lista de programas livres de PS3](docs/imagens/tela-programas.png)
 
+![A tela Temas, com os temas do catálogo do ThemeLab PS](docs/imagens/tela-temas.png)
+
 ## O que ele nunca faz
 
 - Não traz, não baixa e não indica jogo, DLC, atualização de jogo, firmware, chave ou licença. Só lida com arquivos que
   já estão no seu computador.
 - Não desbloqueia o PS3: não instala HEN nem firmware.
 - Não decripta, não reassina e não troca a identificação do console.
-- Não executa neste computador nada do que baixa, e não baixa nada sem você clicar.
-- Não tem conta, anúncio nem coleta de dados, e não se atualiza sozinho. Só fala com a internet para consultar o
-  GitHub: na tela Console (versão nova do webMAN; dá para desligar) e na tela Programas, quando você pede.
+- Não executa neste computador nada do que baixa, e não baixa programa nem tema sem você clicar.
+- Não tem conta, anúncio nem coleta de dados, e não se atualiza sozinho. Só fala com a internet em três lugares: na
+  tela Console, para consultar no GitHub se há webMAN mais novo (dá para desligar); na tela Programas, quando você
+  pede; e na tela Temas, que lê a lista e as prévias do site do ThemeLab PS quando é aberta.
 
 ## Aviso legal
 

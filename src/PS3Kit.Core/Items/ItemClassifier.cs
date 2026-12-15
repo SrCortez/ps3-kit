@@ -161,6 +161,18 @@ public static class ItemClassifier
             }
         }
 
+        // A capa que está ao lado da imagem vai junto mesmo sem ter sido escolhida.
+        var discs = items.Where(i => i.Kind is not (ItemKind.Package or ItemKind.Theme or ItemKind.GameFolder) && i.Part == 1)
+            .Select(i => i.LocalPath).Concat(unknown);
+        foreach (var disc in discs.ToList())
+        {
+            var stem = DiscStem(disc);
+            if (covers.Any(c => string.Equals(Path.GetFileNameWithoutExtension(c.Name), stem, StringComparison.OrdinalIgnoreCase))) continue;
+            var beside = CoverExtensions.Select(e => new FileInfo(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(disc))!, stem + e)))
+                .FirstOrDefault(f => f.Exists);
+            if (beside is not null) covers.Add(beside);
+        }
+
         // Capa: imagem com o mesmo nome de uma imagem de disco da leva vai junto, para a mesma pasta.
         foreach (var cover in covers)
         {

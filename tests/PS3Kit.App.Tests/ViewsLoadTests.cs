@@ -30,6 +30,31 @@ public sealed class ViewsLoadTests : IDisposable
         public void OpenPage(string url) { }
     }
 
+    /// <summary>Two made-up themes, one with everything and one with the least the catalogue allows.</summary>
+    private sealed class SampleThemes : PS3Kit.Core.Themes.IThemeSource
+    {
+        public Task<IReadOnlyList<PS3Kit.Core.Themes.ThemeEntry>> ListAsync(string language, CancellationToken ct) => Task.FromResult<IReadOnlyList<PS3Kit.Core.Themes.ThemeEntry>>(
+        [
+            new("exemplo", "Tema de Exemplo", "Fulano", "CC BY 4.0", "1.1", "Cidade", "Um beco na chuva, com letreiros acesos.", true, false,
+                "Exemplo.p3t", 875_766, new string('a', 64), new Uri("https://temas.example/arquivos/Exemplo.p3t"), new Uri("https://temas.example/amostras/exemplo/ps3.jpg"), new Uri("https://temas.example/tema/exemplo/")),
+            new("simples", "Tema Simples", "", "CC0", null, "", "", false, true,
+                "Simples.p3t", 120_000, new string('b', 64), new Uri("https://temas.example/arquivos/Simples.p3t"), null, null),
+        ]);
+
+        public Task<byte[]?> PreviewAsync(PS3Kit.Core.Themes.ThemeEntry theme, CancellationToken ct)
+        {
+            // A real image, so the screen is laid out with the preview in place.
+            var bitmap = new RenderTargetBitmap(320, 180, 96, 96, PixelFormats.Pbgra32);
+            var encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(bitmap));
+            using var kept = new MemoryStream();
+            encoder.Save(kept);
+            return Task.FromResult<byte[]?>(kept.ToArray());
+        }
+
+        public Task<string> DownloadAsync(PS3Kit.Core.Themes.ThemeEntry theme, string folder, IProgress<double>? progress, CancellationToken ct) => throw new NotSupportedException();
+    }
+
     [Fact]
     public void EveryScreen_BuildsAndLaysOut()
     {
@@ -93,6 +118,12 @@ public sealed class ViewsLoadTests : IDisposable
                 programs.Rows[5].AvailableText = string.Format(Format.PtBr, Strings.Programs_Available, "v2.4.0", "6 MB");
                 Show("programas", new ProgramsView { DataContext = programs });
 
+                var themes = new ThemesViewModel(new NoShell(), new SampleThemes(), Path.GetTempPath(), (_, _) => { });
+                themes.OpenedAsync().GetAwaiter().GetResult();
+                themes.Previews.GetAwaiter().GetResult();
+                themes.Rows[0].Status = string.Format(Format.PtBr, Strings.Themes_Queued, themes.Rows[0].Name);
+                Show("temas", new ThemesView { DataContext = themes });
+
                 var savesNet = new FakeNetwork();
                 savesNet.Web.Dirs = new()
                 {
@@ -131,7 +162,7 @@ public sealed class ViewsLoadTests : IDisposable
 
         Assert.True(failure is null, failure?.ToString());
         Assert.Empty(headerOutside);
-        Assert.Equal(["conectar", "fila", "console", "biblioteca", "programas", "saves", "ferramentas", "resumo"], built);
+        Assert.Equal(["conectar", "fila", "console", "biblioteca", "programas", "temas", "saves", "ferramentas", "resumo"], built);
 
         void Show(string name, UserControl view)
         {

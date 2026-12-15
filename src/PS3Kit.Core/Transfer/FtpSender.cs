@@ -80,7 +80,7 @@ public sealed class FtpSender : ISender
             catch (IOException) when (attempt < MaxAttempts)
             {
                 // Conexão que só estava velha (parada durante uma instalação) não deixa nada pendurado no PS3.
-                if (uploading) { dropped = true; uploading = false; p.Report(new SendProgress(lastSent, total, 0)); }
+                if (uploading) { dropped = true; uploading = false; p.Report(new SendProgress(lastSent, total, 0, Waiting: true)); }
                 await Task.Delay(DelayFor(attempt), ct);
             }
         }

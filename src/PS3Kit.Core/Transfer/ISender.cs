@@ -1,6 +1,7 @@
 namespace PS3Kit.Core.Transfer;
 
-public sealed record SendProgress(long Sent, long Total, double BytesPerSecond);
+/// <param name="Waiting">A conexão caiu no meio do envio e ele espera o PS3 para continuar sozinho.</param>
+public sealed record SendProgress(long Sent, long Total, double BytesPerSecond, bool Waiting = false);
 
 public interface ISender
 {

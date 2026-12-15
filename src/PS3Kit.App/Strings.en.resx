@@ -147,6 +147,8 @@ Remove it from the PS3 anyway?</value></data>
 
 The file is deleted from the console's HDD and goes to no recycle bin. The copy on your computer is not touched.</value></data>
   <data name="Library_Removed" xml:space="preserve"><value>"{0}" was removed from the PS3.</value></data>
+  <data name="Library_RefreshingList" xml:space="preserve"><value>"{0}" was removed from the PS3. Updating webMAN's game list…</value></data>
+  <data name="Library_RemovedNotRefreshed" xml:space="preserve"><value>"{0}" was removed from the PS3, but webMAN's game list was not updated. Update it on the Console screen.</value></data>
   <data name="Library_RemoveFailed" xml:space="preserve"><value>The PS3 did not answer the removal request. Click Read again to see what is left.</value></data>
   <data name="Library_Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Library_Move" xml:space="preserve"><value>Change folder</value></data>
@@ -348,13 +350,19 @@ What is it?</value></data>
   <data name="Ask_BluRay" xml:space="preserve"><value>Blu-ray movie</value></data>
   <data name="Ask_NotSent" xml:space="preserve"><value>kind not recognised and none was chosen; the file was left out of the queue.</value></data>
   <data name="Queue_WarningLine" xml:space="preserve"><value>{0} — warning: {1}</value></data>
-  <data name="Summary_PlayTitle" xml:space="preserve"><value>Start now on the PS3</value></data>
-  <data name="Summary_PlayNote" xml:space="preserve"><value>The PS3 mounts the image and opens the game on the TV, as if you had chosen it in the menu.</value></data>
+  <data name="Summary_ApplyTheme" xml:space="preserve"><value>Apply the theme {0}</value></data>
+  <data name="Summary_ThemeQuestion" xml:space="preserve"><value>Apply the theme "{0}" on the PS3 now?
+
+It replaces the theme in use. To go back, choose another one in Theme Settings, on the PS3.</value></data>
+  <data name="Summary_ThemeDone" xml:space="preserve"><value>Request sent: the PS3 applied the theme.</value></data>
+  <data name="Summary_ThemeFailed" xml:space="preserve"><value>The PS3 did not answer the request to apply the theme.</value></data>
+  <data name="Summary_PlayTitle" xml:space="preserve"><value>Use now on the PS3</value></data>
+  <data name="Summary_PlayNote" xml:space="preserve"><value>Open a game on the TV or apply a theme from here, without going to the console.</value></data>
   <data name="Summary_Play" xml:space="preserve"><value>Start {0}</value></data>
   <data name="Summary_PlayQuestion" xml:space="preserve"><value>Open "{0}" on the TV now?
 
 Whatever is open on the PS3 closes.</value></data>
-  <data name="Summary_PlayDone" xml:space="preserve"><value>Request sent: the PS3 is opening the game.</value></data>
+  <data name="Summary_PlayDone" xml:space="preserve"><value>Request sent to the PS3. Check the TV: the program cannot tell whether the game opened.</value></data>
   <data name="Summary_PlayFailed" xml:space="preserve"><value>The PS3 did not answer the request to open the game.</value></data>
   <data name="Kind_Theme" xml:space="preserve"><value>theme</value></data>
   <data name="Kind_GameFolder" xml:space="preserve"><value>PS3 game in a folder</value></data>
@@ -389,6 +397,7 @@ Whatever is open on the PS3 closes.</value></data>
   <data name="Queue_InstallingTitle" xml:space="preserve"><value>Installing {0}, part {1} (the PS3 works by itself; do not turn it off)</value></data>
   <data name="Queue_InstallingNext" xml:space="preserve"><value>When the PS3 finishes installing, the next item is sent automatically.</value></data>
   <data name="Queue_InstallingLast" xml:space="preserve"><value>Almost there. Wait for the last item to install.</value></data>
+  <data name="Queue_SendWaiting" xml:space="preserve"><value>The connection to the PS3 dropped. The send continues by itself when it answers again; this can take a few minutes.</value></data>
   <data name="Queue_ProgressDetail" xml:space="preserve"><value>{0} of {1}</value></data>
   <data name="Queue_Stopped" xml:space="preserve"><value>Queue stopped. What did not finish stays in the list; the interrupted sending resumes from where it stopped.</value></data>
   <data name="Queue_AlreadyOnPs3" xml:space="preserve"><value>The PS3 already has content with this identifier ({0}). If it is the same file, sending again just reinstalls over it.</value></data>
@@ -434,4 +443,29 @@ Whatever is open on the PS3 closes.</value></data>
   <data name="PartFailure_InstallRefused" xml:space="preserve"><value>the file reached the PS3, but it refused the install request. Try again; if it repeats, install it on the PS3 itself in Package Manager, Install Package Files.</value></data>
   <data name="PartFailure_Stalled" xml:space="preserve"><value>the installation stopped without progress.</value></data>
   <data name="PartFailure_Unexpected" xml:space="preserve"><value>unexpected error while sending. The details are in the error log.</value></data>
+  <data name="Main_Themes" xml:space="preserve"><value>Themes</value></data>
+  <data name="Themes_Title" xml:space="preserve"><value>ThemeLab PS themes</value></data>
+  <data name="Themes_Intro" xml:space="preserve"><value>PS3 themes from the ThemeLab PS catalogue, each with its author and license. The list is read from the ThemeLab PS site when this screen opens, so a new theme published there shows up here by itself. When you click send, PS3 Kit downloads the theme, checks the size and the checksum the catalogue publishes and puts the file in the queue; nothing it downloads is opened on this computer.</value></data>
+  <data name="Themes_Refresh" xml:space="preserve"><value>Refresh the list</value></data>
+  <data name="Themes_Loading" xml:space="preserve"><value>Reading the ThemeLab PS catalogue…</value></data>
+  <data name="Themes_Empty" xml:space="preserve"><value>For now the catalogue has no PS3 theme that PS3 Kit can show.</value></data>
+  <data name="Themes_Offline" xml:space="preserve"><value>No answer from the ThemeLab PS site. Check the computer's internet and click Refresh the list. The rest of the program keeps working.</value></data>
+  <data name="Themes_NotFound" xml:space="preserve"><value>The ThemeLab PS catalogue was not found at the expected address; the site may be down. The rest of the program keeps working.</value></data>
+  <data name="Themes_Unreadable" xml:space="preserve"><value>The ThemeLab PS site answered something that is not the theme catalogue. Try again later.</value></data>
+  <data name="Themes_NewerFormat" xml:space="preserve"><value>The ThemeLab PS catalogue changed format and this version of PS3 Kit cannot read the new one. Download the newest version of PS3 Kit.</value></data>
+  <data name="Themes_NoSource" xml:space="preserve"><value>In demo mode PS3 Kit does not reach the internet, so the list of themes is not loaded.</value></data>
+  <data name="Themes_Credit" xml:space="preserve"><value>Author: {0} — License: {1}</value></data>
+  <data name="Themes_CreditVersion" xml:space="preserve"><value>Author: {0} — License: {1} — Version {2}</value></data>
+  <data name="Themes_Unknown" xml:space="preserve"><value>no information</value></data>
+  <data name="Themes_NotChecked" xml:space="preserve"><value>Not yet checked on a real PS3.</value></data>
+  <data name="Themes_PreviewName" xml:space="preserve"><value>Preview of the theme {0}</value></data>
+  <data name="Themes_Send" xml:space="preserve"><value>Send to the PS3</value></data>
+  <data name="Themes_OpenPage" xml:space="preserve"><value>See on the site</value></data>
+  <data name="Themes_Downloading" xml:space="preserve"><value>Downloading and checking…</value></data>
+  <data name="Themes_Queued" xml:space="preserve"><value>{0} was checked and is in the queue. Click Start on the queue to send it; the summary then shows the button to apply the theme.</value></data>
+  <data name="Themes_Mismatch" xml:space="preserve"><value>Refused: {0}. The downloaded file was deleted. Try again; if it repeats, do not send it and tell ThemeLab PS.</value></data>
+  <data name="Themes_DownloadFailed" xml:space="preserve"><value>The download did not finish (the internet dropped or the folder did not accept the file). Nothing was left half done; try again.</value></data>
+  <data name="Programs_PickOdd" xml:space="preserve"><value>The chosen file ({0}) does not have the name the author publishes {1} under. It may be another program, or the same one renamed. Put it in the queue anyway?</value></data>
+  <data name="Tray_QueueDoneTitle" xml:space="preserve"><value>The send queue finished</value></data>
+  <data name="Tray_QueueDoneText" xml:space="preserve"><value>Done: {0} · Unconfirmed: {1} · Failed: {2} · Skipped: {3}</value></data>
 </root>

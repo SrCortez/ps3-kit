@@ -11,8 +11,14 @@ public sealed partial class MainViewModel : ObservableObject
 
     public MainViewModel(ConnectViewModel connect, QueueViewModel queue, IDialogService dialogs, ConsoleViewModel? console = null,
         LibraryViewModel? library = null, ProgramsViewModel? programs = null,
-        SavesViewModel? saves = null, ToolsViewModel? tools = null)
+        SavesViewModel? saves = null, ToolsViewModel? tools = null, ThemesViewModel? themes = null)
     {
+        Themes = themes;
+        if (themes is not null)
+        {
+            themes.BackRequested += () => Current = Queue!;
+            themes.QueueRequested += () => Current = Queue!;
+        }
         Tools = tools;
         if (tools is not null) tools.BackRequested += () => Current = Queue!;
         Saves = saves;
@@ -100,11 +106,19 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanShowTools))]
     private void ShowTools() => Current = Tools!;
 
+    /// <summary>The "Temas" screen; null in a setup that has none.</summary>
+    public ThemesViewModel? Themes { get; }
+
+    private bool CanShowThemes() => Themes is not null && _connected && !ReferenceEquals(Current, Connect) && !ReferenceEquals(Current, Themes);
+
+    [RelayCommand(CanExecute = nameof(CanShowThemes))]
+    private void ShowThemes() => Current = Themes!;
+
     public ConnectViewModel Connect { get; }
     public QueueViewModel Queue { get; }
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(ChangePs3Command), nameof(ShowConsoleCommand), nameof(ShowLibraryCommand), nameof(ShowProgramsCommand), nameof(ShowSavesCommand), nameof(ShowToolsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ChangePs3Command), nameof(ShowConsoleCommand), nameof(ShowLibraryCommand), nameof(ShowProgramsCommand), nameof(ShowSavesCommand), nameof(ShowToolsCommand), nameof(ShowThemesCommand))]
     public partial object Current { get; private set; }
 
     /// <summary>

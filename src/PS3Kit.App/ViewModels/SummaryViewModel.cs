@@ -35,9 +35,10 @@ public sealed partial class SkippedRow(string question, Action requeue) : Observ
 }
 
 /// <summary>A game that can be opened on the TV right away. <paramref name="play"/> returns what to tell the person (null = they said no).</summary>
-public sealed partial class PlayRow(string title, Func<Task<string?>> play) : ObservableObject
+/// <param name="label">Button text when it is not "Iniciar {title}" (a theme is applied, not started).</param>
+public sealed partial class PlayRow(string title, Func<Task<string?>> play, string? label = null) : ObservableObject
 {
-    public string Text => string.Format(Format.PtBr, Strings.Summary_Play, title);
+    public string Text => label ?? string.Format(Format.PtBr, Strings.Summary_Play, title);
 
     public override string ToString() => Text;
 
@@ -77,6 +78,9 @@ public sealed partial class SummaryViewModel(IReadOnlyList<string> done, IReadOn
 
     public string DoneTitle => string.Format(Format.PtBr, Strings.Summary_DoneTitle, done.Count);
     public string FailedTitle => string.Format(Format.PtBr, Strings.Summary_FailedTitle, failed.Count);
+
+    /// <summary>One line with the counts, for the notice beside the clock.</summary>
+    public string Short => string.Format(Format.PtBr, Strings.Tray_QueueDoneText, done.Count, Unconfirmed.Count, failed.Count, skipped.Count);
 
     /// <summary>The footer says the list was refreshed only when something went in; with nothing done it says so.</summary>
     public string FooterText => HasDone || HasUnconfirmed ? Strings.Summary_RefreshNote : Strings.Summary_NothingDone;

@@ -19,6 +19,8 @@
     <NeutralLanguage>pt-BR</NeutralLanguage>
     <!-- DPI per monitor (PerMonitorV2): without it the screen is stretched and blurred at 125-150%. -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- The same drawing as the site's icon; also what the notification area shows. -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
 
   <!-- WPF trims the implicit usings (System.IO clashes with System.Windows.Shapes.Path); the App never imports Shapes. -->

@@ -5,7 +5,22 @@ janela **Sobre** mostra esse número.
 
 ## [Ainda não lançado]
 
-- Nada ainda.
+## [0.2.0] — versão de testes
+
+- **Ícone:** o programa ganhou ícone, e ele fica também ao lado do relógio do Windows. Um clique ali traz a janela de
+  volta; quando a fila termina com você em outra janela, um aviso diz quantos itens foram concluídos e quantos falharam.
+- **Fila:** tema enviado pela tela Temas aparece com o nome do catálogo, não com o nome do arquivo.
+- **Programas:** "Já baixei, instalar" pergunta antes de pôr na fila um arquivo cujo nome não é o daquele programa.
+- **Dúvidas frequentes:** seção nova com os códigos de erro que o PS3 mostra na TV e a causa mais comum de cada um.
+- **Temas:** tela nova com os temas de PS3 do catálogo do ThemeLab PS (prévia, autor, licença). "Enviar para o PS3"
+  baixa o tema, confere tamanho e soma e põe na fila; o resumo oferece aplicar. A lista vem do site a cada abertura
+  do programa, então tema novo aparece sem versão nova. Temas da PSN não aparecem.
+- Download de programa ou tema tenta de novo uma vez quando a conexão cai antes de o arquivo chegar.
+- "Iniciar agora" não afirma mais que o jogo está abrindo: pede para conferir na TV. O botão não aparece para imagem
+  comum de PS2 em console com HEN, onde ela não abre.
+- O aviso de imagem de PS2 sai da tela quando o jogo sai da fila.
+- Biblioteca: depois de remover uma imagem de disco, a lista de jogos do webMAN é atualizada.
+- A capa de mesmo nome que está ao lado da imagem de disco vai junto, sem precisar ser escolhida.
 
 ## [0.1.0] — versão de testes
 

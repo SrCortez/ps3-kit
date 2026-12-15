@@ -147,6 +147,8 @@ Remover do PS3 mesmo assim?</value></data>
 
 O arquivo é apagado do HD do console e não vai para lixeira nenhuma. A cópia que está no seu computador não é tocada.</value></data>
   <data name="Library_Removed" xml:space="preserve"><value>"{0}" foi removido do PS3.</value></data>
+  <data name="Library_RefreshingList" xml:space="preserve"><value>"{0}" foi removido do PS3. Atualizando a lista de jogos do webMAN…</value></data>
+  <data name="Library_RemovedNotRefreshed" xml:space="preserve"><value>"{0}" foi removido do PS3, mas a lista de jogos do webMAN não foi atualizada. Atualize na tela Console.</value></data>
   <data name="Library_RemoveFailed" xml:space="preserve"><value>O PS3 não respondeu ao pedido de remoção. Clique em Ler de novo para ver o que ficou.</value></data>
   <data name="Library_Rename" xml:space="preserve"><value>Renomear</value></data>
   <data name="Library_Move" xml:space="preserve"><value>Mudar de pasta</value></data>
@@ -348,13 +350,19 @@ O que ela é?</value></data>
   <data name="Ask_BluRay" xml:space="preserve"><value>Filme em Blu-ray</value></data>
   <data name="Ask_NotSent" xml:space="preserve"><value>tipo não reconhecido e nenhum foi escolhido; o arquivo ficou fora da fila.</value></data>
   <data name="Queue_WarningLine" xml:space="preserve"><value>{0} — aviso: {1}</value></data>
-  <data name="Summary_PlayTitle" xml:space="preserve"><value>Iniciar agora no PS3</value></data>
-  <data name="Summary_PlayNote" xml:space="preserve"><value>O PS3 monta a imagem e abre o jogo na TV, como se você o tivesse escolhido no menu.</value></data>
+  <data name="Summary_ApplyTheme" xml:space="preserve"><value>Aplicar o tema {0}</value></data>
+  <data name="Summary_ThemeQuestion" xml:space="preserve"><value>Aplicar o tema "{0}" no PS3 agora?
+
+Ele troca o tema que está em uso. Para voltar, escolha outro em Configurações de Tema, no PS3.</value></data>
+  <data name="Summary_ThemeDone" xml:space="preserve"><value>Pedido enviado: o PS3 aplicou o tema.</value></data>
+  <data name="Summary_ThemeFailed" xml:space="preserve"><value>O PS3 não respondeu ao pedido para aplicar o tema.</value></data>
+  <data name="Summary_PlayTitle" xml:space="preserve"><value>Usar agora no PS3</value></data>
+  <data name="Summary_PlayNote" xml:space="preserve"><value>Abrir um jogo na TV ou aplicar um tema daqui, sem ir até o console.</value></data>
   <data name="Summary_Play" xml:space="preserve"><value>Iniciar {0}</value></data>
   <data name="Summary_PlayQuestion" xml:space="preserve"><value>Abrir "{0}" na TV agora?
 
 O que estiver aberto no PS3 fecha.</value></data>
-  <data name="Summary_PlayDone" xml:space="preserve"><value>Pedido enviado: o PS3 está abrindo o jogo.</value></data>
+  <data name="Summary_PlayDone" xml:space="preserve"><value>Pedido enviado ao PS3. Confira na TV: o programa não tem como saber se o jogo abriu.</value></data>
   <data name="Summary_PlayFailed" xml:space="preserve"><value>O PS3 não respondeu ao pedido para abrir o jogo.</value></data>
   <data name="Kind_Theme" xml:space="preserve"><value>tema</value></data>
   <data name="Kind_GameFolder" xml:space="preserve"><value>Jogo de PS3 em pasta</value></data>
@@ -389,6 +397,7 @@ O que estiver aberto no PS3 fecha.</value></data>
   <data name="Queue_InstallingTitle" xml:space="preserve"><value>Instalando {0}, parte {1} (o PS3 trabalha sozinho; não desligue)</value></data>
   <data name="Queue_InstallingNext" xml:space="preserve"><value>Quando o PS3 terminar de instalar, enviaremos o próximo item automaticamente.</value></data>
   <data name="Queue_InstallingLast" xml:space="preserve"><value>Já estamos quase concluindo. Aguarde a instalação do último item.</value></data>
+  <data name="Queue_SendWaiting" xml:space="preserve"><value>A conexão com o PS3 caiu. O envio continua sozinho quando ele voltar a responder; pode levar alguns minutos.</value></data>
   <data name="Queue_ProgressDetail" xml:space="preserve"><value>{0} de {1}</value></data>
   <data name="Queue_Stopped" xml:space="preserve"><value>Fila parada. O que não terminou continua na lista; o envio interrompido retoma de onde parou.</value></data>
   <data name="Queue_AlreadyOnPs3" xml:space="preserve"><value>O PS3 já tem conteúdo com este identificador ({0}). Se for o mesmo arquivo, enviar de novo só reinstala por cima.</value></data>
@@ -434,4 +443,29 @@ O que estiver aberto no PS3 fecha.</value></data>
   <data name="PartFailure_InstallRefused" xml:space="preserve"><value>o arquivo chegou ao PS3, mas ele recusou o pedido de instalação. Tente de novo; se repetir, instale pelo próprio PS3 em Package Manager, Install Package Files.</value></data>
   <data name="PartFailure_Stalled" xml:space="preserve"><value>a instalação parou sem progresso.</value></data>
   <data name="PartFailure_Unexpected" xml:space="preserve"><value>erro inesperado no envio. Os detalhes ficaram no registro de erros.</value></data>
+  <data name="Main_Themes" xml:space="preserve"><value>Temas</value></data>
+  <data name="Themes_Title" xml:space="preserve"><value>Temas do ThemeLab PS</value></data>
+  <data name="Themes_Intro" xml:space="preserve"><value>Temas de PS3 do catálogo do ThemeLab PS, com o autor e a licença de cada um. A lista é lida do site do ThemeLab PS quando esta tela abre, então tema novo publicado lá aparece aqui sozinho. Ao clicar em enviar, o PS3 Kit baixa o tema, confere o tamanho e a soma que o catálogo publica e põe o arquivo na fila; nada do que baixa é aberto neste computador.</value></data>
+  <data name="Themes_Refresh" xml:space="preserve"><value>Atualizar a lista</value></data>
+  <data name="Themes_Loading" xml:space="preserve"><value>Lendo o catálogo do ThemeLab PS…</value></data>
+  <data name="Themes_Empty" xml:space="preserve"><value>O catálogo não tem, por enquanto, nenhum tema de PS3 que o PS3 Kit possa mostrar.</value></data>
+  <data name="Themes_Offline" xml:space="preserve"><value>Sem resposta do site do ThemeLab PS. Confira a internet do computador e clique em Atualizar a lista. O resto do programa segue funcionando.</value></data>
+  <data name="Themes_NotFound" xml:space="preserve"><value>O catálogo do ThemeLab PS não foi encontrado no endereço esperado; o site pode estar fora do ar. O resto do programa segue funcionando.</value></data>
+  <data name="Themes_Unreadable" xml:space="preserve"><value>O site do ThemeLab PS respondeu algo que não é o catálogo de temas. Tente de novo mais tarde.</value></data>
+  <data name="Themes_NewerFormat" xml:space="preserve"><value>O catálogo do ThemeLab PS mudou de formato e esta versão do PS3 Kit não sabe ler o novo. Baixe a versão mais nova do PS3 Kit.</value></data>
+  <data name="Themes_NoSource" xml:space="preserve"><value>No modo de demonstração o PS3 Kit não acessa a internet, então a lista de temas não é carregada.</value></data>
+  <data name="Themes_Credit" xml:space="preserve"><value>Autor: {0} · Licença: {1}</value></data>
+  <data name="Themes_CreditVersion" xml:space="preserve"><value>Autor: {0} · Licença: {1} · Versão {2}</value></data>
+  <data name="Themes_Unknown" xml:space="preserve"><value>sem informação</value></data>
+  <data name="Themes_NotChecked" xml:space="preserve"><value>Ainda não conferido num PS3 de verdade.</value></data>
+  <data name="Themes_PreviewName" xml:space="preserve"><value>Prévia do tema {0}</value></data>
+  <data name="Themes_Send" xml:space="preserve"><value>Enviar para o PS3</value></data>
+  <data name="Themes_OpenPage" xml:space="preserve"><value>Ver no site</value></data>
+  <data name="Themes_Downloading" xml:space="preserve"><value>Baixando e conferindo…</value></data>
+  <data name="Themes_Queued" xml:space="preserve"><value>{0} foi conferido e está na fila. Clique em Iniciar na fila para enviar; no resumo aparece o botão para aplicar o tema.</value></data>
+  <data name="Themes_Mismatch" xml:space="preserve"><value>Recusado: {0}. O arquivo baixado foi apagado. Tente de novo; se repetir, não envie e avise o ThemeLab PS.</value></data>
+  <data name="Themes_DownloadFailed" xml:space="preserve"><value>O download não terminou (internet caiu ou a pasta não aceitou o arquivo). Nada ficou pela metade; tente de novo.</value></data>
+  <data name="Programs_PickOdd" xml:space="preserve"><value>O arquivo escolhido ({0}) não tem o nome com que o autor publica {1}. Pode ser outro programa, ou o mesmo com o nome trocado. Pôr na fila assim mesmo?</value></data>
+  <data name="Tray_QueueDoneTitle" xml:space="preserve"><value>A fila de envio terminou</value></data>
+  <data name="Tray_QueueDoneText" xml:space="preserve"><value>Concluídos: {0} · Sem confirmação: {1} · Com falha: {2} · Pulados: {3}</value></data>
 </root>

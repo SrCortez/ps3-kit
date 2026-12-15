@@ -118,6 +118,59 @@ public sealed class ItemClassifierTests : IDisposable
     }
 
     [Fact]
+    public void Build_CoverBesideTheImage_GoesAlong_WithoutBeingPicked()
+    {
+        var bin = Make("Jogo.BIN.ENC", 100);
+        var cover = Make("Jogo.jpg", 20);
+        Make("Jogo.png", 30);    // one cover is enough: .jpg comes first
+        Make("Outra.jpg", 40);   // another name: not this game's
+
+        var r = ItemClassifier.Build([bin]);
+
+        Assert.Equal([(bin, 1), (cover, 2)], r.Items.Select(i => (i.LocalPath, i.Part)));
+        Assert.All(r.Items, i => Assert.Equal(ItemClassifier.Ps2Dir, i.RemoteDir));
+        Assert.Empty(r.Rejected);
+    }
+
+    [Fact]
+    public void Build_CoverPickedByHand_IsTheOnlyOne_EvenWithAnotherBesideTheImage()
+    {
+        var bin = Make("Jogo.BIN.ENC", 100);
+        Make("Jogo.jpg", 20);
+        var picked = Make("Jogo.png", 30);
+
+        var r = ItemClassifier.Build([bin, picked]);
+
+        Assert.Equal([bin, picked], r.Items.Select(i => i.LocalPath));
+    }
+
+    [Fact]
+    public void Build_CoverBesideAnImageThatNeedsTheQuestion_WaitsForTheAnswer()
+    {
+        var iso = Make("Desconhecida.iso", 4096);
+        var cover = Make("Desconhecida.jpg", 10);
+
+        var r = ItemClassifier.Build([iso]);
+
+        Assert.Equal([(cover, iso)], r.PendingCovers);
+        Assert.Empty(r.Rejected);
+    }
+
+    [Fact]
+    public void Build_PackagesAndThemes_DoNotPullImagesBesideThem()
+    {
+        var pkg = Make("Jogo.pkg", 100);
+        var theme = Make("Tema.p3t", 100);
+        Make("Jogo.jpg");
+        Make("Tema.jpg");
+
+        var r = ItemClassifier.Build([pkg, theme]);
+
+        Assert.Equal(2, r.Items.Count);
+        Assert.Empty(r.Rejected);
+    }
+
+    [Fact]
     public void Build_CompressedFile_IsRefused_SayingWhatToDo()
     {
         var r = ItemClassifier.Build([Make("jogos.zip"), Make("outro.RAR")]);

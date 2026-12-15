@@ -25,6 +25,9 @@ public sealed class ProgressEta(Func<TimeSpan> clock)
     /// <summary>How long a job must have run before <see cref="Remaining"/> says anything.</summary>
     internal static readonly TimeSpan MinElapsed = TimeSpan.FromSeconds(3);
 
+    /// <summary>Longest time <see cref="RemainingFor"/> will promise.</summary>
+    internal static readonly TimeSpan MaxPromise = TimeSpan.FromDays(30);
+
     private bool _started;
     private TimeSpan _first;
     private TimeSpan _lastAt;
@@ -89,7 +92,10 @@ public sealed class ProgressEta(Func<TimeSpan> clock)
     {
         if (!_started || clock() - _first < MinElapsed) return null;
         if (BytesPerSecond is not { } speed || !IsStable) return null;
-        return TimeSpan.FromSeconds(Math.Max(0, left) / speed);
+        // A send that stalls lets the smoothed speed decay towards zero; the division then passes what a TimeSpan holds
+        // (seen in the error record of 12/12/2026). Past a month there is nothing useful to promise.
+        var seconds = Math.Max(0, left) / speed;
+        return seconds > MaxPromise.TotalSeconds ? null : TimeSpan.FromSeconds(seconds);
     }
 
     /// <summary>"cerca de 40 s", "cerca de 2 min", "cerca de 1 h 5 min"; empty when unknown.</summary>

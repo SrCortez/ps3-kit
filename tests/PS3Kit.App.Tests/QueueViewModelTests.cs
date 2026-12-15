@@ -48,6 +48,21 @@ public sealed class QueueViewModelTests : IDisposable
         new($@"C:\nao-existe\{part} - {title}.pkg", ItemKind.Package, "KEY-" + title, title, part, 2 * Gb, ItemClassifier.PackageDir);
 
     [Fact]
+    public void AddFiles_WithANameFromTheCaller_ShowsThatName_AndOtherFilesKeepTheirOwn()
+    {
+        var (queue, _, _, _) = Make();
+        Directory.CreateDirectory(_dir);
+        var theme = Path.Combine(_dir, "ThemeLab-Exemplo.p3t");
+        var other = Path.Combine(_dir, "Outro Tema.p3t");
+        File.WriteAllBytes(theme, new byte[64]);
+        File.WriteAllBytes(other, new byte[64]);
+
+        queue.AddFiles([theme, other], new Dictionary<string, string> { [theme] = "Tema de Exemplo" });
+
+        Assert.Equal(["Outro Tema", "Tema de Exemplo"], queue.Games.Select(g => g.ToString()).Order());
+    }
+
+    [Fact]
     public void QueueViewModel_SkippedGame_PromptText()
     {
         var text = QueueViewModel.SkippedPrompt(new SkippedGame("K", "Jogo Exemplo", TimeSpan.FromMinutes(17.9)));
@@ -106,6 +121,25 @@ public sealed class QueueViewModelTests : IDisposable
         Assert.False(queue.IsRunning);
         Assert.Equal(0, awake.Active);
         Assert.Single(queue.Games);   // the part that never ended stays for the next run
+    }
+
+    [Fact]
+    public async Task SendWaitingForThePs3_SaysSoInsteadOfShowingASpeed()
+    {
+        var (queue, net, _, _) = Make();
+        net.Sender.Block = true;
+        net.Sender.Started = new TaskCompletionSource();
+        net.Sender.Report = new PS3Kit.Core.Transfer.SendProgress(Gb, 2 * Gb, 0, Waiting: true);
+        queue.AddItems([Pkg("Jogo", 1)]);
+        var run = queue.StartCommand.ExecuteAsync(null);
+        await net.Sender.Started.Task;
+
+        Assert.Equal(Strings.Queue_SendWaiting, queue.ProgressDetail);
+        Assert.Null(queue.SpeedText);
+        Assert.Equal(50, queue.ProgressValue, 1);   // the bar keeps what had already gone
+
+        queue.CancelCommand.Execute(null);
+        await run;
     }
 
     [Fact]

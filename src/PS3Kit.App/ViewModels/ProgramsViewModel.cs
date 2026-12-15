@@ -210,10 +210,18 @@ public sealed partial class ProgramsViewModel : ObservableObject
     {
         var files = _dialogs.PickFiles(Strings.Programs_PickTitle);
         if (files.Count == 0) return;
+        // The file comes from the person, not from the author's page: when its name is not the one this program is published
+        // under, they are asked before it goes to the queue (a slip of the hand in the file window is the usual cause).
+        var odd = files.Select(Path.GetFileName).Where(n => n is not null && !LooksLike(row.Program, n)).ToList();
+        if (odd.Count > 0 && !_dialogs.Confirm(string.Format(Format.PtBr, Strings.Programs_PickOdd, string.Join(", ", odd), row.Name))) return;
         _addToQueue(files);
         row.Status = Strings.Programs_PickedQueued;
         QueueRequested?.Invoke();
     }
+
+    /// <summary>The name the author publishes the program under; for a program with no known name, any package.</summary>
+    internal static bool LooksLike(Ps3Program program, string fileName) =>
+        program.AssetPattern is not null ? program.Matches(fileName) : fileName.EndsWith(".pkg", StringComparison.OrdinalIgnoreCase);
 
     internal void OpenPage(ProgramRow row) => _shell.OpenPage(row.Program.ReleasesPage);
 }

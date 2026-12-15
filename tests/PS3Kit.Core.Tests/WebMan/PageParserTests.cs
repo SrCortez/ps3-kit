@@ -170,6 +170,10 @@ public class PageParserTests
         Assert.Equal("1.47.50", info.Version);
         Assert.Equal("4.93 CEX", info.Firmware);
         Assert.Equal(205.4, info.FreeGb);
+        // The real page writes "4.93 CEX PS3HEN 3.6.0": the firmware alone does not say the console runs HEN.
+        Assert.True(info.Hen);
+        Assert.False(PageParser.Info("<html>webMAN MOD 1.47 Firmware: 4.92 CEX<br></html>").Hen);
+        Assert.True(PageParser.Info(Fixture("cpursx-basic.html")).Hen);
         Assert.True(PageParser.LooksLikeWebMan(Fixture("cpursx-real-14750e.html")));
     }
 

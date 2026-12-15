@@ -30,6 +30,8 @@ public sealed partial class QueueViewModel : ObservableObject
     private readonly List<QueueItem> _pending = [];
     private readonly Dictionary<QueueItem, PartRow> _rows = [];
     private CancellationTokenSource? _cts;
+    /// <summary>The warning banners that belong to a file in the queue: they leave the screen with it.</summary>
+    private readonly List<(string Path, string Line)> _warnings = [];
     private SynchronizationContext? _ui;
 
     /// <param name="journal">The queue kept on disk, so a run cut short (program closed, PC off) can go on later.</param>
@@ -278,16 +280,22 @@ public sealed partial class QueueViewModel : ObservableObject
     }
 
     /// <summary>Files and folders dropped on the screen or picked: folders are read with everything inside.</summary>
-    public void AddFiles(IEnumerable<string> paths)
+    /// <param name="titles">The name to show for a file (full path → name) when the caller knows better than the file name: a theme of the catalogue.</param>
+    public void AddFiles(IEnumerable<string> paths, IReadOnlyDictionary<string, string>? titles = null)
     {
         if (IsRunning) return;
         Rejected.Clear();
+        _warnings.Clear();
         // Folders go as they are: the classifier tells a game in folder form from a folder of files to send.
         var result = ItemClassifier.Build(paths);
         foreach (var (path, reason) in result.Rejected)
             Rejected.Add(string.Format(Format.PtBr, Strings.Queue_RejectedLine, Path.GetFileName(path), reason));
         foreach (var (path, text) in result.Warnings)
-            Rejected.Add(string.Format(Format.PtBr, Strings.Queue_WarningLine, Path.GetFileName(path), text));
+        {
+            var line = string.Format(Format.PtBr, Strings.Queue_WarningLine, Path.GetFileName(path), text);
+            Rejected.Add(line);
+            _warnings.Add((Path.GetFullPath(path), line));
+        }
         var items = result.Items.ToList();
         // A disc image the program could not place: the person says what it is, instead of the program guessing.
         foreach (var path in result.Unknown)
@@ -303,7 +311,18 @@ public sealed partial class QueueViewModel : ObservableObject
             else Rejected.Add(string.Format(Format.PtBr, Strings.Queue_RejectedLine, Path.GetFileName(path), Strings.Ask_NotSent));
         }
         OnPropertyChanged(nameof(HasRejected));
+        if (titles is not null)
+            items = [.. items.Select(i => titles.FirstOrDefault(t => string.Equals(Path.GetFullPath(t.Key), i.LocalPath, StringComparison.OrdinalIgnoreCase)).Value is { Length: > 0 } title
+                ? i with { Title = title } : i)];
         AddItems(items);
+    }
+
+    private void DropWarningsOfWhatLeft()
+    {
+        foreach (var (path, line) in _warnings)
+            if (!_pending.Any(p => string.Equals(Path.GetFullPath(p.LocalPath), path, StringComparison.OrdinalIgnoreCase)))
+                Rejected.Remove(line);
+        OnPropertyChanged(nameof(HasRejected));
     }
 
     /// <summary>Puts items in the queue (a file already there is not added twice) and redraws the list in queue order.</summary>
@@ -503,10 +522,13 @@ public sealed partial class QueueViewModel : ObservableObject
             queue.SendProgressChanged += (item, p) => OnUi(() =>
             {
                 _lastSpeed = p.BytesPerSecond;
-                SpeedText = Format.Speed(p.BytesPerSecond);
                 var sent = doneBytes + p.Sent;
                 ProgressValue = totalBytes > 0 ? 100.0 * sent / totalBytes : 0;
-                ProgressDetail = string.Format(Format.PtBr, Strings.Queue_ProgressDetail, Format.Size(sent), Format.Size(totalBytes));
+                // Connection lost mid-send: "0,0 MB/s" alone looked like a frozen program. Say what is happening instead.
+                SpeedText = p.Waiting ? null : Format.Speed(p.BytesPerSecond);
+                ProgressDetail = p.Waiting
+                    ? Strings.Queue_SendWaiting
+                    : string.Format(Format.PtBr, Strings.Queue_ProgressDetail, Format.Size(sent), Format.Size(totalBytes));
                 operation.Report(sent, totalBytes);
                 if (timing.TryGetValue(item, out var t) && p.BytesPerSecond > 0) timing[item] = t with { Speed = p.BytesPerSecond };
                 lock (eta) eta.SendProgress(index[item], p.Sent);
@@ -551,6 +573,7 @@ public sealed partial class QueueViewModel : ObservableObject
         // What ended (done, failed or skipped) leaves the list; what never started stays for the next run.
         foreach (var (item, (state, _)) in outcome)
             if (PartRow.HasEnded(state)) _pending.Remove(item);
+        DropWarningsOfWhatLeft();
         Rebuild();
 
         if (skipped is not null)
@@ -605,6 +628,7 @@ public sealed partial class QueueViewModel : ObservableObject
 
     /// <summary>
     /// "Iniciar agora": only a PS3, PS2 or PSP game that is one image file (a cover may go with it) and that arrived whole.
+    /// A plain PS2 image on HEN is left out too: webMAN takes the request and nothing opens (seen on the console, 13/12/2026).
     /// A game split in files or a PS1 game (.cue + .bin) is left out: which file the PS3 must be told to open was not verified.
     /// </summary>
     private List<PlayRow> PlayRows(Ps3Session session, IReadOnlyList<QueueItem> items, Dictionary<QueueItem, (PartState State, string? Reason)> outcome,
@@ -614,6 +638,7 @@ public sealed partial class QueueViewModel : ObservableObject
         foreach (var game in items.GroupBy(i => i.GameKey))
         {
             var discs = game.Where(i => i.Kind is ItemKind.Ps3Iso or ItemKind.Ps2Iso or ItemKind.PspIso && !IsCover(i.LocalPath)).ToList();
+            if (session.Info.Hen && discs is [{ Kind: ItemKind.Ps2Iso } ps2] && !ps2.LocalPath.EndsWith(".bin.enc", StringComparison.OrdinalIgnoreCase)) continue;
             if (discs.Count != 1 || !game.All(i => outcome.TryGetValue(i, out var o) && o.State == PartState.Done)) continue;
             if (!sentAs.TryGetValue(discs[0], out var name)) continue;
             var path = discs[0].RemoteDir + name;
@@ -631,6 +656,27 @@ public sealed partial class QueueViewModel : ObservableObject
                     return Strings.Summary_PlayFailed;
                 }
             }));
+        }
+        // A theme only lands in the themes folder; the same webMAN request that installs a package applies a theme at once
+        // (seen on the console, 13/12/2026: the menu changed with no question on the TV).
+        foreach (var theme in items.Where(i => i.Kind == ItemKind.Theme))
+        {
+            if (!outcome.TryGetValue(theme, out var o) || o.State != PartState.Done || !sentAs.TryGetValue(theme, out var name)) continue;
+            var path = theme.RemoteDir + name;
+            rows.Add(new PlayRow(theme.Title, async () =>
+            {
+                if (IsRunning) return Strings.Console_QueueRunning;
+                if (!_dialogs.Confirm(string.Format(Format.PtBr, Strings.Summary_ThemeQuestion, theme.Title))) return null;
+                try
+                {
+                    await session.Web.InstallAsync(path, CancellationToken.None);
+                    return Strings.Summary_ThemeDone;
+                }
+                catch (Exception e) when (e is WebManUnreachableException or HttpRequestException or IOException)
+                {
+                    return Strings.Summary_ThemeFailed;
+                }
+            }, string.Format(Format.PtBr, Strings.Summary_ApplyTheme, theme.Title)));
         }
         return rows;
     }

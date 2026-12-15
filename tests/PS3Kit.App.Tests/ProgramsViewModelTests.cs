@@ -119,9 +119,36 @@ public sealed class ProgramsViewModelTests
         await Row(vm, "ezremote").DownloadCommand.ExecuteAsync(null);
         Assert.Equal(Strings.Programs_Offline, Row(vm, "ezremote").Status);
 
-        _dialogs.Picked = [@"C:\baixados\programa-ps3.pkg"];
+        _dialogs.Picked = [@"C:\baixados\ps3-ezremote-client.pkg"];
         Row(vm, "ezremote").AlreadyHaveCommand.Execute(null);
-        Assert.Equal([@"C:\baixados\programa-ps3.pkg"], _queued);
+        Assert.Equal([@"C:\baixados\ps3-ezremote-client.pkg"], _queued);
+        Assert.Empty(_dialogs.Questions);   // the author's own file name: nothing to ask
+    }
+
+    [Fact]
+    public void AlreadyHave_AFileWithAnotherName_AsksFirst_AndANoQueuesNothing()
+    {
+        var vm = Make();
+        _dialogs.Picked = [@"C:\baixados\outra-coisa.pkg"];
+
+        _dialogs.Answer = false;
+        Row(vm, "ezremote").AlreadyHaveCommand.Execute(null);
+        Assert.Empty(_queued);
+        Assert.Contains("outra-coisa.pkg", Assert.Single(_dialogs.Questions));
+        Assert.Contains("ezRemote Client", _dialogs.Questions[0]);
+
+        _dialogs.Answer = true;
+        Row(vm, "ezremote").AlreadyHaveCommand.Execute(null);
+        Assert.Equal([@"C:\baixados\outra-coisa.pkg"], _queued);
+
+        // A program with no published file name: any package passes without a question, anything else asks.
+        _dialogs.Questions.Clear();
+        _dialogs.Picked = [@"C:\baixados\irisman-4.90.pkg"];
+        Row(vm, "irisman").AlreadyHaveCommand.Execute(null);
+        Assert.Empty(_dialogs.Questions);
+        _dialogs.Picked = [@"C:\baixados\leia-me.txt"];
+        Row(vm, "irisman").AlreadyHaveCommand.Execute(null);
+        Assert.Single(_dialogs.Questions);
     }
 
     [Fact]

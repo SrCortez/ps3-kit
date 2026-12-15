@@ -29,6 +29,9 @@
         <DataTemplate DataType="{x:Type vm:ProgramsViewModel}">
             <views:ProgramsView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ThemesViewModel}">
+            <views:ThemesView />
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:SavesViewModel}">
             <views:SavesView />
         </DataTemplate>
@@ -59,6 +62,8 @@
                     <Button Style="{StaticResource LinkButton}" Content="{x:Static app:Strings.Main_Library}" Command="{Binding ShowLibraryCommand}"
                             Foreground="{DynamicResource BrushNavText}" Margin="{StaticResource SpaceL}" />
                     <Button Style="{StaticResource LinkButton}" Content="{x:Static app:Strings.Main_Saves}" Command="{Binding ShowSavesCommand}"
+                            Foreground="{DynamicResource BrushNavText}" Margin="{StaticResource SpaceL}" />
+                    <Button Style="{StaticResource LinkButton}" Content="{x:Static app:Strings.Main_Themes}" Command="{Binding ShowThemesCommand}"
                             Foreground="{DynamicResource BrushNavText}" Margin="{StaticResource SpaceL}" />
                     <Button Style="{StaticResource LinkButton}" Content="{x:Static app:Strings.Main_Programs}" Command="{Binding ShowProgramsCommand}"
                             Foreground="{DynamicResource BrushNavText}" Margin="{StaticResource SpaceL}" />

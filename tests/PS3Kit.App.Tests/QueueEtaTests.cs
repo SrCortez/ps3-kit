@@ -102,4 +102,20 @@ public class QueueEtaTests
         eta.InstallStarted(0);
         Assert.Equal(QueueEta.SmallInstall, eta.Remaining!.Value);
     }
+
+    [Fact]
+    public void StalledSend_SpeedDecaysToAlmostNothing_NoPromiseInsteadOfOverflow()
+    {
+        var now = TimeSpan.Zero;
+        var eta = new ProgressEta(() => now);
+        eta.Report(0, 4_000_000_000);
+        now += TimeSpan.FromSeconds(1);
+        eta.Report(10_000_000, 4_000_000_000);
+        for (var i = 0; i < 100; i++)   // five minutes with nothing going
+        {
+            now += TimeSpan.FromSeconds(3);
+            eta.Report(10_000_000, 4_000_000_000);
+        }
+        Assert.Null(eta.Remaining);
+    }
 }

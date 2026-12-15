@@ -22,9 +22,10 @@ COMO USAR
 ONDE O PROGRAMA GUARDA AS COISAS DELE
   Em %LOCALAPPDATA%\PS3Kit: as configurações, a lista do que foi enviado e os registros de erro (pasta "log").
   Apagar essa pasta faz o programa esquecer os consoles salvos e o que ele enviou.
-  O programa não se atualiza sozinho e não tem conta nem coleta de dados. Ele só fala com a internet para
-  consultar o GitHub em dois casos: na tela "Console", para dizer se existe webMAN MOD mais novo (dá para
-  desligar ali mesmo), e na tela "Programas", quando você pede para ver ou baixar um programa de PS3.
+  O programa não se atualiza sozinho e não tem conta nem coleta de dados. Ele só fala com a internet em
+  três lugares: na tela "Console", para consultar no GitHub se existe webMAN MOD mais novo (dá para desligar
+  ali mesmo); na tela "Programas", quando você pede para ver ou baixar um programa de PS3; e na tela "Temas",
+  que lê a lista e as prévias do site do ThemeLab PS quando é aberta e baixa um tema quando você pede.
 
 LICENCAS.txt
   Avisos de licença do que vem junto com o programa. Se passar a pasta para alguém, mande esse arquivo também.

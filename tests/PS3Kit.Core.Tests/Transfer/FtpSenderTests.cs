@@ -87,6 +87,12 @@ public sealed class FtpSenderTests : IDisposable
         Assert.Equal(40_000, ops.AppendOffsets[1]);
         Assert.Equal(_data.Length, reports[^1].Sent);
         Assert.Equal(_data.Length, reports[^1].Total);
+        // A tela precisa saber que o envio está parado esperando o PS3, e que voltou a andar.
+        var waiting = reports.FindIndex(r => r.Waiting);
+        Assert.True(waiting >= 0);
+        Assert.Equal(0, reports[waiting].BytesPerSecond);
+        Assert.Contains(reports.Skip(waiting + 1), r => !r.Waiting && r.Sent > reports[waiting].Sent);
+        Assert.False(reports[^1].Waiting);
     }
 
     [Fact]

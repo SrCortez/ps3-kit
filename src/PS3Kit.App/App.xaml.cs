@@ -20,6 +20,13 @@ public partial class App : Application
     internal static bool IsDemo(IReadOnlyList<string> args) =>
         args.Any(a => string.Equals(a, DemoSwitch, StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>For rehearsing a catalogue before it is published: another address, https or this computer only.</summary>
+    internal const string ThemeCatalogVariable = "PS3KIT_CATALOGO_TEMAS";
+
+    /// <summary>The address in the variable, or null (the public catalogue) when it is empty or not an allowed address.</summary>
+    internal static Uri? ThemeCatalogOverride(string? value) =>
+        !string.IsNullOrWhiteSpace(value) && Uri.TryCreate(value.Trim(), UriKind.Absolute, out var u) && PS3Kit.Core.Themes.ThemeCatalog.Allowed(u) ? u : null;
+
     protected override void OnStartup(StartupEventArgs e)
     {
         var demo = IsDemo(e.Args);
@@ -67,6 +74,7 @@ public partial class App : Application
         // The demo never touches the internet: no version check there.
         IReleaseCheck? releases = demo ? null : new GitHubReleaseCheck(new HttpClient());
         var console = new ConsoleViewModel(dialogs, new ShellService(), config, () => queue.IsRunning, releases);
+        var themeCatalog = ThemeCatalogOverride(Environment.GetEnvironmentVariable(ThemeCatalogVariable));
         var main = new MainViewModel(new ConnectViewModel(network, config, dialogs), queue, dialogs, console,
             new LibraryViewModel(dialogs, registry, () => queue.IsRunning,
                 demo ? null : session => { var login = config.LoadFtpLogin(); return new PS3Kit.Core.Transfer.FluentFtpOps(session.Ip, user: login?.User, password: login?.Password); }),
@@ -76,13 +84,24 @@ public partial class App : Application
             new SavesViewModel(dialogs, new ShellService(),
                 demo ? null : session => { var login = config.LoadFtpLogin(); return new PS3Kit.Core.Transfer.FluentFtpOps(session.Ip, user: login?.User, password: login?.Password); },
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "PS3 Kit", "Saves"), () => queue.IsRunning),
-            new ToolsViewModel(dialogs));
+            new ToolsViewModel(dialogs),
+            // The demo never touches the internet: no catalogue there, unless a rehearsal address was given on purpose.
+            // A redirect is never followed: the files must come from the catalogue's own site.
+            new ThemesViewModel(new ShellService(), demo && themeCatalog is null ? null : new PS3Kit.Core.Themes.ThemeLabSource(
+                    new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = Timeout.InfiniteTimeSpan }, themeCatalog),
+                Path.Combine(dataDir, "temas"), (file, name) => queue.AddFiles([file], new Dictionary<string, string> { [file] = name }), LogOnly));
 
         var window = new MainWindow { DataContext = main };
         if (demo) window.Title = Strings.App_Title + " — " + Strings.App_DemoSuffix;
         MainWindow = window;
         // The queue ended while the person was elsewhere: the taskbar button blinks until they come back.
-        queue.Finished += _ => PS3Kit.App.Services.WindowAttention.Ask(window);
+        // ... and a notice beside the clock says how it went. The icon there also brings the window back with a click.
+        var tray = new TrayIcon(window, window.Title);
+        queue.Finished += summary =>
+        {
+            tray.Notify(Strings.Tray_QueueDoneTitle, summary.Short);
+            PS3Kit.App.Services.WindowAttention.Ask(window);
+        };
         window.Show();
     }
 

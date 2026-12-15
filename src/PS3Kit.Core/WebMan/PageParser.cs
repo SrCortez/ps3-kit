@@ -16,8 +16,9 @@ public sealed record ConsoleStatus(int? CpuC, int? CpuMaxC, int? RsxC, int? FanP
     public bool IsInstalling => Activity?.Contains("Install", StringComparison.OrdinalIgnoreCase) == true;
 }
 
+/// <param name="Hen">A linha do firmware diz que o console roda HEN (não CFW).</param>
 /// <param name="Edition">Edição do webMAN como a página escreve entre colchetes ("Full", "Lite"…); null se não aparece.</param>
-public sealed record WebManInfo(string? Version, string? Firmware, double? FreeGb, string? Edition = null, string? ConsoleId = null, string? Activity = null)
+public sealed record WebManInfo(string? Version, string? Firmware, double? FreeGb, string? Edition = null, string? ConsoleId = null, string? Activity = null, bool Hen = false)
 {
     /// <summary>Edição sabidamente reduzida, em que funções como a instalação por comando podem faltar.</summary>
     /// <summary>O console diz que está instalando um pacote agora (linha "Status" da página).</summary>
@@ -58,6 +59,11 @@ public static class PageParser
 
     private static readonly Regex FirmwareRx = new(
         @"(?:Firmware|\bFW)\s*:?\s*(?:<[^>]+>|&nbsp;|\s)*(\d\.\d{2}(?:\s*(?:HEN|CEX|DEX|REBUG|EVILNAT))?)",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    // A página real escreve "4.93 CEX PS3HEN 3.6.0": o trecho que vira o firmware para no "CEX".
+    private static readonly Regex HenRx = new(
+        @"(?:Firmware|\bFW)\s*:?\s*(?:<[^>]+>|&nbsp;|\s)*\d\.\d{2}\s*(?:(?:CEX|DEX)\s*)?(?:PS3)?HEN",
         RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     /// <summary>Espaço livre em GB. cpursx: '.' decimal e ',' milhar; "GB Livres/Free" da listagem: ',' ou '.' decimal.</summary>
@@ -210,7 +216,8 @@ public static class PageParser
             FreeGb(cpursxHtml),
             EditionRx.Match(cpursxHtml) is { Success: true } e ? e.Groups[1].Value.Trim() : null,
             ConsoleId(cpursxHtml),
-            ActivityRx.Match(cpursxHtml) is { Success: true } a && a.Groups[1].Value.Trim().Length > 0 ? WebUtility.HtmlDecode(a.Groups[1].Value.Trim()) : null);
+            ActivityRx.Match(cpursxHtml) is { Success: true } a && a.Groups[1].Value.Trim().Length > 0 ? WebUtility.HtmlDecode(a.Groups[1].Value.Trim()) : null,
+            HenRx.IsMatch(cpursxHtml));
     }
 
     private static readonly Regex MacRx = new(@"MAC\s*Addr\s*:\s*(?:<[^>]*>\s*)*((?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2})", RegexOptions.Compiled | RegexOptions.IgnoreCase);

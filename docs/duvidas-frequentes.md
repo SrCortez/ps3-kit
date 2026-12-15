@@ -78,6 +78,29 @@ aviso e tente de novo. Se não resolver, reinicie o PS3 e ative o HEN outra vez.
 **O programa mexe em arquivos que não são dele?**
 Nunca troca um arquivo que já existe no PS3 (ele renomeia o novo) e só apaga o que ele mesmo enviou.
 
+## Códigos de erro que aparecem na TV
+
+Os códigos são do próprio PS3, não do PS3 Kit. As causas abaixo são as mais comuns; o mesmo código pode ter outra.
+
+**A TV mostrou o erro 80029563, 80029564 ou 80029567 ao instalar um pacote. O que é?**
+Quase sempre o desbloqueio não está ativo nesta sessão: em console com HEN, ative o HEN de novo e repita a
+instalação. Se continuar, o pacote chegou incompleto (envie de novo) ou não serve para o tipo de desbloqueio
+do seu console.
+
+**A TV mostrou o erro 80010006 ao instalar. O que é?**
+O PS3 foi instalar um pacote que não está mais na pasta. Acontece quando um pedido de instalação fica esperando
+atrás de um aviso aberto na TV e o arquivo é apagado nesse meio tempo. Feche o aviso e envie o pacote de novo.
+
+**A TV mostrou o erro 80023324 no meio de um download. O que é?**
+O download feito pelo PS3 parou. É comum com arquivo de mais de 4 GB, que o baixador do console não aceita, e
+com Wi-Fi fraco. O PS3 Kit manda esses arquivos por FTP; se você marcou o modo rede instável, desmarque e envie
+de novo.
+
+**A TV mostrou o erro 8071053D ou 80710092 no modo rede instável. O que é?**
+O PS3 não conseguiu chegar ao seu computador para buscar o arquivo. Confira se o firewall do Windows liberou o
+PS3 Kit, se um antivírus não está bloqueando e se os dois aparelhos estão na mesma rede. Sem o modo rede
+instável o envio vai por FTP e não depende disso.
+
 ## Segurança
 
 **Como deixar o webMAN mais seguro?**

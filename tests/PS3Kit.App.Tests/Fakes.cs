@@ -55,7 +55,13 @@ internal sealed class StuckWebMan : IWebMan
         return Task.FromResult(Page(pathAndQuery));
     }
     public int Refreshes;
-    public Task RefreshAsync(CancellationToken ct) { Refreshes++; return Task.CompletedTask; }
+    public bool RefreshFails;
+    public Task RefreshAsync(CancellationToken ct)
+    {
+        if (RefreshFails) throw new WebManUnreachableException("off");
+        Refreshes++;
+        return Task.CompletedTask;
+    }
     public Task DeleteAsync(string remotePath, CancellationToken ct)
     {
         if (Silent) throw new WebManUnreachableException("off");
@@ -70,9 +76,12 @@ internal sealed class FakeSender(StuckWebMan web) : ISender
     public TaskCompletionSource? Started;
     public readonly List<string> Sent = [];
     public bool Block;
+    /// <summary>Reported once, before blocking or finishing.</summary>
+    public SendProgress? Report;
 
     public async Task<string> SendAsync(string localPath, string remoteDir, IProgress<SendProgress> p, CancellationToken ct, Action<string>? nameChosen = null)
     {
+        if (Report != null) p.Report(Report);
         Started?.TrySetResult();
         if (Block) await Task.Delay(Timeout.Infinite, ct);
         var name = Path.GetFileName(localPath);
