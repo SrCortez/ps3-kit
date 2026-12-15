@@ -28,8 +28,6 @@
                                     <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="0,4,0,4"
                                                Visibility="{Binding Comment, Converter={StaticResource NullToCollapsed}}" />
                                     <TextBlock Text="{Binding Credit}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSizeSmall}" TextWrapping="Wrap" />
-                                    <TextBlock Text="{Binding Notes}" Style="{StaticResource Muted}" FontSize="{StaticResource FontSizeSmall}" TextWrapping="Wrap"
-                                               Visibility="{Binding Notes, Converter={StaticResource NullToCollapsed}}" />
                                     <WrapPanel Margin="0,8,0,0">
                                         <Button Content="{x:Static app:Strings.Themes_Send}" Command="{Binding SendCommand}" Margin="0,0,8,4"
                                                 AutomationProperties.HelpText="{Binding Name}" />

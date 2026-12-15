@@ -39,9 +39,6 @@ public sealed partial class ThemeRow : ObservableObject
         }
     }
 
-    /// <summary>What the person should know before sending: the theme was not yet seen on a real console.</summary>
-    public string Notes => Theme.Checked ? "" : Strings.Themes_NotChecked;
-
     public string PreviewName => string.Format(Format.PtBr, Strings.Themes_PreviewName, Theme.Name);
     public bool HasPage => Theme.Page is not null;
 

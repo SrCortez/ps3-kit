@@ -48,6 +48,47 @@ public sealed class ToolsViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task Build_MakesTheIsoWithTheGamesNameAndNumber_AndNeverOverWhatIsThere()
+    {
+        var game = Path.Combine(_dir, "jogo");
+        Directory.CreateDirectory(Path.Combine(game, "PS3_GAME", "USRDIR"));
+        // The smallest PARAM.SFO with TITLE and TITLE_ID.
+        byte[] Sfo()
+        {
+            var keys = Encoding.ASCII.GetBytes("TITLE\0TITLE_ID\0\0");
+            var data = Encoding.ASCII.GetBytes("Jogo\0\0\0\0BLES00001\0\0\0");
+            var m = new MemoryStream();
+            var w = new BinaryWriter(m);
+            w.Write([0, (byte)'P', (byte)'S', (byte)'F']); w.Write(0x101); w.Write(20 + 32); w.Write(20 + 32 + keys.Length); w.Write(2);
+            w.Write((ushort)0); w.Write((ushort)0x0204); w.Write(5); w.Write(8); w.Write(0);
+            w.Write((ushort)6); w.Write((ushort)0x0204); w.Write(10); w.Write(12); w.Write(8);
+            w.Write(keys); w.Write(data);
+            return m.ToArray();
+        }
+        File.WriteAllBytes(Path.Combine(game, "PS3_GAME", "PARAM.SFO"), Sfo());
+        File.WriteAllText(Path.Combine(game, "PS3_GAME", "USRDIR", "EBOOT.BIN"), "programa");
+        var vm = new ToolsViewModel(_dialogs);
+        _dialogs.PickedFolder = game;   // the fake answers both questions with the same folder
+
+        await vm.BuildCommand.ExecuteAsync(null);
+
+        var iso = Path.Combine(game, "Jogo [BLES00001].iso");
+        Assert.True(File.Exists(iso), vm.BuildText);
+        Assert.Contains(iso, vm.BuildText);
+        Assert.Contains(PS3Kit.Core.Tools.IsoImage.Read(iso), e => e.Path == "PS3_GAME/USRDIR/EBOOT.BIN" && e.Size == 8);
+
+        var before = File.GetLastWriteTimeUtc(iso);
+        await vm.BuildCommand.ExecuteAsync(null);
+        Assert.Contains("Já existe", vm.BuildText);
+        Assert.Equal(before, File.GetLastWriteTimeUtc(iso));
+
+        _dialogs.PickedFolder = _dir;   // not a game folder
+        await vm.BuildCommand.ExecuteAsync(null);
+        Assert.Contains("PS3_GAME", vm.BuildText);
+        Assert.False(vm.IsBuilding);
+    }
+
+    [Fact]
     public async Task Extract_PutsTheContentInANewFolderNamedAfterTheImage_AndNeverOverWhatIsThere()
     {
         var vm = new ToolsViewModel(_dialogs);

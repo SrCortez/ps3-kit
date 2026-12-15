@@ -5,6 +5,12 @@ janela **Sobre** mostra esse número.
 
 ## [Ainda não lançado]
 
+## [0.3.0] — versão de testes
+
+- **Ferramentas:** "Criar ISO de uma pasta de jogo" junta a pasta (a que tem `PS3_GAME`) num arquivo `.iso` só, no
+  formato do makeps3iso: arquivo acima de 4 GB entra inteiro, arquivo partido em `.66600` volta a ser um, e a
+  atualização de sistema do disco (`PS3_UPDATE`) fica de fora. Função em teste.
+
 ## [0.2.0] — versão de testes
 
 - **Ícone:** o programa ganhou ícone, e ele fica também ao lado do relógio do Windows. Um clique ali traz a janela de

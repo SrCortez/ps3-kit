@@ -76,7 +76,6 @@ public sealed class ThemesViewModelTests
         Assert.Contains("CC BY 4.0", row.Credit);
         Assert.Contains("1.0", row.Credit);
         Assert.Contains("Cidade", row.Details);
-        Assert.Equal(Strings.Themes_NotChecked, row.Notes);   // and nothing about how the image was made
         Assert.Equal(new byte[] { 1, 2, 3 }, row.Preview);
         Assert.Null(vm.Rows[1].Preview);
     }

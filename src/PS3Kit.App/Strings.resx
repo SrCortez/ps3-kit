@@ -457,7 +457,6 @@ O que estiver aberto no PS3 fecha.</value></data>
   <data name="Themes_Credit" xml:space="preserve"><value>Autor: {0} · Licença: {1}</value></data>
   <data name="Themes_CreditVersion" xml:space="preserve"><value>Autor: {0} · Licença: {1} · Versão {2}</value></data>
   <data name="Themes_Unknown" xml:space="preserve"><value>sem informação</value></data>
-  <data name="Themes_NotChecked" xml:space="preserve"><value>Ainda não conferido num PS3 de verdade.</value></data>
   <data name="Themes_PreviewName" xml:space="preserve"><value>Prévia do tema {0}</value></data>
   <data name="Themes_Send" xml:space="preserve"><value>Enviar para o PS3</value></data>
   <data name="Themes_OpenPage" xml:space="preserve"><value>Ver no site</value></data>
@@ -468,4 +467,20 @@ O que estiver aberto no PS3 fecha.</value></data>
   <data name="Programs_PickOdd" xml:space="preserve"><value>O arquivo escolhido ({0}) não tem o nome com que o autor publica {1}. Pode ser outro programa, ou o mesmo com o nome trocado. Pôr na fila assim mesmo?</value></data>
   <data name="Tray_QueueDoneTitle" xml:space="preserve"><value>A fila de envio terminou</value></data>
   <data name="Tray_QueueDoneText" xml:space="preserve"><value>Concluídos: {0} · Sem confirmação: {1} · Com falha: {2} · Pulados: {3}</value></data>
+  <data name="Tools_BuildTitle" xml:space="preserve"><value>Criar ISO de uma pasta de jogo</value></data>
+  <data name="Tools_BuildNote" xml:space="preserve"><value>Junta uma pasta de jogo de PS3 (a que tem PS3_GAME dentro) num arquivo .iso só, que o PS3 Kit envia e o webMAN monta. A pasta não é alterada e nada é decriptado. A atualização de sistema que vem no disco (PS3_UPDATE) fica de fora. Função em teste: guarde a pasta original até ver a imagem abrir no PS3.</value></data>
+  <data name="Tools_BuildButton" xml:space="preserve"><value>Escolher a pasta e o destino…</value></data>
+  <data name="Tools_BuildCancelName" xml:space="preserve"><value>Parar a criação da imagem</value></data>
+  <data name="Tools_PickGameFolderTitle" xml:space="preserve"><value>Escolha a pasta do jogo (a que tem PS3_GAME dentro)</value></data>
+  <data name="Tools_PickIsoTargetTitle" xml:space="preserve"><value>Escolha onde gravar o arquivo .iso</value></data>
+  <data name="Tools_BuildReading" xml:space="preserve"><value>Lendo a pasta {0}…</value></data>
+  <data name="Tools_Building" xml:space="preserve"><value>Criando a imagem de "{0}": {1} arquivos, {2}.</value></data>
+  <data name="Tools_Built" xml:space="preserve"><value>Imagem criada em {0} ({1}). Para mandar ao PS3, arraste esse arquivo para a fila de envio.</value></data>
+  <data name="Tools_BuildSkippedUpdate" xml:space="preserve"><value>Os arquivos de PS3_UPDATE ficaram de fora.</value></data>
+  <data name="Tools_BuildTargetExists" xml:space="preserve"><value>Já existe um arquivo em {0}. Nada foi gravado; escolha outro lugar ou tire esse arquivo de lá.</value></data>
+  <data name="Tools_BuildCancelled" xml:space="preserve"><value>Parado a pedido. O arquivo incompleto foi apagado.</value></data>
+  <data name="Tools_BuildNotAGame" xml:space="preserve"><value>{0} não é uma pasta de jogo de PS3: falta PS3_GAME\PARAM.SFO com o identificador do jogo. Escolha a pasta que tem PS3_GAME dentro.</value></data>
+  <data name="Tools_BuildNameTooLong" xml:space="preserve"><value>Este nome é comprido demais para caber numa imagem de disco: {0}</value></data>
+  <data name="Tools_BuildChanged" xml:space="preserve"><value>Um arquivo mudou enquanto a imagem era gravada: {0}. Nada ficou gravado; tente de novo com a pasta parada.</value></data>
+  <data name="Tools_BuildFailed" xml:space="preserve"><value>A criação da imagem parou: {0}</value></data>
 </root>

@@ -23,7 +23,7 @@ Cada versão traz, ao lado do zip, um arquivo `.sha256` com a soma do zip. Para 
 onde o zip foi baixado e rode:
 
 ```
-Get-FileHash .\PS3Kit-0.2.0.zip -Algorithm SHA256
+Get-FileHash .\PS3Kit-0.3.0.zip -Algorithm SHA256
 ```
 
 O valor mostrado tem de ser igual ao do arquivo `.sha256` (maiúsculas e minúsculas não importam). Se for diferente,

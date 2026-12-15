@@ -457,7 +457,6 @@ Whatever is open on the PS3 closes.</value></data>
   <data name="Themes_Credit" xml:space="preserve"><value>Author: {0} — License: {1}</value></data>
   <data name="Themes_CreditVersion" xml:space="preserve"><value>Author: {0} — License: {1} — Version {2}</value></data>
   <data name="Themes_Unknown" xml:space="preserve"><value>no information</value></data>
-  <data name="Themes_NotChecked" xml:space="preserve"><value>Not yet checked on a real PS3.</value></data>
   <data name="Themes_PreviewName" xml:space="preserve"><value>Preview of the theme {0}</value></data>
   <data name="Themes_Send" xml:space="preserve"><value>Send to the PS3</value></data>
   <data name="Themes_OpenPage" xml:space="preserve"><value>See on the site</value></data>
@@ -468,4 +467,20 @@ Whatever is open on the PS3 closes.</value></data>
   <data name="Programs_PickOdd" xml:space="preserve"><value>The chosen file ({0}) does not have the name the author publishes {1} under. It may be another program, or the same one renamed. Put it in the queue anyway?</value></data>
   <data name="Tray_QueueDoneTitle" xml:space="preserve"><value>The send queue finished</value></data>
   <data name="Tray_QueueDoneText" xml:space="preserve"><value>Done: {0} · Unconfirmed: {1} · Failed: {2} · Skipped: {3}</value></data>
+  <data name="Tools_BuildTitle" xml:space="preserve"><value>Make an ISO from a game folder</value></data>
+  <data name="Tools_BuildNote" xml:space="preserve"><value>Joins a PS3 game folder (the one with PS3_GAME inside) into a single .iso file, which PS3 Kit sends and webMAN mounts. The folder is not changed and nothing is decrypted. The system update that comes on the disc (PS3_UPDATE) is left out. Function in testing: keep the original folder until you see the image open on the PS3.</value></data>
+  <data name="Tools_BuildButton" xml:space="preserve"><value>Choose the folder and the destination…</value></data>
+  <data name="Tools_BuildCancelName" xml:space="preserve"><value>Stop making the image</value></data>
+  <data name="Tools_PickGameFolderTitle" xml:space="preserve"><value>Choose the game folder (the one with PS3_GAME inside)</value></data>
+  <data name="Tools_PickIsoTargetTitle" xml:space="preserve"><value>Choose where to save the .iso file</value></data>
+  <data name="Tools_BuildReading" xml:space="preserve"><value>Reading the folder {0}…</value></data>
+  <data name="Tools_Building" xml:space="preserve"><value>Making the image of "{0}": {1} files, {2}.</value></data>
+  <data name="Tools_Built" xml:space="preserve"><value>Image created at {0} ({1}). To send it to the PS3, drag that file to the send queue.</value></data>
+  <data name="Tools_BuildSkippedUpdate" xml:space="preserve"><value>The files of PS3_UPDATE were left out.</value></data>
+  <data name="Tools_BuildTargetExists" xml:space="preserve"><value>There is already a file at {0}. Nothing was written; choose another place or move that file away.</value></data>
+  <data name="Tools_BuildCancelled" xml:space="preserve"><value>Stopped on request. The unfinished file was deleted.</value></data>
+  <data name="Tools_BuildNotAGame" xml:space="preserve"><value>{0} is not a PS3 game folder: PS3_GAME\PARAM.SFO with the game's identifier is missing. Choose the folder that has PS3_GAME inside.</value></data>
+  <data name="Tools_BuildNameTooLong" xml:space="preserve"><value>This name is too long to fit in a disc image: {0}</value></data>
+  <data name="Tools_BuildChanged" xml:space="preserve"><value>A file changed while the image was being written: {0}. Nothing was left written; try again with the folder at rest.</value></data>
+  <data name="Tools_BuildFailed" xml:space="preserve"><value>Making the image stopped: {0}</value></data>
 </root>

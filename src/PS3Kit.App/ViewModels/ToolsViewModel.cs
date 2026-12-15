@@ -188,6 +188,80 @@ public sealed partial class ToolsViewModel(IDialogService dialogs) : ObservableO
     [RelayCommand(CanExecute = nameof(CanCancelExtract))]
     private void CancelExtract() => _extractStop?.Cancel();
 
+    [ObservableProperty] public partial string? BuildText { get; private set; }
+    [ObservableProperty] public partial double BuildProgress { get; private set; }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(BuildCommand), nameof(CancelBuildCommand))]
+    public partial bool IsBuilding { get; private set; }
+
+    private CancellationTokenSource? _buildStop;
+
+    private bool CanBuild() => !IsBuilding;
+
+    /// <summary>
+    /// "Criar ISO de uma pasta de jogo": the folder that has PS3_GAME inside and a place for the image; the file gets the
+    /// game's name and number, never over anything. Only reads the folder.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanBuild))]
+    private async Task BuildAsync()
+    {
+        if (dialogs.PickFolder(Strings.Tools_PickGameFolderTitle) is not { } game) return;
+        IsBuilding = true;
+        BuildProgress = 0;
+        _buildStop = new CancellationTokenSource();
+        string? target = null;
+        try
+        {
+            BuildText = string.Format(Format.PtBr, Strings.Tools_BuildReading, game);
+            var layout = await Task.Run(() => Ps3IsoBuilder.Plan(game, _buildStop.Token), _buildStop.Token);
+            if (dialogs.PickFolder(Strings.Tools_PickIsoTargetTitle) is not { } where) { BuildText = null; return; }
+            target = Path.Combine(where, layout.SuggestedFileName);
+            if (File.Exists(target))
+            {
+                BuildText = string.Format(Format.PtBr, Strings.Tools_BuildTargetExists, target);
+                return;
+            }
+            if (FreeBytes(where) is { } free && free < layout.IsoBytes + (64L << 20))
+            {
+                BuildText = string.Format(Format.PtBr, Strings.Tools_ExtractNoSpace, Format.Size(layout.IsoBytes), Format.Size(free));
+                return;
+            }
+            BuildText = string.Format(Format.PtBr, Strings.Tools_Building, layout.Title, layout.FileCount, Format.Size(layout.IsoBytes));
+            await Ps3IsoBuilder.WriteAsync(layout, target, new Progress<double>(p => BuildProgress = p), _buildStop.Token);
+            BuildText = string.Format(Format.PtBr, Strings.Tools_Built, target, Format.Size(layout.IsoBytes))
+                + (layout.SkippedUpdateFiles > 0 ? " " + Strings.Tools_BuildSkippedUpdate : "");
+        }
+        catch (OperationCanceledException)
+        {
+            BuildText = Strings.Tools_BuildCancelled;
+        }
+        catch (IsoBuildException e)
+        {
+            BuildText = e.Problem switch
+            {
+                IsoBuildProblem.NotAGameFolder => string.Format(Format.PtBr, Strings.Tools_BuildNotAGame, game),
+                IsoBuildProblem.NameTooLong => string.Format(Format.PtBr, Strings.Tools_BuildNameTooLong, e.Message),
+                IsoBuildProblem.SourceChanged => string.Format(Format.PtBr, Strings.Tools_BuildChanged, e.Message),
+                _ => string.Format(Format.PtBr, Strings.Tools_BuildFailed, e.Message),
+            };
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            BuildText = string.Format(Format.PtBr, Strings.Tools_BuildFailed, e.Message);
+        }
+        finally
+        {
+            IsBuilding = false;
+            _buildStop = null;
+        }
+    }
+
+    private bool CanCancelBuild() => IsBuilding;
+
+    [RelayCommand(CanExecute = nameof(CanCancelBuild))]
+    private void CancelBuild() => _buildStop?.Cancel();
+
     private static long? FreeBytes(string folder)
     {
         try { return new DriveInfo(Path.GetPathRoot(Path.GetFullPath(folder))!).AvailableFreeSpace; }

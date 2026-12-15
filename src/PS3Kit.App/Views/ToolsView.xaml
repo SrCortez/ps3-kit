@@ -47,6 +47,25 @@
                 </StackPanel>
             </Border>
 
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{x:Static app:Strings.Tools_BuildTitle}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock Text="{x:Static app:Strings.Tools_BuildNote}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="{x:Static app:Strings.Tools_BuildButton}" Command="{Binding BuildCommand}" Margin="0,0,8,0" />
+                        <Button Content="{x:Static app:Strings.Tools_ExtractCancel}" Command="{Binding CancelBuildCommand}"
+                                AutomationProperties.Name="{x:Static app:Strings.Tools_BuildCancelName}"
+                                Visibility="{Binding IsBuilding, Converter={StaticResource BoolToVisible}}" />
+                    </StackPanel>
+                    <ProgressBar Minimum="0" Maximum="1" Value="{Binding BuildProgress, Mode=OneWay}" Height="6" Margin="0,8,0,0"
+                                 AutomationProperties.Name="{x:Static app:Strings.Tools_BuildTitle}"
+                                 Visibility="{Binding IsBuilding, Converter={StaticResource BoolToVisible}}" />
+                    <TextBlock Text="{Binding BuildText, NotifyOnTargetUpdated=True}" TargetUpdated="OnSpoken" TextWrapping="Wrap" Margin="0,8,0,0"
+                               AutomationProperties.LiveSetting="Polite"
+                               Visibility="{Binding BuildText, Converter={StaticResource NullToCollapsed}}" />
+                </StackPanel>
+            </Border>
+
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Text="{x:Static app:Strings.Tools_CompareTitle}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />

@@ -1,6 +1,6 @@
 # PS3 Kit
 
-> **Versão de testes (0.2.0).** Pode ter falhas. Se algo der errado, avise.
+> **Versão de testes (0.3.0).** Pode ter falhas. Se algo der errado, avise.
 
 Programa grátis para Windows que envia pela rede de casa, para um PS3 desbloqueado, os arquivos que você já tem
 (pacotes `.pkg`, temas `.p3t`, imagens `.iso`) e manda o console instalar. Conversa com o
@@ -44,7 +44,7 @@ Página de versões: <https://github.com/SrCortez/ps3-kit/releases>. Site do pro
   baixados só da página de versões do autor de cada um no GitHub, com conferência de tamanho e de soma.
 - **Temas:** mostra os temas de PS3 do catálogo do ThemeLab PS, com prévia, autor e licença; baixa o escolhido, confere
   tamanho e soma e põe na fila. Tema novo publicado no catálogo aparece na lista sem versão nova do programa.
-- **Ferramentas:** diz o que é um arquivo, extrai uma `.iso` para uma pasta e confere se a cópia que está no PS3 é
+- **Ferramentas:** diz o que é um arquivo, extrai uma `.iso` para uma pasta, cria uma `.iso` a partir de uma pasta de jogo e confere se a cópia que está no PS3 é
   igual à do computador.
 - **Dúvidas frequentes:** as respostas de [docs/duvidas-frequentes.md](docs/duvidas-frequentes.md), dentro do programa.
 

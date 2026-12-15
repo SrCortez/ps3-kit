@@ -21,5 +21,7 @@ public static class Credits
             "github.com/dotnet/dotnet", "MIT"),
         new("WPF (janelas do programa)", "Microsoft",
             "github.com/dotnet/wpf", "MIT"),
+        new("Formato da imagem de disco de PS3 (aprendido no código do makeps3iso)", "Estwald (Hermes); cópia mantida por bucanero",
+            "github.com/bucanero/ps3iso-utils", "GPL-3.0"),
     ];
 }
