@@ -82,6 +82,10 @@ Avise em <https://github.com/SrCortez/ps3-kit/issues>. Falha de segurança não 
 Quando algo dá errado, a janela de erro tem o botão **Copiar detalhes**: mande esse texto junto com o que você estava
 fazendo, o modelo do PS3, o firmware e a versão do webMAN. Os registros de erro ficam em `%LOCALAPPDATA%\PS3Kit\log`.
 
+## Apoie o projeto
+
+O programa é grátis e continua grátis. Se ele ajudou você, um Pix a partir de R$ 2 ajuda a manter o desenvolvimento: [apoiar com Pix](https://livepix.gg/srcortez). Doar não libera nada a mais.
+
 ## Para quem programa
 
 Requer o .NET 10 SDK (`winget install --id Microsoft.DotNet.SDK.10 -e`).
