@@ -11,8 +11,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     public MainViewModel(ConnectViewModel connect, QueueViewModel queue, IDialogService dialogs, ConsoleViewModel? console = null,
         LibraryViewModel? library = null, ProgramsViewModel? programs = null,
-        SavesViewModel? saves = null, ToolsViewModel? tools = null, ThemesViewModel? themes = null)
+        SavesViewModel? saves = null, ToolsViewModel? tools = null, ThemesViewModel? themes = null, UpdateViewModel? update = null)
     {
+        Update = update;
         Themes = themes;
         if (themes is not null)
         {
@@ -33,6 +34,17 @@ public sealed partial class MainViewModel : ObservableObject
         if (library is not null) library.BackRequested += () => Current = Queue!;
         Console = console;
         if (console is not null) console.BackRequested += () => Current = Queue!;
+        if (saves is not null)
+        {
+            queue.SaveCopying = () => saves.IsCopying;
+            if (console is not null) console.SaveCopying = () => saves.IsCopying;
+            saves.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName != nameof(SavesViewModel.IsCopying)) return;
+                queue.SaveCopyChanged();
+                console?.QueueStateChanged();
+            };
+        }
         Connect = connect;
         Queue = queue;
         _dialogs = dialogs;
@@ -64,6 +76,9 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     private bool _connected;
+
+    /// <summary>The "there is a newer PS3 Kit" strip; null in a setup that has none.</summary>
+    public UpdateViewModel? Update { get; }
 
     /// <summary>The "Console" screen; null in a setup that has none (tests of the other screens).</summary>
     public ConsoleViewModel? Console { get; }
@@ -123,13 +138,16 @@ public sealed partial class MainViewModel : ObservableObject
 
     /// <summary>
     /// True when the window may close. With the queue running the user is asked first; "Sim" stops the queue (the part being sent
-    /// is resumed next time, the PS3 finishes an install already started by itself).
+    /// is resumed next time, the PS3 finishes an install already started by itself). A save being copied and a disc image being
+    /// written ask too: those do not go on later.
     /// </summary>
     public bool ConfirmClose()
     {
-        if (!Queue.IsRunning) return true;
-        if (!_dialogs.Confirm(Strings.Close_QueueActive)) return false;
+        if (Queue.IsRunning && !_dialogs.Confirm(Strings.Close_QueueActive)) return false;
+        if (Saves is { IsCopying: true } && !_dialogs.Confirm(Strings.Close_SaveCopying)) return false;
+        if (Tools is { IsWriting: true } && !_dialogs.Confirm(Strings.Close_ToolWriting)) return false;
         Queue.Cancel();
+        Tools?.StopWriting();
         return true;
     }
 

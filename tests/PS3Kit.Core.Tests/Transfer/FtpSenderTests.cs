@@ -184,6 +184,8 @@ public sealed class FtpSenderTests : IDisposable
 
         public Task<bool> DirExistsAsync(string dir) => Task.FromResult(Files.Keys.Any(k => k.StartsWith(dir.TrimEnd('/') + "/", StringComparison.Ordinal)));
 
+        public Task DeleteAsync(string path) { Files.Remove(path); return Task.CompletedTask; }
+
         public List<string> EnsuredDirs { get; } = new();
         public Task EnsureDirAsync(string dir) { EnsuredDirs.Add(dir); return Task.CompletedTask; }
 

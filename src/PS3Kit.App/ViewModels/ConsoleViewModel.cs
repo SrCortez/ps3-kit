@@ -67,7 +67,10 @@ public sealed partial class ConsoleViewModel : ObservableObject
     }
 
     /// <summary>Why the buttons are off; empty when they can be used.</summary>
-    public string ActionDisabledReason => _queueRunning() ? Strings.Console_QueueRunning : "";
+    public string ActionDisabledReason => _queueRunning() ? Strings.Console_QueueRunning : SaveCopying() ? Strings.Console_SaveCopying : "";
+
+    /// <summary>Whether a save is being copied to or from the PS3 (the "Saves" screen).</summary>
+    internal Func<bool> SaveCopying { get; set; } = () => false;
 
     public void Attach(Ps3Session session)
     {
@@ -149,7 +152,7 @@ public sealed partial class ConsoleViewModel : ObservableObject
     [RelayCommand]
     private void Back() => BackRequested?.Invoke();
 
-    private bool CanAct() => _session is not null && !_queueRunning();
+    private bool CanAct() => _session is not null && !_queueRunning() && !SaveCopying();
 
     [RelayCommand(CanExecute = nameof(CanAct))]
     private Task RestartAsync() => ActAsync(Strings.Console_RestartQuestion, "/restart.ps3", Strings.Console_RestartDone);
@@ -167,11 +170,8 @@ public sealed partial class ConsoleViewModel : ObservableObject
     private async Task ActAsync(string question, string? command, string done)
     {
         // Checked again here: the queue may have started between the screen enabling the button and the click.
-        if (_session is not { } session || _queueRunning())
-        {
-            Notice = Strings.Console_QueueRunning;
-            return;
-        }
+        if (_session is not { } session || _queueRunning()) { Notice = Strings.Console_QueueRunning; return; }
+        if (SaveCopying()) { Notice = Strings.Console_SaveCopying; return; }
         if (!_dialogs.Confirm(question)) return;
         try
         {

@@ -40,8 +40,8 @@ public static class SaveStore
     public const long MaxZipBytes = 2L << 30;
     public const int MaxFiles = 512;
 
-    private static readonly Regex UserRx = new(@"^\d{8}$", RegexOptions.Compiled);
-    private static readonly Regex DirRx = new("^[A-Z0-9_-]{1,64}$", RegexOptions.Compiled);
+    private static readonly Regex UserRx = new(@"^[0-9]{8}\z", RegexOptions.Compiled);
+    private static readonly Regex DirRx = new(@"^[A-Z0-9_-]{1,64}\z", RegexOptions.Compiled);
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
 
     public static bool IsUser(string user) => UserRx.IsMatch(user);
@@ -105,7 +105,7 @@ public static class SaveStore
 
     public static string SaveDir(string user, string dir)
     {
-        if (!IsUser(user) || !IsSaveDir(dir)) throw new SaveFormatException("usuário ou pasta de save com nome fora do padrão do PS3");
+        if (!IsUser(user) || !IsSaveDir(dir)) throw new SaveFormatException(Say.In("usuário ou pasta de save com nome fora do padrão do PS3", "user or save folder with a name outside the PS3's pattern"));
         return $"{HomeRoot}{user}/savedata/{dir}/";
     }
 
@@ -154,11 +154,11 @@ public static class SaveStore
     {
         var dir = save.RemoteDir;
         var entries = await web.ListAsync(dir.TrimEnd('/'), ct);
-        if (entries.Any(e => e.IsFolder)) throw new SaveFormatException("o save tem uma subpasta dentro; o PS3 Kit só guarda saves no formato normal do PS3");
+        if (entries.Any(e => e.IsFolder)) throw new SaveFormatException(Say.In("o save tem uma subpasta dentro; o PS3 Kit só guarda saves no formato normal do PS3", "the save has a subfolder inside; PS3 Kit only keeps saves in the normal PS3 format"));
         var list = entries.Where(e => !e.IsFolder).ToList();
-        if (list.Count == 0) throw new SaveFormatException("a pasta do save está vazia no console");
+        if (list.Count == 0) throw new SaveFormatException(Say.In("a pasta do save está vazia no console", "the save folder is empty on the console"));
         if (list.Count > MaxFiles || list.Any(e => !IsPlainFileName(e.Name)) || list.Any(e => e.Name.Equals(ManifestName, StringComparison.OrdinalIgnoreCase)))
-            throw new SaveFormatException("o save tem arquivos com nome fora do padrão");
+            throw new SaveFormatException(Say.In("o save tem arquivos com nome fora do padrão", "the save has files with unexpected names"));
 
         Directory.CreateDirectory(folder);
         var final = Path.Combine(folder, $"{save.Dir}_{now.ToString("yyyy-MM-dd_HHmmss", CultureInfo.InvariantCulture)}.zip");
@@ -177,9 +177,9 @@ public static class SaveStore
                     await files.DownloadAsync(dir + file.Name, to, ct);
                     // O tamanho da listagem é arredondado; o exato vem da página de detalhes do arquivo.
                     var expected = await PageParser.ExactSizeAsync(web, dir + file.Name, ct)
-                        ?? throw new IOException($"o console não informou o tamanho de {file.Name}; sem isso não dá para garantir que a cópia veio inteira");
+                        ?? throw new IOException(Say.In($"o console não informou o tamanho de {file.Name}; sem isso não dá para garantir que a cópia veio inteira", $"the console did not give the size of {file.Name}; without it there is no way to be sure the copy is complete"));
                     if (to.Written != expected)
-                        throw new IOException($"o arquivo {file.Name} veio com {to.Written} bytes; o console diz que ele tem {expected}");
+                        throw new IOException(Say.In($"o arquivo {file.Name} veio com {to.Written} bytes; o console diz que ele tem {expected}", $"the file {file.Name} arrived with {to.Written} bytes; the console says it has {expected}"));
                 }
                 var manifest = zip.CreateEntry(ManifestName);
                 await using var m = manifest.Open();
@@ -200,32 +200,32 @@ public static class SaveStore
     {
         try
         {
-            if (new FileInfo(zipPath).Length > MaxZipBytes) throw new SaveFormatException("o arquivo é grande demais para ser um save");
+            if (new FileInfo(zipPath).Length > MaxZipBytes) throw new SaveFormatException(Say.In("o arquivo é grande demais para ser um save", "the file is too large to be a save"));
             using var zip = ZipFile.OpenRead(zipPath);
-            if (zip.Entries.Count > MaxFiles + 1) throw new SaveFormatException("o zip tem arquivos demais para ser um save");
+            if (zip.Entries.Count > MaxFiles + 1) throw new SaveFormatException(Say.In("o zip tem arquivos demais para ser um save", "the zip has too many files to be a save"));
             if (zip.Entries.Any(e => !IsPlainFileName(e.FullName)))
-                throw new SaveFormatException("o zip tem pasta ou caminho dentro; não é um save guardado pelo PS3 Kit");
-            if (zip.Entries.Sum(e => e.Length) > MaxZipBytes) throw new SaveFormatException("o conteúdo do zip é grande demais para ser um save");
+                throw new SaveFormatException(Say.In("o zip tem pasta ou caminho dentro; não é um save guardado pelo PS3 Kit", "the zip has a folder or a path inside; it is not a save kept by PS3 Kit"));
+            if (zip.Entries.Sum(e => e.Length) > MaxZipBytes) throw new SaveFormatException(Say.In("o conteúdo do zip é grande demais para ser um save", "the contents of the zip are too large to be a save"));
             var cards = zip.Entries.Where(e => e.FullName == ManifestName).ToList();
-            if (cards.Count > 1) throw new SaveFormatException("o zip tem arquivos repetidos");
+            if (cards.Count > 1) throw new SaveFormatException(Say.In("o zip tem arquivos repetidos", "the zip has repeated files"));
             var entry = cards.FirstOrDefault()
-                ?? throw new SaveFormatException("o zip não tem a ficha do PS3 Kit; não é um save guardado por este programa");
+                ?? throw new SaveFormatException(Say.In("o zip não tem a ficha do PS3 Kit; não é um save guardado por este programa", "the zip lacks PS3 Kit's card; it is not a save kept by this program"));
             SaveManifest? manifest;
             using (var m = entry.Open()) manifest = JsonSerializer.Deserialize<SaveManifest>(m, Json);
             if (manifest is null || manifest.User is null || manifest.Dir is null || !IsUser(manifest.User) || !IsSaveDir(manifest.Dir))
-                throw new SaveFormatException("a ficha do save está incompleta");
+                throw new SaveFormatException(Say.In("a ficha do save está incompleta", "the save's card is incomplete"));
             var names = zip.Entries.Select(e => e.FullName).Where(n => n != ManifestName).ToList();
-            if (names.Count == 0) throw new SaveFormatException("o zip não tem os arquivos do save");
-            if (names.Distinct(StringComparer.OrdinalIgnoreCase).Count() != names.Count) throw new SaveFormatException("o zip tem arquivos repetidos");
+            if (names.Count == 0) throw new SaveFormatException(Say.In("o zip não tem os arquivos do save", "the zip does not have the files of the save"));
+            if (names.Distinct(StringComparer.OrdinalIgnoreCase).Count() != names.Count) throw new SaveFormatException(Say.In("o zip tem arquivos repetidos", "the zip has repeated files"));
             // Cada arquivo é aberto até o fim e conferido antes de qualquer um ir para o console: um zip estragado
             // descoberto no meio da devolução deixaria o save do console meio novo, meio velho.
             foreach (var e in zip.Entries.Where(e => e.FullName != ManifestName))
-                if (!IsIntact(e)) throw new SaveFormatException($"o arquivo {e.FullName} dentro do zip está estragado; este save guardado não serve mais");
+                if (!IsIntact(e)) throw new SaveFormatException(Say.In($"o arquivo {e.FullName} dentro do zip está estragado; este save guardado não serve mais", $"the file {e.FullName} inside the zip is damaged; this kept save can no longer be used"));
             return new SaveBackup(zipPath, manifest, names);
         }
         catch (Exception e) when (e is InvalidDataException or JsonException or IOException or UnauthorizedAccessException)
         {
-            throw new SaveFormatException("o arquivo não abre como um save guardado pelo PS3 Kit (não é um zip, ou está estragado)");
+            throw new SaveFormatException(Say.In("o arquivo não abre como um save guardado pelo PS3 Kit (não é um zip, ou está estragado)", "the file does not open as a save kept by PS3 Kit (it is not a zip, or it is damaged)"));
         }
     }
 

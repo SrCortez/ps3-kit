@@ -20,7 +20,10 @@ internal static class MainWindowLoad
         var net = new FakeNetwork();
         var config = new AppConfig(Path.Combine(dir, "config.json"), b => b, b => b);
         var queue = new QueueViewModel(net, new PS3Kit.Core.Items.SentRegistry(Path.Combine(dir, "enviados.json")), dialogs, new NoTaskbar(), new AwakeCounter().Start);
-        var main = new MainViewModel(new ConnectViewModel(net, config, dialogs), queue, dialogs);
+        // With the "newer version" strip open: it must fit in the narrowest window too.
+        var update = new UpdateViewModel(new NewerRelease(), new PS3Kit.App.Services.ShellService(), config, "0.1.0");
+        update.CheckAsync().GetAwaiter().GetResult();
+        var main = new MainViewModel(new ConnectViewModel(net, config, dialogs), queue, dialogs, update: update);
         var window = new MainWindow { DataContext = main };
         var root = (FrameworkElement)window.Content;
         var size = new Size(window.MinWidth - 16, window.MinHeight - 40);   // the client area of the narrowest window
@@ -48,6 +51,12 @@ internal static class MainWindowLoad
         window.Close();
         Directory.Delete(dir, true);
         return outside;
+    }
+
+    private sealed class NewerRelease : PS3Kit.App.Services.IOwnReleaseCheck
+    {
+        public Task<PS3Kit.App.Services.OwnRelease?> LatestAsync(CancellationToken ct) =>
+            Task.FromResult<PS3Kit.App.Services.OwnRelease?>(new(PS3Kit.Core.WebMan.WebManVersion.Find("10.20.30")!, PS3Kit.App.Services.GitHubOwnReleaseCheck.ReleasesPage));
     }
 
     private static IEnumerable<DependencyObject> Descendants(DependencyObject parent)

@@ -28,9 +28,9 @@ public sealed class InstallMonitor
     /// <summary>Ao retomar: tempo parado, com o pacote ainda lá, que prova que o PS3 não está instalando.</summary>
     public static readonly TimeSpan ResumeQuiet = TimeSpan.FromMinutes(5);
     public static readonly TimeSpan ResumeQuietSmall = TimeSpan.FromSeconds(60);
-    public const string NoAnswerNotice = "PS3 sem resposta, tentando reconectar…";
+    public static string NoAnswerNotice => Say.In("PS3 sem resposta, tentando reconectar…", "The PS3 is not answering, trying to reconnect…");
     /// <summary>Troca o aviso anterior quando o PS3 volta: visto no console, o "sem resposta" ficava na tela até o fim.</summary>
-    public const string AnswerBackNotice = "O PS3 voltou a responder.";
+    public static string AnswerBackNotice => Say.In("O PS3 voltou a responder.", "The PS3 is answering again.");
 
     private readonly IWebMan _web;
     private readonly IClock _clock;

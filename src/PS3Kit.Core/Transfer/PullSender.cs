@@ -26,11 +26,13 @@ public sealed class PullSender : ISender
     private readonly TimeSpan _pollInterval;
     private readonly TimeSpan _stallTimeout;
     private readonly Func<string, bool> _isOurs;
+    private readonly Func<string, string, bool>? _cameFrom;
 
     /// <param name="isOurs">Diz se um caminho remoto foi criado por este app (registro de envios).</param>
     public PullSender(WebMan.IWebMan web, IFtpOps sizeSource, LocalFileServer server, Func<string, bool> isOurs,
-        TimeSpan? pollInterval = null, TimeSpan? stallTimeout = null)
+        TimeSpan? pollInterval = null, TimeSpan? stallTimeout = null, Func<string, string, bool>? cameFrom = null)
     {
+        _cameFrom = cameFrom;
         _isOurs = isOurs;
         _web = web;
         _sizeSource = sizeSource;
@@ -41,9 +43,9 @@ public sealed class PullSender : ISender
 
     public async Task<string> SendAsync(string localPath, string remoteDir, IProgress<SendProgress> p, CancellationToken ct, Action<string>? nameChosen = null)
     {
-        var total = new FileInfo(localPath).Length;
-        var choice = await RemoteNames.ChooseAsync(_sizeSource, _isOurs, SafeName(Path.GetFileName(localPath)), remoteDir, total, allowPartial: true,
-            numbered: (stem, n, ext) => $"{stem}_{n}{ext}");
+        var total = LocalFile.Guard(localPath, () => new FileInfo(localPath).Length);
+        var choice = await PatientAsync(() => RemoteNames.ChooseAsync(_sizeSource, _isOurs, SafeName(Path.GetFileName(localPath)), remoteDir, total, allowPartial: true,
+            numbered: (stem, n, ext) => $"{stem}_{n}{ext}", cameFromHere: _cameFrom is null ? null : remote => _cameFrom(remote, localPath)), ct);
         var name = choice.Name;
         var remotePath = FtpSender.Join(remoteDir, name);
         nameChosen?.Invoke(name);
@@ -64,7 +66,7 @@ public sealed class PullSender : ISender
 
             var clock = Stopwatch.StartNew();
             var lastGrowth = Stopwatch.StartNew();
-            long last = await _sizeSource.SizeAsync(remotePath) ?? 0;
+            long last = await PatientAsync(() => _sizeSource.SizeAsync(remotePath), ct) ?? 0;
             var first = last;
             var fullPolls = 0;
             while (true)
@@ -72,9 +74,9 @@ public sealed class PullSender : ISender
                 ct.ThrowIfCancellationRequested();
                 await Task.Delay(_pollInterval, ct);
 
-                var size = await _sizeSource.SizeAsync(remotePath) ?? 0;
+                var size = await PatientAsync(() => _sizeSource.SizeAsync(remotePath), ct) ?? 0;
                 if (size > total)
-                    throw new TransferIncompleteException($"{remotePath} no PS3 ({size}) é maior que o arquivo local ({total}).");
+                    throw new TransferIncompleteException(Say.In($"{remotePath} no PS3 ({size}) é maior que o arquivo local ({total}).", $"{remotePath} on the PS3 ({size}) is larger than the local file ({total})."));
                 // Destino ainda vazio: o que cresce é o temporário do baixador.
                 var seen = size > 0 ? size : Math.Min(total, await TempSizeAsync(name));
                 if (seen != last) { last = seen; lastGrowth.Restart(); fullPolls = 0; }
@@ -91,7 +93,7 @@ public sealed class PullSender : ISender
 
                 if (size == total && _server.Hits > 0) break;
                 if (lastGrowth.Elapsed >= _stallTimeout)
-                    throw new TransferIncompleteException($"O PS3 parou de baixar {remotePath} em {seen} de {total} bytes.");
+                    throw new TransferIncompleteException(Say.In($"O PS3 parou de baixar {remotePath} em {seen} de {total} bytes.", $"The PS3 stopped downloading {remotePath} at {seen} of {total} bytes."));
             }
         }
         finally
@@ -102,6 +104,21 @@ public sealed class PullSender : ISender
 
         p.Report(new SendProgress(total, total, 0));
         return name;
+    }
+
+    /// <summary>
+    /// Consulta por FTP que falha por conexão caída (o PS3 encerra a que ficou parada) é repetida, até o mesmo limite de
+    /// tempo em que um envio parado é dado por perdido: uma falha só não derruba um arquivo que continua baixando.
+    /// </summary>
+    private async Task<T> PatientAsync<T>(Func<Task<T>> ask, CancellationToken ct)
+    {
+        var since = Stopwatch.StartNew();
+        while (true)
+        {
+            ct.ThrowIfCancellationRequested();
+            try { return await ask(); }
+            catch (IOException) when (since.Elapsed < _stallTimeout) { await Task.Delay(_pollInterval, ct); }
+        }
     }
 
     /// <summary>

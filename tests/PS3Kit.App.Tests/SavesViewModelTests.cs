@@ -25,9 +25,11 @@ public sealed class SavesViewModelTests : IDisposable
         public readonly Dictionary<string, byte[]> Content = new() { [Save + "/PARAM.SFO"] = [1, 2], [Save + "/DATA.BIN"] = [7, 7, 7] };
         public readonly List<string> Uploaded = [];
         public bool Fails;
+        public TaskCompletionSource? Gate;
         public async Task DownloadAsync(string remotePath, Stream to, CancellationToken ct)
         {
             if (Fails) throw new IOException("caiu");
+            if (Gate is { } gate) await gate.Task;
             await to.WriteAsync(Content[remotePath], ct);
         }
         public async Task UploadAsync(Stream from, string remotePath, CancellationToken ct)
@@ -150,6 +152,38 @@ public sealed class SavesViewModelTests : IDisposable
         Assert.Contains("10/12/2026 22:15", question);   // the one on the PS3
         Assert.Contains("12/12/2026 04:00", question);   // when it was kept
         Assert.Empty(_files.Uploaded);
+    }
+
+    [Fact]
+    public async Task WhileASaveIsCopied_QueueAndPowerButtonsWait_AndClosingAsks()
+    {
+        var vm = await Loaded();
+        await vm.Icons;
+        var config = new AppConfig(Path.Combine(_dir, "config.json"));
+        var queue = new QueueViewModel(_net, new PS3Kit.Core.Items.SentRegistry(Path.Combine(_dir, "enviados.json")), _dialogs, new NoTaskbar(), new AwakeCounter().Start);
+        var console = new ConsoleViewModel(_dialogs, new NoShell(), config, () => queue.IsRunning);
+        var main = new MainViewModel(new ConnectViewModel(_net, config, _dialogs), queue, _dialogs, console, saves: vm);
+        queue.Attach(_net.Session);
+        console.Attach(_net.Session);
+        queue.AddItems([new(Path.Combine(_dir, "a.pkg"), PS3Kit.Core.Items.ItemKind.Package, "A", "A", 1, 1, "/dev_hdd0/packages/")]);
+        Assert.True(queue.StartCommand.CanExecute(null));
+
+        _files.Gate = new();
+        var copy = vm.Rows[0].BackupCommand.ExecuteAsync(null);
+
+        Assert.False(queue.StartCommand.CanExecute(null));
+        Assert.Equal(Strings.Reason_SaveCopying, queue.StartDisabledReason);
+        Assert.False(console.ShutdownCommand.CanExecute(null));
+        Assert.Equal(Strings.Console_SaveCopying, console.ActionDisabledReason);
+        _dialogs.Answer = false;
+        Assert.False(main.ConfirmClose());
+        Assert.Equal(Strings.Close_SaveCopying, Assert.Single(_dialogs.Questions));
+
+        _files.Gate.SetResult();
+        await copy;
+        Assert.True(queue.StartCommand.CanExecute(null));
+        Assert.True(console.ShutdownCommand.CanExecute(null));
+        Assert.True(main.ConfirmClose());
     }
 
     [Fact]

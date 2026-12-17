@@ -158,6 +158,13 @@ public class LibraryReaderTests
     }
 
     [Fact]
+    public async Task NamesThatDifferOnlyInCapitals_DoNotLoseTheWholeList()
+    {
+        var ps3 = new Ps3(new() { ["/dev_hdd0/PSXISO"] = [new("Jogo.cue", 1, false), new("JOGO.cue", 1, false), new("Jogo.bin", 1, false), new("Outro.iso", 7, false)] });
+        Assert.Contains("Outro.iso", (await LibraryReader.ReadAsync(ps3, default)).Select(i => i.Name));
+    }
+
+    [Fact]
     public async Task Ps1CueAndItsBin_AreOneItem_SoNeitherIsRenamedOrRemovedAlone()
     {
         var ps3 = new Ps3(new() { ["/dev_hdd0/PSXISO"] = [new("Jogo.cue", 100, false), new("Jogo.bin", 5000, false), new("Jogo.jpg", 10, false), new("Outro.bin", 7, false)] });

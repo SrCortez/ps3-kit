@@ -82,7 +82,7 @@ public sealed class InstallQueue
         }
 
         try { await _web.RefreshAsync(ct); }
-        catch (Exception e) when (e is not OperationCanceledException) { Notice?.Invoke("Não foi possível atualizar a lista de jogos do PS3."); }
+        catch (Exception e) when (e is not OperationCanceledException) { Notice?.Invoke(Say.In("Não foi possível atualizar a lista de jogos do PS3.", "Could not update the PS3's game list.")); }
         _journal?.Clear();   // tudo teve um resultado: não há o que retomar
         return skipped;
     }
@@ -98,6 +98,17 @@ public sealed class InstallQueue
             _ => JournalPhase.Failed,
         });
         PartChanged?.Invoke(item, state, failure);
+    }
+
+    private bool _saveWarned;
+
+    /// <summary>O registro de envios não pôde ser gravado: a fila segue, e a pessoa fica sabendo uma vez.</summary>
+    private void WarnIfNotSaved()
+    {
+        if (!_reg.SaveFailed || _saveWarned) return;
+        _saveWarned = true;
+        Notice?.Invoke(Say.In("Não foi possível gravar o registro de envios neste computador (disco cheio ou sem acesso). O envio continua, mas o programa pode não reconhecer depois o que enviou agora.",
+            "Could not save the record of what was sent on this computer (full disk or no access). The sending goes on, but later the program may not recognise what it sent now."));
     }
 
     private sealed record Failure(PartState State, PartFailure Info, TimeSpan StalledFor);
@@ -119,19 +130,22 @@ public sealed class InstallQueue
 
             // 2. Enviar e registrar.
             _journal?.Set(item, JournalPhase.Sending);
+            string? stamp;
+            try { stamp = await Task.Run(() => SourceStamp.Of(item.LocalPath), ct); }
+            catch (LocalFileException) { stamp = null; }   // quem vai ler o arquivo é o envio, e é ele que diz o que houve
             PartChanged?.Invoke(item, PartState.Sending, null);
             try
             {
                 // Registra antes do primeiro byte: um parcial interrompido é reconhecido como nosso e retomado na próxima vez.
                 name = await _sender.SendAsync(item.LocalPath, item.RemoteDir, new InlineProgress(sp => SendProgressChanged?.Invoke(item, sp)), ct,
-                    n => { _reg.Add(item.RemoteDir + n, item.SizeBytes); _journal?.Set(item, JournalPhase.Sending, n); });
+                    n => { _reg.Add(item.RemoteDir + n, item.SizeBytes, stamp); WarnIfNotSaved(); _journal?.Set(item, JournalPhase.Sending, n); });
             }
             catch (Exception e) when (e is not OperationCanceledException)
             {
                 return new Failure(PartState.Failed, new PartFailure(PartFailure.KindOf(e), e), TimeSpan.Zero);
             }
             SentAs?.Invoke(item, name);
-            _reg.Add(item.RemoteDir + name, item.SizeBytes);
+            _reg.Add(item.RemoteDir + name, item.SizeBytes, stamp);
             _journal?.Set(item, JournalPhase.Sent, name);
         }
         else

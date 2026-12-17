@@ -34,8 +34,8 @@ public static class ItemClassifier
     public const int MaxFilesFromFolder = 2000;
     private const int MaxFolderDepth = 6;
 
-    public const string Ps1NoCue = "Jogo de PS1 sem o arquivo .cue: alguns jogos (os que têm música em faixas de áudio) não abrem ou ficam sem som sem ele. Se você tem o .cue, adicione junto.";
-    public const string Ps2PlainIso = "ISO comum de PS2: em PS3 com HEN o webMAN só abre PS2 no formato já encriptado (.BIN.ENC). Em console com CFW funciona. O programa envia assim mesmo, sem converter.";
+    public static string Ps1NoCue => Say.In("Jogo de PS1 sem o arquivo .cue: alguns jogos (os que têm música em faixas de áudio) não abrem ou ficam sem som sem ele. Se você tem o .cue, adicione junto.", "PS1 game without its .cue file: some games (those with music in audio tracks) do not open, or have no sound, without it. If you have the .cue, add it too.");
+    public static string Ps2PlainIso => Say.In("ISO comum de PS2: em PS3 com HEN o webMAN só abre PS2 no formato já encriptado (.BIN.ENC). Em console com CFW funciona. O programa envia assim mesmo, sem converter.", "Plain PS2 ISO: on a PS3 with HEN, webMAN only opens PS2 games already in the encrypted format (.BIN.ENC). On a console with CFW it works. The program sends it anyway, without converting.");
 
     private static readonly Regex CueFile = new(@"^\s*FILE\s+""([^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.Multiline);
     private static readonly string[] CoverExtensions = [".jpg", ".jpeg", ".png"];
@@ -91,7 +91,7 @@ public static class ItemClassifier
         {
             if (path.EndsWith(".cue", StringComparison.OrdinalIgnoreCase) || cueBins.Contains(Path.GetFullPath(path))) continue;
             var fi = new FileInfo(path);
-            if (!fi.Exists) { rejected.Add((path, "Arquivo não encontrado.")); continue; }
+            if (!fi.Exists) { rejected.Add((path, Say.In("Arquivo não encontrado.", "File not found."))); continue; }
 
             var name = fi.Name;
             var split = SplitIso.Match(name);
@@ -101,7 +101,7 @@ public static class ItemClassifier
                 // Partes de ISO dividida: o índice na extensão manda; Part = índice + 1.
                 if (!int.TryParse(split.Groups["n"].Value, out var idx) || idx == int.MaxValue)
                 {
-                    rejected.Add((path, "Índice da parte da ISO dividida é grande demais."));
+                    rejected.Add((path, Say.In("Índice da parte da ISO dividida é grande demais.", "The part number of the split ISO is too large.")));
                     continue;
                 }
                 var part = idx + 1;
@@ -140,7 +140,7 @@ public static class ItemClassifier
                     }
                     else
                     {
-                        rejected.Add((path, "Arquivo .bin que não foi reconhecido como jogo de PS1. Se for de PS1, adicione o .cue que vem com ele; PS2 só no formato .BIN.ENC ou em .iso."));
+                        rejected.Add((path, Say.In("Arquivo .bin que não foi reconhecido como jogo de PS1. Se for de PS1, adicione o .cue que vem com ele; PS2 só no formato .BIN.ENC ou em .iso.", ".bin file not recognised as a PS1 game. If it is one, add the .cue that comes with it; PS2 only as .BIN.ENC or .iso.")));
                     }
                     break;
                 case ".jpg" or ".jpeg" or ".png":
@@ -153,10 +153,10 @@ public static class ItemClassifier
                     items.Add(Package(fi));
                     break;
                 case ".zip" or ".rar" or ".7z":
-                    rejected.Add((path, "Arquivo compactado: o programa não abre. Extraia no computador (botão direito no arquivo, Extrair tudo) e arraste a pasta que sair; o programa acha os arquivos dentro dela."));
+                    rejected.Add((path, Say.In("Arquivo compactado: o programa não abre. Extraia no computador (botão direito no arquivo, Extrair tudo) e arraste a pasta que sair; o programa acha os arquivos dentro dela.", "Compressed file: the program does not open it. Extract it on the computer (right-click the file, Extract All) and drag the resulting folder; the program finds the files inside it.")));
                     break;
                 default:
-                    rejected.Add((path, $"Tipo de arquivo não suportado ({(fi.Extension.Length == 0 ? "sem extensão" : fi.Extension)}). Use .pkg, .p3t ou imagem de disco (.iso; PS1 em .cue com .bin; PS2 em .BIN.ENC)."));
+                    rejected.Add((path, Say.In($"Tipo de arquivo não suportado ({(fi.Extension.Length == 0 ? "sem extensão" : fi.Extension)}). Use .pkg, .p3t ou imagem de disco (.iso; PS1 em .cue com .bin; PS2 em .BIN.ENC).", $"Unsupported file type ({(fi.Extension.Length == 0 ? "no extension" : fi.Extension)}). Use .pkg, .p3t or a disc image (.iso; PS1 as .cue with .bin; PS2 as .BIN.ENC).")));
                     break;
             }
         }
@@ -183,7 +183,7 @@ public static class ItemClassifier
             if (disc is null && asked is not null)
                 pendingCovers.Add((cover.FullName, asked));   // a imagem ainda espera a pessoa dizer o que é
             else if (disc is null)
-                rejected.Add((cover.FullName, "Imagem sem jogo correspondente. Para enviar uma capa, adicione-a junto com a imagem de disco de mesmo nome (ex.: Jogo.iso e Jogo.jpg)."));
+                rejected.Add((cover.FullName, Say.In("Imagem sem jogo correspondente. Para enviar uma capa, adicione-a junto com a imagem de disco de mesmo nome (ex.: Jogo.iso e Jogo.jpg).", "Picture with no matching game. To send a cover, add it together with the disc image of the same name (for example Game.iso and Game.jpg).")));
             else
                 items.Add(disc with { LocalPath = cover.FullName, SizeBytes = cover.Length, Part = 1 + items.Count(i => i.GameKey == disc.GameKey && i.Kind == disc.Kind) });
         }
@@ -212,33 +212,33 @@ public static class ItemClassifier
             {
                 if (Transfer.FolderSender.HasLinks(info.FullName))
                 {
-                    rejected.Add((dir, "A pasta do jogo tem atalhos para outras pastas ou arquivos que estão só na nuvem. Esses pedaços não seriam enviados e o jogo chegaria incompleto. Deixe a pasta inteira no disco deste computador e adicione de novo."));
+                    rejected.Add((dir, Say.In("A pasta do jogo tem atalhos para outras pastas ou arquivos que estão só na nuvem. Esses pedaços não seriam enviados e o jogo chegaria incompleto. Deixe a pasta inteira no disco deste computador e adicione de novo.", "The game folder has shortcuts to other folders, or files that are only in the cloud. Those pieces would not be sent and the game would arrive incomplete. Keep the whole folder on this computer's disk and add it again.")));
                     return;
                 }
                 var name = info.Name;
                 if (name.Any(c => c > 126 || c < 32) || name.Length > 100)
                 {
-                    rejected.Add((dir, "Jogo em pasta com nome que o PS3 pode não aceitar (acentos, símbolos ou nome longo demais). Renomeie a pasta usando só letras sem acento, números e espaços."));
+                    rejected.Add((dir, Say.In("Jogo em pasta com nome que o PS3 pode não aceitar (acentos, símbolos ou nome longo demais). Renomeie a pasta usando só letras sem acento, números e espaços.", "Game folder with a name the PS3 may not accept (accents, symbols or too long). Rename the folder using only unaccented letters, numbers and spaces.")));
                     return;
                 }
                 var size = Transfer.FolderSender.Files(info.FullName).Sum(f => f.Size);
                 items.Add(new QueueItem(info.FullName, ItemKind.GameFolder, name, name, 1, size, GamesDir));
                 return;
             }
-            if (depth >= MaxFolderDepth) { rejected.Add((dir, "Pasta dentro de pasta além do que o programa abre. Adicione-a direto.")); return; }
+            if (depth >= MaxFolderDepth) { rejected.Add((dir, Say.In("Pasta dentro de pasta além do que o programa abre. Adicione-a direto.", "Folders nested deeper than the program opens. Add this one directly."))); return; }
             var files = info.GetFiles();
             var dirs = info.GetDirectories();
-            if (depth == 0 && files.Length == 0 && dirs.Length == 0) { rejected.Add((dir, "Pasta vazia.")); return; }
+            if (depth == 0 && files.Length == 0 && dirs.Length == 0) { rejected.Add((dir, Say.In("Pasta vazia.", "Empty folder."))); return; }
             foreach (var f in files)
             {
-                if (all.Count >= MaxFilesFromFolder) { rejected.Add((dir, $"A pasta tem mais de {MaxFilesFromFolder} arquivos; os demais ficaram de fora. Adicione em levas menores.")); return; }
+                if (all.Count >= MaxFilesFromFolder) { rejected.Add((dir, Say.In($"A pasta tem mais de {MaxFilesFromFolder} arquivos; os demais ficaram de fora. Adicione em levas menores.", $"The folder has more than {MaxFilesFromFolder} files; the rest were left out. Add them in smaller batches."))); return; }
                 all.Add(f.FullName);
             }
             foreach (var d in dirs) AddFolder(d.FullName, depth + 1, all, items, rejected);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            rejected.Add((dir, "Não foi possível ler a pasta: " + e.Message));
+            rejected.Add((dir, Say.In("Não foi possível ler a pasta: ", "Could not read the folder: ") + e.Message));
         }
     }
 
@@ -255,27 +255,27 @@ public static class ItemClassifier
     private static void AddCue(string cuePath, List<QueueItem> items, List<(string, string)> rejected, HashSet<string> cueBins)
     {
         var cue = new FileInfo(cuePath);
-        if (!cue.Exists) { rejected.Add((cuePath, "Arquivo não encontrado.")); return; }
+        if (!cue.Exists) { rejected.Add((cuePath, Say.In("Arquivo não encontrado.", "File not found."))); return; }
         string text;
         try
         {
-            if (cue.Length > 1024 * 1024) { rejected.Add((cuePath, "Arquivo .cue grande demais para ser uma lista de faixas.")); return; }
+            if (cue.Length > 1024 * 1024) { rejected.Add((cuePath, Say.In("Arquivo .cue grande demais para ser uma lista de faixas.", ".cue file too large to be a list of tracks."))); return; }
             text = File.ReadAllText(cue.FullName);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            rejected.Add((cuePath, "Não foi possível ler o arquivo .cue."));
+            rejected.Add((cuePath, Say.In("Não foi possível ler o arquivo .cue.", "Could not read the .cue file.")));
             return;
         }
 
         var folder = cue.DirectoryName!;
         // Só o nome do arquivo conta: um .cue não pode apontar para fora da própria pasta.
         var bins = CueFile.Matches(text).Select(m => Path.Combine(folder, Path.GetFileName(m.Groups[1].Value))).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-        if (bins.Count == 0) { rejected.Add((cuePath, "O arquivo .cue não cita nenhum arquivo de jogo.")); return; }
+        if (bins.Count == 0) { rejected.Add((cuePath, Say.In("O arquivo .cue não cita nenhum arquivo de jogo.", "The .cue file names no game file."))); return; }
         var missing = bins.FirstOrDefault(b => !File.Exists(b));
         if (missing is not null)
         {
-            rejected.Add((cuePath, $"O .cue cita \"{Path.GetFileName(missing)}\", que não está na mesma pasta. O jogo não foi adicionado."));
+            rejected.Add((cuePath, Say.In($"O .cue cita \"{Path.GetFileName(missing)}\", que não está na mesma pasta. O jogo não foi adicionado.", $"The .cue names \"{Path.GetFileName(missing)}\", which is not in the same folder. The game was not added.")));
             return;
         }
 

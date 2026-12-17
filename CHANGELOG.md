@@ -3,7 +3,31 @@
 As mudanças de cada versão, a mais nova primeiro. O número da versão fica num lugar só: `Directory.Build.props`. A
 janela **Sobre** mostra esse número.
 
-## [Ainda não lançado]
+## [0.4.0] — versão de testes
+
+- **Aviso de versão nova:** ao abrir, o programa consulta a página dele no GitHub e mostra uma faixa no alto da janela
+  quando há versão mais nova. Nada é baixado sozinho; o aviso pode ser desligado na janela Sobre.
+- **Inglês:** as dúvidas frequentes, os motivos de recusa de arquivo, a lista de programas e as mensagens de erro que
+  ainda saíam em português agora seguem o idioma do programa.
+- **Janela Sobre:** a lista de onde o programa usa a internet estava incompleta (faltava a tela Temas).
+- **Dúvidas frequentes:** corrigido o que dizia sobre arquivo de mais de 4 GB no modo rede instável e sobre apagar
+  itens que o programa não enviou.
+- **Leitor de tela:** as dúvidas frequentes eram anunciadas com um nome interno antes do texto; recusas de arquivo, dicas
+  de conexão e respostas do resumo agora são faladas quando aparecem.
+- **Envio:** um arquivo com o mesmo nome de outro já enviado podia ser juntado ao antigo, ou dado por já enviado. Agora o
+  programa confere se é o mesmo arquivo: se não for, tema e capa enviados por ele são trocados e o resto ganha outro nome.
+- **Fila:** a fila guardada de um PS3 não é mais usada ao enviar para outro; arquivo do computador que não pode ser lido
+  tem aviso próprio, em vez de "a conexão caiu"; uma pasta grande não trava mais a janela ao ser adicionada.
+- **Modo rede instável:** uma consulta que falha no meio não derruba mais o envio.
+- **Saves:** com um save sendo copiado, a fila, o reiniciar e o desligar esperam, e fechar o programa pergunta antes. Fechar
+  também pergunta com uma ISO sendo criada ou extraída.
+- **Programas e Temas:** com a fila em andamento, o programa dizia que o arquivo estava na fila sem ele estar. Um site que
+  não responde não deixa mais o download esperando para sempre.
+- **Ferramentas:** criar ISO recusa, dizendo qual, pasta com atalho ou com pedaço faltando de arquivo dividido; antes a
+  imagem saía incompleta sem aviso.
+- **Biblioteca e Console:** nomes que só diferem em maiúsculas não impedem mais a lista; tempo ligado acima de 24 horas
+  aparecia em dias.
+- **Botões desligados:** nas telas Conectar e Fila, o motivo aparece escrito, não só ao passar o mouse.
 
 ## [0.3.0] — versão de testes
 

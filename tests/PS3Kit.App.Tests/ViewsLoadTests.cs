@@ -113,12 +113,12 @@ public sealed class ViewsLoadTests : IDisposable
                 library.Details.GetAwaiter().GetResult();
                 Show("biblioteca", new LibraryView { DataContext = library });
 
-                var programs = new ProgramsViewModel(dialogs, new NoShell(), null, Path.GetTempPath(), _ => { });
+                var programs = new ProgramsViewModel(dialogs, new NoShell(), null, Path.GetTempPath(), _ => true);
                 programs.Attach(libNet.Session);
                 programs.Rows[5].AvailableText = string.Format(Format.PtBr, Strings.Programs_Available, "v2.4.0", "6 MB");
                 Show("programas", new ProgramsView { DataContext = programs });
 
-                var themes = new ThemesViewModel(new NoShell(), new SampleThemes(), Path.GetTempPath(), (_, _) => { });
+                var themes = new ThemesViewModel(new NoShell(), new SampleThemes(), Path.GetTempPath(), (_, _) => true);
                 themes.OpenedAsync().GetAwaiter().GetResult();
                 themes.Previews.GetAwaiter().GetResult();
                 themes.Rows[0].Status = string.Format(Format.PtBr, Strings.Themes_Queued, themes.Rows[0].Name);

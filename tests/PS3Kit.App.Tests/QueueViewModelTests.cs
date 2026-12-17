@@ -133,6 +133,7 @@ public sealed class QueueViewModelTests : IDisposable
         queue.AddItems([Pkg("Jogo", 1)]);
         var run = queue.StartCommand.ExecuteAsync(null);
         await net.Sender.Started.Task;
+        for (var i = 0; i < 200 && queue.ProgressDetail is null; i++) await Task.Delay(10);   // the screen follows on its own thread
 
         Assert.Equal(Strings.Queue_SendWaiting, queue.ProgressDetail);
         Assert.Null(queue.SpeedText);

@@ -22,6 +22,11 @@ public partial class ConnectView : UserControl
             vm.ConnectCommand.Execute(null);
     }
 
+    private void OnShown(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (sender is TextBlock text) LiveRegion.Announce(text);
+    }
+
     private void OnSpoken(object? sender, DataTransferEventArgs e)
     {
         if (e.TargetObject is TextBlock text) LiveRegion.Announce(text);

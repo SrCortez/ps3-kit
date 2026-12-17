@@ -15,6 +15,10 @@ public enum IsoBuildProblem
     TooManyFolders,
     /// <summary>Um arquivo mudou de tamanho entre a leitura da pasta e a gravação.</summary>
     SourceChanged,
+    /// <summary>Há um atalho para outro lugar, ou um arquivo que só está na nuvem: a imagem sairia sem ele.</summary>
+    Link,
+    /// <summary>Falta um pedaço de um arquivo partido em .66600, .66601…</summary>
+    MissingPart,
 }
 
 public sealed class IsoBuildException(IsoBuildProblem problem, string detail) : Exception(detail)
@@ -105,9 +109,9 @@ public static partial class Ps3IsoBuilder
         if (maxExtent == 0 || maxExtent % Sector != 0) throw new ArgumentOutOfRangeException(nameof(maxExtent));
         var rootPath = Path.GetFullPath(gameFolder);
         var sfo = SfoFile.Read(Path.Combine(rootPath, "PS3_GAME", "PARAM.SFO"))
-            ?? throw new IsoBuildException(IsoBuildProblem.NotAGameFolder, "A pasta não tem PS3_GAME\\PARAM.SFO.");
+            ?? throw new IsoBuildException(IsoBuildProblem.NotAGameFolder, Say.In("A pasta não tem PS3_GAME\\PARAM.SFO.", "The folder has no PS3_GAME\\PARAM.SFO."));
         var id = sfo.FirstOrDefault(f => f.Key == "TITLE_ID").Value?.Trim() ?? "";
-        if (!TitleIdShape().IsMatch(id)) throw new IsoBuildException(IsoBuildProblem.NotAGameFolder, "O PARAM.SFO da pasta não tem o identificador do jogo.");
+        if (!TitleIdShape().IsMatch(id)) throw new IsoBuildException(IsoBuildProblem.NotAGameFolder, Say.In("O PARAM.SFO da pasta não tem o identificador do jogo.", "The folder's PARAM.SFO does not have the game's identifier."));
         var title = sfo.FirstOrDefault(f => f.Key == "TITLE").Value?.Trim() ?? "";
 
         var layout = new Ps3IsoLayout { TitleId = id, Title = title, MaxExtent = maxExtent };
@@ -129,9 +133,12 @@ public static partial class Ps3IsoBuilder
             ct.ThrowIfCancellationRequested();
             var dir = layout.Dirs[i];
             var entries = new DirectoryInfo(dir.FullPath).EnumerateFileSystemInfos()
-                .Where(e => (e.Attributes & FileAttributes.ReparsePoint) == 0)   // atalho de pasta poderia dar a volta em si mesmo
                 .OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase).ToList();
             var isUpdate = dir.Name.Equals("PS3_UPDATE", StringComparison.OrdinalIgnoreCase);
+            // Atalho não é seguido (poderia dar a volta em si mesmo), e pular calado daria uma imagem com um buraco.
+            if (entries.FirstOrDefault(e => (e.Attributes & FileAttributes.ReparsePoint) != 0) is { } link)
+                throw new IsoBuildException(IsoBuildProblem.Link, link.FullName);
+            var joined = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             foreach (var file in entries.OfType<FileInfo>())
             {
@@ -148,10 +155,16 @@ public static partial class Ps3IsoBuilder
                         var part = new FileInfo(Path.Combine(dir.FullPath, $"{name}.666{n:00}"));
                         if (!part.Exists) break;
                         sources.Add(part.FullName);
+                        joined.Add(part.Name);
                         size += part.Length;
                     }
                 }
-                else if (SplitPart().IsMatch(name)) continue;
+                else if (SplitPart().IsMatch(name))
+                {
+                    // Os pedaços vêm depois do .66600 na ordem; o que nenhum .66600 juntou está sem o começo ou depois de um buraco.
+                    if (!joined.Contains(name)) throw new IsoBuildException(IsoBuildProblem.MissingPart, file.FullName);
+                    continue;
+                }
                 CheckName(name, file.FullName);
                 dir.Files.Add(new Item { Name = name, Sources = sources, Size = size, Modified = file.LastWriteTimeUtc });
                 layout.FileCount++;
@@ -160,7 +173,7 @@ public static partial class Ps3IsoBuilder
             foreach (var sub in entries.OfType<DirectoryInfo>())
             {
                 CheckName(sub.Name, sub.FullName);
-                if (layout.Dirs.Count >= MaxFolders) throw new IsoBuildException(IsoBuildProblem.TooManyFolders, $"A pasta tem mais de {MaxFolders} pastas dentro.");
+                if (layout.Dirs.Count >= MaxFolders) throw new IsoBuildException(IsoBuildProblem.TooManyFolders, Say.In($"A pasta tem mais de {MaxFolders} pastas dentro.", $"The folder has more than {MaxFolders} folders inside."));
                 var child = new Dir { Name = sub.Name, FullPath = sub.FullName, Parent = i + 1, Modified = sub.LastWriteTimeUtc };
                 dir.Dirs.Add(child);
                 layout.Dirs.Add(child);
@@ -411,7 +424,7 @@ public static partial class Ps3IsoBuilder
     /// </summary>
     public static async Task WriteAsync(Ps3IsoLayout layout, string isoPath, IProgress<double>? progress, CancellationToken ct)
     {
-        if (File.Exists(isoPath)) throw new IOException("Já existe um arquivo com este nome.");
+        if (File.Exists(isoPath)) throw new IOException(Say.In("Já existe um arquivo com este nome.", "A file with this name already exists."));
         var part = isoPath + ".part";
         var total = Math.Max(1, layout.IsoBytes);
         long done = 0;
@@ -427,7 +440,7 @@ public static partial class Ps3IsoBuilder
                 foreach (var f in layout.Dirs.SelectMany(d => d.Files))
                 {
                     ct.ThrowIfCancellationRequested();
-                    if (iso.Position != (long)f.Lba * Sector) throw new InvalidOperationException("A gravação saiu do lugar planejado.");
+                    if (iso.Position != (long)f.Lba * Sector) throw new InvalidOperationException(Say.In("A gravação saiu do lugar planejado.", "The writing left its planned place."));
                     long written = 0;
                     foreach (var source in f.Sources)
                     {
@@ -446,7 +459,7 @@ public static partial class Ps3IsoBuilder
                     var pad = (int)((Sector - written % Sector) % Sector);
                     if (pad > 0) { await iso.WriteAsync(zeros.AsMemory(0, pad), ct); done += pad; }
                 }
-                if (iso.Position != layout.IsoBytes) throw new InvalidOperationException("A imagem saiu com tamanho diferente do planejado.");
+                if (iso.Position != layout.IsoBytes) throw new InvalidOperationException(Say.In("A imagem saiu com tamanho diferente do planejado.", "The image came out with a size different from the planned one."));
                 await iso.FlushAsync(ct);
             }
             File.Move(part, isoPath);

@@ -14,6 +14,16 @@ public class FaqTests
         Assert.DoesNotContain(blocks, b => b.Text.Contains('`'));
         Assert.DoesNotContain(blocks, b => b.Text.Contains("fonte única", StringComparison.Ordinal));
         Assert.Equal(FaqBlockKind.Heading, blocks[0].Kind);
+        Assert.All(blocks, b => Assert.Equal(b.Text, b.ToString()));
+    }
+
+    [Fact]
+    public void Faq_English_HasTheSameSectionsAndQuestions_InTheSameOrder()
+    {
+        var pt = new FaqViewModel(FaqViewModel.ReadEmbedded(Language.Portuguese)).Blocks;
+        var en = new FaqViewModel(FaqViewModel.ReadEmbedded(Language.English)).Blocks;
+        Assert.Equal(pt.Select(b => b.Kind), en.Select(b => b.Kind));
+        Assert.DoesNotContain(en, b => b.Text.Any(c => "áàâãéêíóôõúç".Contains(char.ToLowerInvariant(c))));
     }
 
     [Fact]

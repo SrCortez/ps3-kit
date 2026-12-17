@@ -37,7 +37,13 @@ public static class VerifiedDownload
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, url);
             request.Headers.UserAgent.ParseAdd("PS3Kit");
-            using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+            // Site que aceita e não responde, ou conexão que para de entregar sem fechar: sem isto a espera não teria fim.
+            using var stalled = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            stalled.CancelAfter(idle);
+            HttpResponseMessage answer;
+            try { answer = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, stalled.Token); }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new IOException(Say.In("o site não respondeu", "the site did not answer")); }
+            using var response = answer;
             response.EnsureSuccessStatusCode();
             using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             long total = 0;
@@ -46,28 +52,26 @@ public static class VerifiedDownload
             {
                 var buffer = new byte[1 << 16];
                 int read;
-                // Conexão que para de entregar sem fechar: sem isto o download ficaria esperando para sempre.
-                using var stalled = CancellationTokenSource.CreateLinkedTokenSource(ct);
                 while (true)
                 {
                     stalled.CancelAfter(idle);
                     try { read = await input.ReadAsync(buffer, stalled.Token); }
                     catch (OperationCanceledException) when (!ct.IsCancellationRequested)
                     {
-                        throw new IOException("o download parou de receber dados");
+                        throw new IOException(Say.In("o download parou de receber dados", "the download stopped receiving data"));
                     }
                     if (read <= 0) break;
                     total += read;
                     // Mais do que o anunciado: para já, sem encher o disco.
-                    if (total > size) throw new DownloadMismatchException("o arquivo é maior do que o anunciado");
+                    if (total > size) throw new DownloadMismatchException(Say.In("o arquivo é maior do que o anunciado", "the file is larger than announced"));
                     sha.AppendData(buffer, 0, read);
                     await output.WriteAsync(buffer.AsMemory(0, read), ct);
                     progress?.Report((double)total / size);
                 }
             }
-            if (total != size) throw new DownloadMismatchException("o arquivo chegou incompleto");
+            if (total != size) throw new DownloadMismatchException(Say.In("o arquivo chegou incompleto", "the file arrived incomplete"));
             if (!string.Equals(Convert.ToHexStringLower(sha.GetHashAndReset()), sha256, StringComparison.Ordinal))
-                throw new DownloadMismatchException("a soma do arquivo baixado não confere com a publicada");
+                throw new DownloadMismatchException(Say.In("a soma do arquivo baixado não confere com a publicada", "the checksum of the downloaded file does not match the published one"));
             File.Move(part, final, overwrite: true);
             ok = true;
             return final;

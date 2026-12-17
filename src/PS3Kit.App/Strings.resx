@@ -109,8 +109,8 @@ Leva alguns segundos; os jogos novos aparecem na pasta do webMAN no menu do PS3.
   <data name="Console_OpenReleasePage" xml:space="preserve"><value>Abrir a página do autor</value></data>
   <data name="Console_HintsTitle" xml:space="preserve"><value>Dicas</value></data>
   <data name="Console_FtpHint" xml:space="preserve"><value>Qualquer aparelho da sua rede consegue falar com o webMAN. Se a rede é dividida com outras pessoas, vale pôr senha no FTP e limitar o acesso ao seu computador, nas Configurações do webMAN (no PS3). Depois, informe o usuário e a senha em "FTP com senha", na tela Conectar.</value></data>
-  <data name="Console_LowSpaceHint" xml:space="preserve"><value>Pouco espaço livre. Um jogo em pacote precisa, durante a instalação, de espaço para o pacote e para o jogo instalado ao mesmo tempo. Além de apagar o que não usa mais, o webMAN tem um comando que libera a parte do HD que o sistema reserva; o efeito dele ainda não foi medido, então o PS3 Kit não o usa por conta própria.</value></data>
-  <data name="About_Internet" xml:space="preserve"><value>Internet: o programa só a usa em dois lugares, os dois no GitHub dos autores: para ler se há versão nova do webMAN MOD (pode ser desligado na tela Console) e, na tela Programas, para ver versões e baixar quando você clica. Nada seu é enviado. Cada programa da tela Programas tem autor e licença próprios, mostrados lá; o PS3 Kit não os redistribui, só os busca na página do autor.</value></data>
+  <data name="Console_LowSpaceHint" xml:space="preserve"><value>Pouco espaço livre. Um jogo em pacote precisa, durante a instalação, de espaço para o pacote e para o jogo instalado ao mesmo tempo. Apague do PS3 o que não usa mais antes de enviar.</value></data>
+  <data name="About_Internet" xml:space="preserve"><value>Internet: o programa a usa em quatro lugares. No GitHub: ao abrir, para ver se há versão nova do PS3 Kit (dá para desligar aqui embaixo); na tela Console, para ver se há versão nova do webMAN MOD (dá para desligar lá); e na tela Programas, para ver versões e baixar quando você clica. No site do ThemeLab PS: na tela Temas, para ler a lista, as prévias e o tema que você escolher. Nada seu é enviado. Cada programa da tela Programas tem autor e licença próprios, mostrados lá; o PS3 Kit não os redistribui, só os busca na página do autor.</value></data>
   <data name="Main_Library" xml:space="preserve"><value>Biblioteca</value></data>
   <data name="Library_Title" xml:space="preserve"><value>Biblioteca — o que está no PS3 {0}</value></data>
   <data name="Library_Reload" xml:space="preserve"><value>_Ler de novo</value></data>
@@ -191,8 +191,8 @@ O arquivo é apagado do HD do console e não vai para lixeira nenhuma. A cópia 
   <data name="Programs_OpenPage" xml:space="preserve"><value>Abrir a página do autor</value></data>
   <data name="Programs_PageOnly" xml:space="preserve"><value>O PS3 Kit não baixa este: a página do autor não publica a soma do arquivo, não tem versões publicadas ou a licença não foi identificada. Baixe você na página e use "Já baixei, instalar".</value></data>
   <data name="Programs_Downloading" xml:space="preserve"><value>Baixando e conferindo…</value></data>
-  <data name="Programs_Queued" xml:space="preserve"><value>{0} foi conferido e está na fila. Clique em Iniciar na fila para enviar e instalar.</value></data>
-  <data name="Programs_PickedQueued" xml:space="preserve"><value>O arquivo escolhido está na fila. Clique em Iniciar na fila para enviar e instalar.</value></data>
+  <data name="Programs_Queued" xml:space="preserve"><value>{0} foi conferido e está na fila. Clique em Enviar e instalar na tela Fila.</value></data>
+  <data name="Programs_PickedQueued" xml:space="preserve"><value>O arquivo escolhido está na fila. Clique em Enviar e instalar na tela Fila.</value></data>
   <data name="Programs_Mismatch" xml:space="preserve"><value>Recusado: {0}. O arquivo baixado foi apagado. Tente de novo; se repetir, não instale e avise o autor.</value></data>
   <data name="Programs_DownloadFailed" xml:space="preserve"><value>O download não terminou (internet caiu ou a pasta não aceitou o arquivo). Nada ficou pela metade; tente de novo.</value></data>
   <data name="Programs_RateLimited" xml:space="preserve"><value>O GitHub limitou as consultas vindas da sua internet (são 60 por hora). Tente daqui a uma hora, ou abra a página do autor.</value></data>
@@ -289,7 +289,7 @@ Se o do PS3 for mais novo, você perde o progresso feito depois. Gravar por cima
   <data name="Programs_PickTitle" xml:space="preserve"><value>Escolha o arquivo que você já baixou</value></data>
   <data name="Main_Faq" xml:space="preserve"><value>Dúvidas frequentes</value></data>
   <data name="Main_About" xml:space="preserve"><value>Sobre</value></data>
-  <data name="Close_QueueActive" xml:space="preserve"><value>A fila ainda está em andamento. Se fechar agora, o envio para no meio e o programa deixa de acompanhar a instalação, mas nada se perde: a fila fica guardada, o PS3 termina sozinho a instalação que já começou e, ao abrir o programa de novo, você pode continuar de onde parou.
+  <data name="Close_QueueActive" xml:space="preserve"><value>A fila ainda está em andamento. Se fechar agora, o envio para no meio e o programa deixa de acompanhar a instalação, mas nada se perde: a fila fica guardada, o PS3 termina sozinho a instalação que já começou e, ao abrir o programa de novo, você pode continuar a fila (no modo rede instável, o arquivo do momento recomeça).
 
 Fechar mesmo assim?</value></data>
   <data name="Resume_Question" xml:space="preserve"><value>A última fila não chegou ao fim: faltam {0} arquivo(s), de {1} item(ns).
@@ -399,7 +399,7 @@ O que estiver aberto no PS3 fecha.</value></data>
   <data name="Queue_InstallingLast" xml:space="preserve"><value>Já estamos quase concluindo. Aguarde a instalação do último item.</value></data>
   <data name="Queue_SendWaiting" xml:space="preserve"><value>A conexão com o PS3 caiu. O envio continua sozinho quando ele voltar a responder; pode levar alguns minutos.</value></data>
   <data name="Queue_ProgressDetail" xml:space="preserve"><value>{0} de {1}</value></data>
-  <data name="Queue_Stopped" xml:space="preserve"><value>Fila parada. O que não terminou continua na lista; o envio interrompido retoma de onde parou.</value></data>
+  <data name="Queue_Stopped" xml:space="preserve"><value>Fila parada. O que não terminou continua na lista. O envio interrompido retoma de onde parou; no modo rede instável, o arquivo do momento recomeça.</value></data>
   <data name="Queue_AlreadyOnPs3" xml:space="preserve"><value>O PS3 já tem conteúdo com este identificador ({0}). Se for o mesmo arquivo, enviar de novo só reinstala por cima.</value></data>
   <data name="Queue_Remaining" xml:space="preserve"><value>Falta {0} para terminar a fila</value></data>
   <data name="Queue_RunFailed" xml:space="preserve"><value>A fila parou por um erro inesperado.</value></data>
@@ -461,7 +461,7 @@ O que estiver aberto no PS3 fecha.</value></data>
   <data name="Themes_Send" xml:space="preserve"><value>Enviar para o PS3</value></data>
   <data name="Themes_OpenPage" xml:space="preserve"><value>Ver no site</value></data>
   <data name="Themes_Downloading" xml:space="preserve"><value>Baixando e conferindo…</value></data>
-  <data name="Themes_Queued" xml:space="preserve"><value>{0} foi conferido e está na fila. Clique em Iniciar na fila para enviar; no resumo aparece o botão para aplicar o tema.</value></data>
+  <data name="Themes_Queued" xml:space="preserve"><value>{0} foi conferido e está na fila. Clique em Enviar e instalar na tela Fila; no resumo aparece o botão para aplicar o tema.</value></data>
   <data name="Themes_Mismatch" xml:space="preserve"><value>Recusado: {0}. O arquivo baixado foi apagado. Tente de novo; se repetir, não envie e avise o ThemeLab PS.</value></data>
   <data name="Themes_DownloadFailed" xml:space="preserve"><value>O download não terminou (internet caiu ou a pasta não aceitou o arquivo). Nada ficou pela metade; tente de novo.</value></data>
   <data name="Programs_PickOdd" xml:space="preserve"><value>O arquivo escolhido ({0}) não tem o nome com que o autor publica {1}. Pode ser outro programa, ou o mesmo com o nome trocado. Pôr na fila assim mesmo?</value></data>
@@ -483,4 +483,23 @@ O que estiver aberto no PS3 fecha.</value></data>
   <data name="Tools_BuildNameTooLong" xml:space="preserve"><value>Este nome é comprido demais para caber numa imagem de disco: {0}</value></data>
   <data name="Tools_BuildChanged" xml:space="preserve"><value>Um arquivo mudou enquanto a imagem era gravada: {0}. Nada ficou gravado; tente de novo com a pasta parada.</value></data>
   <data name="Tools_BuildFailed" xml:space="preserve"><value>A criação da imagem parou: {0}</value></data>
+  <data name="Update_Text" xml:space="preserve"><value>Saiu o PS3 Kit {0}. Você está usando a {1}.</value></data>
+  <data name="Update_Open" xml:space="preserve"><value>Ver a versão nova</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Agora não</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Avisar ao abrir quando sair versão nova do PS3 Kit</value></data>
+  <data name="Reason_ReadingFiles" xml:space="preserve"><value>Lendo os arquivos escolhidos…</value></data>
+  <data name="Reason_SaveCopying" xml:space="preserve"><value>Espere a cópia do save terminar, na tela Saves.</value></data>
+  <data name="Console_SaveCopying" xml:space="preserve"><value>Um save está sendo copiado: reiniciar ou desligar agora cortaria a cópia.</value></data>
+  <data name="Close_SaveCopying" xml:space="preserve"><value>Um save ainda está sendo copiado. Se fechar agora, a cópia para no meio; se for uma restauração, o save no PS3 pode ficar incompleto.
+
+Fechar mesmo assim?</value></data>
+  <data name="Close_ToolWriting" xml:space="preserve"><value>Uma ISO ainda está sendo criada ou extraída. Se fechar agora, o que já foi gravado fica pela metade e não serve.
+
+Fechar mesmo assim?</value></data>
+  <data name="Queue_TakesNothingNow" xml:space="preserve"><value>{0} foi baixado e conferido, mas não entrou na fila: ela está em andamento. Espere a fila terminar e clique de novo.</value></data>
+  <data name="Programs_PickedNotTaken" xml:space="preserve"><value>O arquivo não entrou na fila: ela está em andamento. Espere a fila terminar e escolha de novo.</value></data>
+  <data name="Library_ReadFailed" xml:space="preserve"><value>Não foi possível montar a lista do que há no PS3. Os detalhes ficaram no registro de erros. Clique em Ler de novo.</value></data>
+  <data name="Tools_BuildLink" xml:space="preserve"><value>A pasta tem um atalho, ou um arquivo que só está na nuvem, e a imagem sairia sem ele: {0}. Troque pelo arquivo de verdade e tente de novo.</value></data>
+  <data name="Tools_BuildMissingPart" xml:space="preserve"><value>Falta um pedaço de um arquivo dividido (.66600, .66601…). Este ficou sem o anterior: {0}</value></data>
+  <data name="PartFailure_LocalFile" xml:space="preserve"><value>não foi possível ler o arquivo neste computador. Veja se ele continua no lugar e se outro programa não o está usando, e tente de novo.</value></data>
 </root>

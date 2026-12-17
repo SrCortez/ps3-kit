@@ -67,6 +67,9 @@ public sealed partial class SavesViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(RestoreCommand), nameof(LoadCommand))]
     public partial bool IsBusy { get; private set; }
 
+    /// <summary>A save is going to or coming from the PS3: turning it off, closing or starting the queue now would cut the copy.</summary>
+    [ObservableProperty] public partial bool IsCopying { get; private set; }
+
     private CancellationTokenSource? _iconsStop;
 
     /// <summary>The fetching of the pictures started by the last load; the tests wait on it.</summary>
@@ -166,7 +169,7 @@ public sealed partial class SavesViewModel : ObservableObject
         if (_queueRunning()) { Status = Strings.Console_QueueRunning; return; }
         Leave();
         await Icons;
-        IsBusy = true;
+        IsBusy = IsCopying = true;
         Refresh();
         Status = string.Format(Format.PtBr, Strings.Saves_BackingUp, row.Name);
         try
@@ -181,7 +184,7 @@ public sealed partial class SavesViewModel : ObservableObject
         }
         finally
         {
-            IsBusy = false;
+            IsBusy = IsCopying = false;
             Refresh();
         }
     }
@@ -193,12 +196,12 @@ public sealed partial class SavesViewModel : ObservableObject
         if (_dialogs.PickSaveZip(Folder) is not { } zip) return;
         Leave();
         await Icons;
-        IsBusy = true;
+        IsBusy = IsCopying = true;
         Refresh();
         var writing = false;   // until the copy starts, a failure has left the console as it was
         try
         {
-            var backup = SaveStore.ReadBackup(zip);
+            var backup = await Task.Run(() => SaveStore.ReadBackup(zip));
             var name = backup.Manifest.Title is { Length: > 0 } t ? t : backup.Manifest.Dir;
             var users = await SaveStore.UsersAsync(session.Web, CancellationToken.None);
             if (!users.Contains(backup.Manifest.User))
@@ -217,7 +220,7 @@ public sealed partial class SavesViewModel : ObservableObject
             writing = true;
             await using (var files = _openFiles(session))
                 await SaveStore.RestoreAsync(files, backup, CancellationToken.None);
-            IsBusy = false;
+            IsBusy = IsCopying = false;
             await LoadAsync();
             Status = string.Format(Format.PtBr, Strings.Saves_Restored, name);
         }
@@ -227,7 +230,7 @@ public sealed partial class SavesViewModel : ObservableObject
         }
         finally
         {
-            IsBusy = false;
+            IsBusy = IsCopying = false;
             Refresh();
         }
     }

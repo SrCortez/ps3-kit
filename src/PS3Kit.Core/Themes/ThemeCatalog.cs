@@ -57,14 +57,14 @@ public static class ThemeCatalog
     {
         JsonDocument doc;
         try { doc = JsonDocument.Parse(json); }
-        catch (JsonException e) { throw new CatalogException(CatalogProblem.Unreadable, "o catálogo não pôde ser lido", e); }
+        catch (JsonException e) { throw new CatalogException(CatalogProblem.Unreadable, Say.In("o catálogo não pôde ser lido", "the catalogue could not be read"), e); }
         using (doc)
         {
             var root = doc.RootElement;
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("formato", out var f) || !f.TryGetInt32(out var format)
                 || !root.TryGetProperty("temas", out var themes) || themes.ValueKind != JsonValueKind.Array)
-                throw new CatalogException(CatalogProblem.Unreadable, "o catálogo não tem o formato esperado");
-            if (format > Format) throw new CatalogException(CatalogProblem.NewerFormat, "o catálogo é de um formato mais novo do que este programa");
+                throw new CatalogException(CatalogProblem.Unreadable, Say.In("o catálogo não tem o formato esperado", "the catalogue is not in the expected format"));
+            if (format > Format) throw new CatalogException(CatalogProblem.NewerFormat, Say.In("o catálogo é de um formato mais novo do que este programa", "the catalogue is in a newer format than this program"));
 
             var list = new List<ThemeEntry>();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -157,7 +157,7 @@ public sealed class ThemeLabSource : IThemeSource
     {
         _http = http;
         _catalog = catalog ?? ThemeCatalog.Address;
-        if (!ThemeCatalog.Allowed(_catalog)) throw new ArgumentException("o catálogo tem de estar em https", nameof(catalog));
+        if (!ThemeCatalog.Allowed(_catalog)) throw new ArgumentException(Say.In("o catálogo tem de estar em https", "the catalogue must be on https"), nameof(catalog));
     }
 
     public TimeSpan IdleTimeout { get; init; } = TimeSpan.FromSeconds(60);
@@ -172,16 +172,16 @@ public sealed class ThemeLabSource : IThemeSource
         try
         {
             var bytes = await GetSmallAsync(_catalog, MaxCatalogBytes, ct)
-                ?? throw new CatalogException(CatalogProblem.Unreadable, "o catálogo é maior do que o esperado");
+                ?? throw new CatalogException(CatalogProblem.Unreadable, Say.In("o catálogo é maior do que o esperado", "the catalogue is larger than expected"));
             json = System.Text.Encoding.UTF8.GetString(bytes);
         }
         catch (HttpRequestException e) when (e.StatusCode == HttpStatusCode.NotFound)
         {
-            throw new CatalogException(CatalogProblem.NotFound, "o catálogo não foi encontrado", e);
+            throw new CatalogException(CatalogProblem.NotFound, Say.In("o catálogo não foi encontrado", "the catalogue was not found"), e);
         }
         catch (Exception e) when (e is HttpRequestException or IOException || (e is OperationCanceledException && !ct.IsCancellationRequested))
         {
-            throw new CatalogException(CatalogProblem.Offline, "sem resposta do site de temas", e);
+            throw new CatalogException(CatalogProblem.Offline, Say.In("sem resposta do site de temas", "no answer from the themes site"), e);
         }
         var list = ThemeCatalog.Parse(json, _catalog, language);
         _kept = (Clock(), json);   // só fica guardado o que foi lido inteiro
@@ -203,7 +203,7 @@ public sealed class ThemeLabSource : IThemeSource
         // Conferido de novo aqui: quem chama pode ter montado o registro à mão.
         if (ThemeCatalog.SameSite(theme.Url.AbsoluteUri, _catalog) is null || theme.Size is <= 0 or > ThemeCatalog.MaxBytes
             || !theme.FileName.EndsWith(".p3t", StringComparison.OrdinalIgnoreCase) || theme.FileName != Path.GetFileName(theme.FileName))
-            throw new DownloadMismatchException("o endereço do arquivo não é do site do catálogo");
+            throw new DownloadMismatchException(Say.In("o endereço do arquivo não é do site do catálogo", "the file's address is not on the catalogue's site"));
         return Gated();
 
         async Task<string> Gated()

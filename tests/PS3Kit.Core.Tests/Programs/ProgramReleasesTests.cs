@@ -169,6 +169,22 @@ public sealed class ProgramReleasesTests : IDisposable
         Assert.Empty(Directory.GetFiles(_dir));
     }
 
+    private sealed class NeverAnswers : HttpMessageHandler
+    {
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            await Task.Delay(Timeout.Infinite, ct);
+            throw new InvalidOperationException();
+        }
+    }
+
+    [Fact]
+    public async Task Download_SiteThatTakesTheRequestAndSaysNothing_GivesUp()
+    {
+        var source = new GitHubProgramSource(new HttpClient(new NeverAnswers()) { Timeout = Timeout.InfiniteTimeSpan }) { IdleTimeout = TimeSpan.FromMilliseconds(100) };
+        await Assert.ThrowsAsync<IOException>(() => source.DownloadAsync(Release(), _dir, null, default)).WaitAsync(TimeSpan.FromSeconds(20));
+    }
+
     private sealed class Collect(List<double> seen) : IProgress<double>
     {
         public void Report(double value) => seen.Add(value);

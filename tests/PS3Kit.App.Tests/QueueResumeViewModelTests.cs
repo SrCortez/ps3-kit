@@ -188,6 +188,25 @@ public sealed class QueueResumeViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task QueueKeptForAnotherConsole_IsNotTakenForInstalledHere()
+    {
+        // The same file, sent to console A and being installed there; now it goes to console B, which has nothing of it.
+        var one = Pkg("Jogo", 1);
+        _journal.UseConsole("aaaaaaaaaaaa");
+        _journal.Begin([one]);
+        _journal.Set(one, JournalPhase.InstallRequested, "1 - Jogo.pkg");
+        var queue = Make();
+        queue.Attach(_net.Session with { Info = _net.Session.Info with { ConsoleId = "bbbbbbbbbbbb" } });
+        queue.AddItems([one]);
+
+        await queue.StartCommand.ExecuteAsync(null);
+
+        Assert.Single(_net.Sender.Sent);
+        Assert.Single(_net.Web.Installs);
+        Assert.Empty(_dialogs.Questions);
+    }
+
+    [Fact]
     public async Task StoppedWhileInstalling_ThenStartedAgain_WatchesBeforeAskingAgain()
     {
         var queue = Make();

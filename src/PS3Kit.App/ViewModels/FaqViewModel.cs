@@ -9,6 +9,8 @@ public sealed record FaqBlock(FaqBlockKind Kind, string Text)
 {
     public bool IsHeading => Kind == FaqBlockKind.Heading;
     public bool IsQuestion => Kind == FaqBlockKind.Question;
+    /// <summary>What a screen reader says for the line.</summary>
+    public override string ToString() => Text;
 }
 
 /// <summary>
@@ -17,14 +19,15 @@ public sealed record FaqBlock(FaqBlockKind Kind, string Text)
 /// </summary>
 public sealed class FaqViewModel(string markdown)
 {
-    private const string Resource = "PS3Kit.App.duvidas-frequentes.md";
 
     public IReadOnlyList<FaqBlock> Blocks { get; } = Parse(markdown);
 
-    public static string ReadEmbedded()
+    /// <param name="language">The language of the program when not given.</param>
+    public static string ReadEmbedded(string? language = null)
     {
-        using var stream = typeof(FaqViewModel).Assembly.GetManifestResourceStream(Resource)
-            ?? throw new InvalidOperationException($"Embedded resource {Resource} is missing.");
+        var resource = (language ?? Language.Current) == Language.English ? "PS3Kit.App.frequent-questions.md" : "PS3Kit.App.duvidas-frequentes.md";
+        using var stream = typeof(FaqViewModel).Assembly.GetManifestResourceStream(resource)
+            ?? throw new InvalidOperationException($"Embedded resource {resource} is missing.");
         using var reader = new StreamReader(stream, new UTF8Encoding(false), detectEncodingFromByteOrderMarks: true);
         return reader.ReadToEnd();
     }

@@ -193,8 +193,15 @@ public static class PageParser
             rsx.Success ? int.Parse(rsx.Groups[1].Value, CultureInfo.InvariantCulture) : null,
             fan.Success ? int.Parse(fan.Groups[1].Value, CultureInfo.InvariantCulture) : null,
             FreeGb(cpursxHtml),
-            up.Success && TimeSpan.TryParse(up.Groups[1].Value, CultureInfo.InvariantCulture, out var t) ? t : null,
+            up.Success ? Uptime(up.Groups[1].Value) : null,
             activity.Success && activity.Groups[1].Value.Trim() is { Length: > 0 } a ? WebUtility.HtmlDecode(a) : null);
+    }
+
+    /// <summary>"horas:min:seg", com as horas passando de 24; o leitor do .NET tomaria "30:00:00" por trinta dias.</summary>
+    private static TimeSpan Uptime(string text)
+    {
+        var p = text.Split(':').Select(n => int.Parse(n, CultureInfo.InvariantCulture)).ToArray();
+        return new TimeSpan(p[0], p[1], p[2]);
     }
 
     // "CPU: 54°C (MAX: 68°C)" e "RSX: 59°C"; a linha em °F vem depois e não casa (exige C). O sinal de grau é

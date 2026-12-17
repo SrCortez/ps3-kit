@@ -81,8 +81,10 @@
 
             <!-- One button for both ways of getting the address (found on the network or typed), outside the two cards. -->
             <Button Content="{x:Static app:Strings.Connect_Connect}" Command="{Binding ConnectCommand}" IsDefault="True"
-                    Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,0,0,12"
+                    Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,0,0,4"
                     ToolTipService.ShowOnDisabled="True" views:DisabledReason.Text="{Binding ConnectDisabledReason}" />
+            <TextBlock Text="{Binding ConnectDisabledReason}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"
+                       Visibility="{Binding ConnectDisabledReason, Converter={StaticResource NullToCollapsed}}" />
 
             <TextBlock Text="{Binding Status, NotifyOnTargetUpdated=True}" TextWrapping="Wrap" Margin="0,0,0,8"
                        Binding.TargetUpdated="OnSpoken" AutomationProperties.LiveSetting="Polite"
@@ -93,7 +95,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Style="{StaticResource WarningBanner}" Margin="0,0,0,8">
-                            <TextBlock Text="{Binding}" TextWrapping="Wrap" Foreground="{DynamicResource BrushWarning}" />
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" Foreground="{DynamicResource BrushWarning}" Loaded="OnShown" AutomationProperties.LiveSetting="Polite" />
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

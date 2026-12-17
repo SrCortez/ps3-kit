@@ -1,6 +1,6 @@
 # PS3 Kit
 
-> **Versão de testes (0.3.0).** Pode ter falhas. Se algo der errado, avise.
+> **Versão de testes (0.4.0).** Pode ter falhas. Se algo der errado, avise.
 
 Programa grátis para Windows que envia pela rede de casa, para um PS3 desbloqueado, os arquivos que você já tem
 (pacotes `.pkg`, temas `.p3t`, imagens `.iso`) e manda o console instalar. Conversa com o
@@ -61,9 +61,10 @@ Página de versões: <https://github.com/SrCortez/ps3-kit/releases>. Site do pro
 - Não desbloqueia o PS3: não instala HEN nem firmware.
 - Não decripta, não reassina e não troca a identificação do console.
 - Não executa neste computador nada do que baixa, e não baixa programa nem tema sem você clicar.
-- Não tem conta, anúncio nem coleta de dados, e não se atualiza sozinho. Só fala com a internet em três lugares: na
-  tela Console, para consultar no GitHub se há webMAN mais novo (dá para desligar); na tela Programas, quando você
-  pede; e na tela Temas, que lê a lista e as prévias do site do ThemeLab PS quando é aberta.
+- Não tem conta, anúncio nem coleta de dados, e não se atualiza sozinho. Só fala com a internet em quatro lugares: ao
+  abrir, para ver no GitHub se saiu versão nova do PS3 Kit (dá para desligar na janela Sobre); na tela Console, para
+  consultar no GitHub se há webMAN mais novo (dá para desligar); na tela Programas, quando você pede; e na tela Temas,
+  que lê a lista e as prévias do site do ThemeLab PS quando é aberta.
 
 ## Aviso legal
 

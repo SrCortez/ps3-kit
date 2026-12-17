@@ -40,7 +40,7 @@ public static class IsoImage
             // Joliet: descritor suplementar com uma das três sequências de escape de UCS-2.
             if (block[0] == 2 && block[88] == 0x25 && block[89] == 0x2F && block[90] is 0x40 or 0x43 or 0x45) joliet ??= (byte[])block.Clone();
         }
-        var descriptor = joliet ?? primary ?? throw new IsoFormatException("O arquivo não é uma imagem de disco ISO 9660.");
+        var descriptor = joliet ?? primary ?? throw new IsoFormatException(Say.In("O arquivo não é uma imagem de disco ISO 9660.", "The file is not an ISO 9660 disc image."));
         var unicode = joliet is not null;
 
         var entries = new List<IsoEntry>();
@@ -54,14 +54,14 @@ public static class IsoImage
     private static void Walk(Stream iso, long lba, long length, string prefix, int depth, bool unicode, List<IsoEntry> entries, HashSet<long> seen, ref long budget, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
-        if (depth > MaxDepth) throw new IsoFormatException("A imagem tem pastas dentro de pastas além do razoável.");
-        if (!seen.Add(lba)) throw new IsoFormatException("A imagem tem uma pasta que aponta para si mesma.");
-        if (length <= 0 || length > 64L * 1024 * 1024 || lba * Sector + length > iso.Length) throw new IsoFormatException("A imagem tem uma pasta com tamanho inválido.");
+        if (depth > MaxDepth) throw new IsoFormatException(Say.In("A imagem tem pastas dentro de pastas além do razoável.", "The image has folders nested beyond reason."));
+        if (!seen.Add(lba)) throw new IsoFormatException(Say.In("A imagem tem uma pasta que aponta para si mesma.", "The image has a folder that points to itself."));
+        if (length <= 0 || length > 64L * 1024 * 1024 || lba * Sector + length > iso.Length) throw new IsoFormatException(Say.In("A imagem tem uma pasta com tamanho inválido.", "The image has a folder with an invalid size."));
 
         // Pastas que se sobrepõem passariam pela conferência de "aponta para si mesma" e fariam ler o disco por horas.
-        if ((budget -= length) < 0) throw new IsoFormatException("A imagem tem listas de pastas grandes demais para ser um disco de verdade.");
+        if ((budget -= length) < 0) throw new IsoFormatException(Say.In("A imagem tem listas de pastas grandes demais para ser um disco de verdade.", "The image has folder lists too large to be a real disc."));
         var data = new byte[length];
-        if (!ReadAt(iso, lba * Sector, data)) throw new IsoFormatException("A imagem está cortada.");
+        if (!ReadAt(iso, lba * Sector, data)) throw new IsoFormatException(Say.In("A imagem está cortada.", "The image is cut short."));
 
         var dirs = new List<(string Path, long Lba, long Length)>();
         string? pendingName = null;
@@ -71,7 +71,7 @@ public static class IsoImage
         {
             int len = data[pos];
             if (len == 0) { pos = (pos / Sector + 1) * Sector; continue; }   // o registro não cruza setor
-            if (len < 34 || pos + len > data.Length) throw new IsoFormatException("A imagem tem um registro de pasta inválido.");
+            if (len < 34 || pos + len > data.Length) throw new IsoFormatException(Say.In("A imagem tem um registro de pasta inválido.", "The image has an invalid folder record."));
             var r = Record(data.AsSpan(pos, len), unicode);
             pos += len;
             if (r.Name is null) continue;   // "." e ".."
@@ -85,8 +85,8 @@ public static class IsoImage
             }
             else
             {
-                if (r.Lba * Sector + r.Length > iso.Length) throw new IsoFormatException($"A imagem está cortada: \"{path}\" passa do fim do arquivo.");
-                if (pendingName is not null && pendingName != path) throw new IsoFormatException("A imagem tem um arquivo em trechos fora de ordem.");
+                if (r.Lba * Sector + r.Length > iso.Length) throw new IsoFormatException(Say.In($"A imagem está cortada: \"{path}\" passa do fim do arquivo.", $"The image is cut short: \"{path}\" goes past the end of the file."));
+                if (pendingName is not null && pendingName != path) throw new IsoFormatException(Say.In("A imagem tem um arquivo em trechos fora de ordem.", "The image has a file with its pieces out of order."));
                 pendingName = path;
                 pending.Add((r.Lba * Sector, r.Length));
                 if (r.MoreExtents) continue;
@@ -94,9 +94,9 @@ public static class IsoImage
                 pendingName = null;
                 pending.Clear();
             }
-            if (entries.Count > MaxEntries) throw new IsoFormatException("A imagem tem arquivos demais.");
+            if (entries.Count > MaxEntries) throw new IsoFormatException(Say.In("A imagem tem arquivos demais.", "The image has too many files."));
         }
-        if (pendingName is not null) throw new IsoFormatException("A imagem tem um arquivo em trechos sem o último.");
+        if (pendingName is not null) throw new IsoFormatException(Say.In("A imagem tem um arquivo em trechos sem o último.", "The image has a file in pieces without the last one."));
         data = null!;   // a lista desta pasta já foi lida: não segura a memória enquanto as de dentro são abertas
         foreach (var d in dirs) Walk(iso, d.Lba, d.Length, d.Path, depth + 1, unicode, entries, seen, ref budget, ct);
     }
@@ -109,7 +109,7 @@ public static class IsoImage
         long length = BitConverter.ToUInt32(r.Slice(10, 4));
         var flags = r[25];
         int nameLen = r[32];
-        if (33 + nameLen > r.Length) throw new IsoFormatException("A imagem tem um nome de arquivo inválido.");
+        if (33 + nameLen > r.Length) throw new IsoFormatException(Say.In("A imagem tem um nome de arquivo inválido.", "The image has an invalid file name."));
         var raw = r.Slice(33, nameLen);
         string? name;
         if (nameLen == 1 && raw[0] is 0 or 1) name = null;
@@ -127,7 +127,7 @@ public static class IsoImage
     private static string Safe(string name)
     {
         var clean = new string(name.Select(c => c is '/' or '\\' or ':' or '*' or '?' or '"' or '<' or '>' or '|' || char.IsControl(c) ? '_' : c).ToArray()).TrimEnd(' ', '.');
-        if (clean.Length == 0 || clean is "." or "..") throw new IsoFormatException("A imagem tem um arquivo com nome inválido.");
+        if (clean.Length == 0 || clean is "." or "..") throw new IsoFormatException(Say.In("A imagem tem um arquivo com nome inválido.", "The image has a file with an invalid name."));
         var stem = clean.Split('.')[0].ToUpperInvariant();
         if (stem is "CON" or "PRN" or "AUX" or "NUL" || (stem.Length == 4 && (stem.StartsWith("COM") || stem.StartsWith("LPT")) && char.IsDigit(stem[3]))) clean = "_" + clean;
         return clean;
@@ -142,7 +142,7 @@ public static class IsoImage
     public static async Task ExtractAsync(string isoPath, IReadOnlyList<IsoEntry> entries, string destination, IProgress<double>? progress, CancellationToken ct)
     {
         var root = Path.GetFullPath(destination);
-        if (Directory.Exists(root) && Directory.EnumerateFileSystemEntries(root).Any()) throw new IOException("A pasta de destino não está vazia.");
+        if (Directory.Exists(root) && Directory.EnumerateFileSystemEntries(root).Any()) throw new IOException(Say.In("A pasta de destino não está vazia.", "The destination folder is not empty."));
         Directory.CreateDirectory(root);
         var total = Math.Max(1, TotalBytes(entries));
         long done = 0;
@@ -152,7 +152,7 @@ public static class IsoImage
         {
             ct.ThrowIfCancellationRequested();
             var target = Path.GetFullPath(Path.Combine(root, entry.Path.Replace('/', Path.DirectorySeparatorChar)));
-            if (!target.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new IsoFormatException("A imagem tem um caminho que sai da pasta de destino.");
+            if (!target.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new IsoFormatException(Say.In("A imagem tem um caminho que sai da pasta de destino.", "The image has a path that leaves the destination folder."));
             if (entry.IsDirectory) { Directory.CreateDirectory(target); continue; }
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);
             await using var output = new FileStream(target, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1 << 20, true);
@@ -163,7 +163,7 @@ public static class IsoImage
                 while (left > 0)
                 {
                     var n = await iso.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, left)), ct);
-                    if (n == 0) throw new IsoFormatException("A imagem está cortada.");
+                    if (n == 0) throw new IsoFormatException(Say.In("A imagem está cortada.", "The image is cut short."));
                     await output.WriteAsync(buffer.AsMemory(0, n), ct);
                     left -= n;
                     done += n;

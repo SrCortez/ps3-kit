@@ -64,14 +64,15 @@ public partial class App : Application
         IPs3Network network = demo ? new DemoNetwork() : new Ps3Network(
             // The console's pages are a few KB; whatever answers at that address with far more than that is not read whole.
             new HttpClient { Timeout = Timeout.InfiniteTimeSpan, MaxResponseContentBufferSize = 16 * 1024 * 1024 }, config.LoadFtpLogin);
-        var dialogs = new DialogService { SaveLanguage = config.SaveLanguage };
+        // The demo never touches the internet: no version check there.
+        var update = new UpdateViewModel(demo ? null : new GitHubOwnReleaseCheck(new HttpClient { MaxResponseContentBufferSize = 4 * 1024 * 1024 }), new ShellService(), config, AppInfo.Version);
+        var dialogs = new DialogService { SaveLanguage = config.SaveLanguage, Update = update };
         // The taskbar button belongs to the main window, which does not exist yet: it is looked up when the queue reports.
         var taskbar = new TaskbarProgress(() => MainWindow?.TaskbarItemInfo);
 
         var journal = new PS3Kit.Core.Queue.QueueJournal(Path.Combine(dataDir, "fila.json"));
         var queue = new QueueViewModel(network, registry, dialogs, taskbar, journal: journal);
         if (demo) queue.AddItems(DemoNetwork.SampleItems());
-        // The demo never touches the internet: no version check there.
         IReleaseCheck? releases = demo ? null : new GitHubReleaseCheck(new HttpClient());
         var console = new ConsoleViewModel(dialogs, new ShellService(), config, () => queue.IsRunning, releases);
         var themeCatalog = ThemeCatalogOverride(Environment.GetEnvironmentVariable(ThemeCatalogVariable));
@@ -89,7 +90,7 @@ public partial class App : Application
             // A redirect is never followed: the files must come from the catalogue's own site.
             new ThemesViewModel(new ShellService(), demo && themeCatalog is null ? null : new PS3Kit.Core.Themes.ThemeLabSource(
                     new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = Timeout.InfiniteTimeSpan }, themeCatalog),
-                Path.Combine(dataDir, "temas"), (file, name) => queue.AddFiles([file], new Dictionary<string, string> { [file] = name }), LogOnly));
+                Path.Combine(dataDir, "temas"), (file, name) => queue.AddFiles([file], new Dictionary<string, string> { [file] = name }), LogOnly), update);
 
         var window = new MainWindow { DataContext = main };
         if (demo) window.Title = Strings.App_Title + " — " + Strings.App_DemoSuffix;
@@ -103,6 +104,7 @@ public partial class App : Application
             PS3Kit.App.Services.WindowAttention.Ask(window);
         };
         window.Show();
+        _ = update.CheckAsync();
     }
 
     protected override void OnExit(ExitEventArgs e)

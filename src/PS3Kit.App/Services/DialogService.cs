@@ -115,10 +115,13 @@ public sealed class DialogService : IDialogService
         new FaqDialog { DataContext = new FaqViewModel(FaqViewModel.ReadEmbedded()), Owner = Owner }.ShowDialog();
 
     public void ShowAbout() =>
-        new AboutDialog { DataContext = new AboutViewModel(ShowLicenses, SaveLanguage), Owner = Owner }.ShowDialog();
+        new AboutDialog { DataContext = new AboutViewModel(ShowLicenses, SaveLanguage, Update), Owner = Owner }.ShowDialog();
 
     /// <summary>Keeps the language chosen in the About window; null where there is nowhere to keep it.</summary>
     public Action<string>? SaveLanguage { get; init; }
+
+    /// <summary>The choice of being told of new versions, shown in the About window.</summary>
+    public UpdateViewModel? Update { get; init; }
 
     private static void ShowLicenses() =>
         new LicensesDialog { DataContext = new LicensesViewModel(AppInfo.LicensesText(), Clipboard.SetText), Owner = Owner }.ShowDialog();

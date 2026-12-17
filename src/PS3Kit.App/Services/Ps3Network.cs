@@ -42,11 +42,12 @@ public sealed class Ps3Network(HttpClient http, Func<FtpLogin?>? ftpLogin = null
         var login = ftpLogin?.Invoke();
         var ftp = new FluentFtpOps(session.Ip, user: login?.User, password: login?.Password);
         // A folder (a game in folder form) always goes by FTP, file by file; a file goes the way the person chose.
-        if (!ps3Pulls) return new SenderLease(new FolderSender(ftp, registry.IsOurs, new FtpSender(ftp, registry.IsOurs)), ftp);
+        var byFtp = new FtpSender(ftp, registry.IsOurs, cameFrom: registry.CameFrom);
+        if (!ps3Pulls) return new SenderLease(new FolderSender(ftp, registry.IsOurs, byFtp, cameFrom: registry.CameFrom), ftp);
         var server = new LocalFileServer(LocalFileServer.LocalIpFor(IPAddress.Parse(session.Ip)));
         // What the PS3 cannot pull (anything that is not a package) still goes, by FTP.
-        var pull = new PullSender(session.Web, ftp, server, registry.IsOurs);
-        return new SenderLease(new FolderSender(ftp, registry.IsOurs, new SizeRoutedSender(pull, new FtpSender(ftp, registry.IsOurs))), ftp, server);
+        var pull = new PullSender(session.Web, ftp, server, registry.IsOurs, cameFrom: registry.CameFrom);
+        return new SenderLease(new FolderSender(ftp, registry.IsOurs, new SizeRoutedSender(pull, byFtp), cameFrom: registry.CameFrom), ftp, server);
     }
 
     private static async Task<bool> PortOpenAsync(string ip, int port, CancellationToken ct)

@@ -198,6 +198,12 @@ public sealed partial class LibraryViewModel : ObservableObject
         {
             Status = Strings.Library_NoAnswer;   // what was on the screen stays there
         }
+        catch (Exception e) when (e is not OutOfMemoryException)
+        {
+            // "Lendo…" for ever would say nothing: the screen tells that it failed and the record keeps why.
+            Status = Strings.Library_ReadFailed;
+            Errors.ErrorLog.Default.Write(new Errors.ErrorInfo(Strings.Library_ReadFailed, "", Strings.Library_ReadFailed, Errors.ErrorText.DetailsOf(e)), e);
+        }
         finally
         {
             IsLoading = false;
@@ -327,9 +333,7 @@ public sealed partial class LibraryViewModel : ObservableObject
             await using var ftp = _openFtp(session);
             foreach (var (from, to) in await LibraryRename.ApplyAsync(ftp, plan))
             {
-                if (!_registry.IsOurs(from)) continue;   // what was ours stays ours under the new name
-                _registry.Remove(from);
-                _registry.Add(to, row.Item.SizeBytes ?? 0);
+                _registry.Rename(from, to);   // what was ours stays ours under the new name
             }
         }
         catch (RenameConflictException)

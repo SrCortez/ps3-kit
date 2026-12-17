@@ -13,15 +13,15 @@ public static class Credits
     /// <summary>Libraries that ship inside the program.</summary>
     public static IReadOnlyList<CreditLine> Bundled() =>
     [
-        new("FluentFTP (envio por FTP ao PS3)", "Robin Rodricks e colaboradores",
+        new(Say.In("FluentFTP (envio por FTP ao PS3)", "FluentFTP (sending to the PS3 by FTP)"), Say.In("Robin Rodricks e colaboradores", "Robin Rodricks and contributors"),
             "github.com/robinrodricks/FluentFTP", "MIT"),
-        new("CommunityToolkit.Mvvm (base da tela)", "Microsoft / .NET Foundation",
+        new(Say.In("CommunityToolkit.Mvvm (base da tela)", "CommunityToolkit.Mvvm (base of the screens)"), "Microsoft / .NET Foundation",
             "github.com/CommunityToolkit/dotnet", "MIT"),
-        new(".NET (base do programa)", "Microsoft",
+        new(Say.In(".NET (base do programa)", ".NET (base of the program)"), "Microsoft",
             "github.com/dotnet/dotnet", "MIT"),
-        new("WPF (janelas do programa)", "Microsoft",
+        new(Say.In("WPF (janelas do programa)", "WPF (the program's windows)"), "Microsoft",
             "github.com/dotnet/wpf", "MIT"),
-        new("Formato da imagem de disco de PS3 (aprendido no código do makeps3iso)", "Estwald (Hermes); cópia mantida por bucanero",
+        new(Say.In("Formato da imagem de disco de PS3 (aprendido no código do makeps3iso)", "PS3 disc image format (learned from the makeps3iso code)"), Say.In("Estwald (Hermes); cópia mantida por bucanero", "Estwald (Hermes); copy maintained by bucanero"),
             "github.com/bucanero/ps3iso-utils", "GPL-3.0"),
     ];
 }

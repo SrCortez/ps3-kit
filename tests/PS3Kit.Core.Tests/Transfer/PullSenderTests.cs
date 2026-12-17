@@ -197,6 +197,19 @@ public sealed class PullSenderTests : IDisposable
     }
 
     [Fact]
+    public async Task Pull_FtpQueryThatFailsOnTheWay_DoesNotLoseTheFile()
+    {
+        using var server = NewServer();
+        var ps3 = new FakePs3 { SizeFailures = 3 };
+        var sender = new PullSender(ps3, ps3, server, _ => false, TimeSpan.FromMilliseconds(5), TimeSpan.FromSeconds(30));
+
+        await sender.SendAsync(_local, "/p", new SyncProgress(_ => { }), default);
+
+        Assert.Equal(_data, ps3.Files["/p/jogo.pkg"]);
+        Assert.Equal(0, ps3.SizeFailures);
+    }
+
+    [Fact]
     public async Task Pull_ForeignPartial_NotDeleted()
     {
         using var server = NewServer();
@@ -274,8 +287,13 @@ public sealed class PullSenderTests : IDisposable
             await Task.CompletedTask;
         }
 
+        /// <summary>Consultas que falham, contadas a partir da segunda: a conexão FTP caiu enquanto o PS3 baixava.</summary>
+        public int SizeFailures { get; set; }
+        private int _sizeReads;
+
         public Task<long?> SizeAsync(string path)
         {
+            if (++_sizeReads > 2 && SizeFailures > 0) { SizeFailures--; throw new IOException("Falha FTP"); }
             lock (_gate) return Task.FromResult(!HideUntilDownload && Files.TryGetValue(path, out var b) ? (long?)b.Length : null);
         }
 

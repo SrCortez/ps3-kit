@@ -60,7 +60,7 @@ public sealed class MoreContentTests : IDisposable
         _dialogs.PickedFolder = game;
         var queue = Make();
 
-        queue.AddFolderCommand.Execute(null);
+        await queue.AddFolderCommand.ExecuteAsync(null);
 
         var row = Assert.Single(queue.Games);
         Assert.Equal("Jogo em Pasta", row.Title);

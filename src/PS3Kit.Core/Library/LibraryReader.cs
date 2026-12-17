@@ -107,7 +107,8 @@ public static class LibraryReader
         // Partes de uma imagem dividida (.iso.0, .iso.1…) são um item só.
         // Um jogo de PS1 em .cue + .bin também: o .cue cita o .bin pelo nome, então mexer num só quebraria o jogo.
         var cues = files.Where(f => Path.GetExtension(f.Name).Equals(".cue", StringComparison.OrdinalIgnoreCase))
-            .ToDictionary(f => Path.GetFileNameWithoutExtension(f.Name), f => f.Name, StringComparer.OrdinalIgnoreCase);
+            .GroupBy(f => Path.GetFileNameWithoutExtension(f.Name), StringComparer.OrdinalIgnoreCase)   // o PS3 aceita "a.cue" e "A.cue" juntos
+            .ToDictionary(g => g.Key, g => g.First().Name, StringComparer.OrdinalIgnoreCase);
         string Key(string name) =>
             SplitRx.Match(name) is { Success: true } m ? m.Groups["base"].Value
             : Path.GetExtension(name).Equals(".bin", StringComparison.OrdinalIgnoreCase) && cues.TryGetValue(Path.GetFileNameWithoutExtension(name), out var cue) ? cue

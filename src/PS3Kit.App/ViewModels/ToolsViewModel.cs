@@ -242,6 +242,8 @@ public sealed partial class ToolsViewModel(IDialogService dialogs) : ObservableO
             {
                 IsoBuildProblem.NotAGameFolder => string.Format(Format.PtBr, Strings.Tools_BuildNotAGame, game),
                 IsoBuildProblem.NameTooLong => string.Format(Format.PtBr, Strings.Tools_BuildNameTooLong, e.Message),
+                IsoBuildProblem.Link => string.Format(Format.PtBr, Strings.Tools_BuildLink, e.Message),
+                IsoBuildProblem.MissingPart => string.Format(Format.PtBr, Strings.Tools_BuildMissingPart, e.Message),
                 IsoBuildProblem.SourceChanged => string.Format(Format.PtBr, Strings.Tools_BuildChanged, e.Message),
                 _ => string.Format(Format.PtBr, Strings.Tools_BuildFailed, e.Message),
             };
@@ -261,6 +263,16 @@ public sealed partial class ToolsViewModel(IDialogService dialogs) : ObservableO
 
     [RelayCommand(CanExecute = nameof(CanCancelBuild))]
     private void CancelBuild() => _buildStop?.Cancel();
+
+    /// <summary>A disc image is being made or taken apart on this computer's disk.</summary>
+    public bool IsWriting => IsBuilding || IsExtracting;
+
+    /// <summary>The window is closing: what is being written stops.</summary>
+    public void StopWriting()
+    {
+        _buildStop?.Cancel();
+        _extractStop?.Cancel();
+    }
 
     private static long? FreeBytes(string folder)
     {

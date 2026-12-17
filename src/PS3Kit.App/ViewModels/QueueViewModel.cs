@@ -66,6 +66,21 @@ public sealed partial class QueueViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(StartDisabledReason), nameof(ClearDisabledReason), nameof(AddDisabledReason), nameof(IsIdle))]
     public partial bool IsRunning { get; private set; }
 
+    /// <summary>The files picked are being read (a big folder takes a while); nothing else goes in or starts meanwhile.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(StartCommand), nameof(AddFilesCommand), nameof(AddFolderCommand), nameof(ClearCommand))]
+    [NotifyPropertyChangedFor(nameof(StartDisabledReason), nameof(ClearDisabledReason), nameof(AddDisabledReason))]
+    public partial bool IsReading { get; private set; }
+
+    /// <summary>Whether a save is being copied to or from the PS3 (the "Saves" screen): the queue waits for it.</summary>
+    internal Func<bool> SaveCopying { get; set; } = () => false;
+
+    internal void SaveCopyChanged()
+    {
+        OnPropertyChanged(nameof(StartDisabledReason));
+        StartCommand.NotifyCanExecuteChanged();
+    }
+
     public bool IsIdle => !IsRunning;
 
     /// <summary>"Modo rede instável (o PS3 puxa)": the next run uses <see cref="PullSender"/> instead of FTP.</summary>
@@ -153,12 +168,14 @@ public sealed partial class QueueViewModel : ObservableObject
 
     public string StartDisabledReason =>
         IsRunning ? Strings.Reason_QueueRunning
+        : IsReading ? Strings.Reason_ReadingFiles
+        : SaveCopying() ? Strings.Reason_SaveCopying
         : Session is null ? Strings.Reason_NotConnected
         : _pending.Count == 0 ? Strings.Reason_QueueEmpty : "";
 
-    public string ClearDisabledReason => IsRunning ? Strings.Reason_QueueRunning : _pending.Count == 0 ? Strings.Reason_QueueEmpty : "";
+    public string ClearDisabledReason => IsRunning ? Strings.Reason_QueueRunning : IsReading ? Strings.Reason_ReadingFiles : _pending.Count == 0 ? Strings.Reason_QueueEmpty : "";
 
-    public string AddDisabledReason => IsRunning ? Strings.Reason_QueueRunning : "";
+    public string AddDisabledReason => IsRunning ? Strings.Reason_QueueRunning : IsReading ? Strings.Reason_ReadingFiles : "";
 
     /// <summary>The question asked, after the run, for a game that stood still and was skipped (exact text of the spec).</summary>
     public static string SkippedPrompt(SkippedGame game) =>
@@ -261,7 +278,9 @@ public sealed partial class QueueViewModel : ObservableObject
     /// </summary>
     private async Task<IReadOnlyList<QueueWork>> PlanAsync(Ps3Session session, IReadOnlyList<QueueItem> items, List<QueueItem> alreadyDone, CancellationToken ct)
     {
-        var known = (_journal?.Load() ?? [])
+        // A queue kept for another console says nothing about this one: what it calls "sent" or "installing" happened there.
+        var fromAnother = _journal?.SavedConsoleId is { } kept && session.Info.ConsoleId is { } here && kept != here;
+        var known = (fromAnother ? [] : _journal?.Load() ?? [])
             .Where(e => !e.IsFinal && e.Phase is JournalPhase.Sent or JournalPhase.InstallRequested && e.RemoteName is not null)
             .ToDictionary(e => e.LocalPath, StringComparer.OrdinalIgnoreCase);
         var sentBefore = items.Where(i => known.ContainsKey(i.LocalPath)).ToList();
@@ -281,13 +300,33 @@ public sealed partial class QueueViewModel : ObservableObject
 
     /// <summary>Files and folders dropped on the screen or picked: folders are read with everything inside.</summary>
     /// <param name="titles">The name to show for a file (full path → name) when the caller knows better than the file name: a theme of the catalogue.</param>
-    public void AddFiles(IEnumerable<string> paths, IReadOnlyDictionary<string, string>? titles = null)
+    /// <returns>False when the queue takes nothing now (it is running): whoever sent the files must not say they are in it.</returns>
+    public bool AddFiles(IEnumerable<string> paths, IReadOnlyDictionary<string, string>? titles = null)
     {
-        if (IsRunning) return;
+        if (!CanAdd()) return false;
+        // Folders go as they are: the classifier tells a game in folder form from a folder of files to send.
+        Take(ItemClassifier.Build(paths), titles);
+        return true;
+    }
+
+    /// <summary>The same, with the files read away from the screen's thread: a folder with thousands of files would freeze it.</summary>
+    public async Task AddFilesAsync(IEnumerable<string> paths)
+    {
+        if (!CanAdd()) return;
+        var list = paths.ToList();
+        IsReading = true;
+        try
+        {
+            var result = await Task.Run(() => ItemClassifier.Build(list));
+            Take(result, null);
+        }
+        finally { IsReading = false; }
+    }
+
+    private void Take(ClassifyResult result, IReadOnlyDictionary<string, string>? titles)
+    {
         Rejected.Clear();
         _warnings.Clear();
-        // Folders go as they are: the classifier tells a game in folder form from a folder of files to send.
-        var result = ItemClassifier.Build(paths);
         foreach (var (path, reason) in result.Rejected)
             Rejected.Add(string.Format(Format.PtBr, Strings.Queue_RejectedLine, Path.GetFileName(path), reason));
         foreach (var (path, text) in result.Warnings)
@@ -373,23 +412,23 @@ public sealed partial class QueueViewModel : ObservableObject
         ClearCommand.NotifyCanExecuteChanged();
     }
 
-    private bool CanAdd() => !IsRunning;
+    private bool CanAdd() => !IsRunning && !IsReading;
 
     [RelayCommand(CanExecute = nameof(CanAdd))]
-    private void AddFiles()
+    private async Task AddFiles()
     {
         var files = _dialogs.PickFiles();
-        if (files.Count > 0) AddFiles(files);
+        if (files.Count > 0) await AddFilesAsync(files);
     }
 
     /// <summary>A folder: a PS3 game in folder form goes as one item; any other folder gives the files inside it.</summary>
     [RelayCommand(CanExecute = nameof(CanAdd))]
-    private void AddFolder()
+    private async Task AddFolder()
     {
-        if (_dialogs.PickFolder() is { } folder) AddFiles([folder]);
+        if (_dialogs.PickFolder() is { } folder) await AddFilesAsync([folder]);
     }
 
-    private bool CanClear() => !IsRunning && _pending.Count > 0;
+    private bool CanClear() => !IsRunning && !IsReading && _pending.Count > 0;
 
     [RelayCommand(CanExecute = nameof(CanClear))]
     private void Clear()
@@ -401,7 +440,7 @@ public sealed partial class QueueViewModel : ObservableObject
         Rebuild();
     }
 
-    private bool CanStart() => !IsRunning && Session is not null && _pending.Count > 0;
+    private bool CanStart() => !IsRunning && !IsReading && !SaveCopying() && Session is not null && _pending.Count > 0;
 
     [RelayCommand(CanExecute = nameof(CanStart))]
     private async Task StartAsync()
@@ -567,7 +606,9 @@ public sealed partial class QueueViewModel : ObservableObject
             RemainingText = null;
             ProgressTitle = null;
             ProgressDetail = null;
-            IsRunning = false;
+            // With a summary to show, the queue still has its last words for the PS3 (the notice, and maybe turning it off):
+            // it only counts as stopped after them, or a new queue could start and be cut by the shutdown.
+            if (skipped is null) IsRunning = false;
         }
 
         // What ended (done, failed or skipped) leaves the list; what never started stays for the next run.
@@ -578,9 +619,14 @@ public sealed partial class QueueViewModel : ObservableObject
 
         if (skipped is not null)
         {
-            var summary = BuildSummary(items, outcome, skipped);
-            summary.SetPlayable(PlayRows(session, items, outcome, sentAs));
-            await AfterQueueAsync(session, summary);
+            SummaryViewModel summary;
+            try
+            {
+                summary = BuildSummary(items, outcome, skipped);
+                summary.SetPlayable(PlayRows(session, items, outcome, sentAs));
+                await AfterQueueAsync(session, summary);
+            }
+            finally { IsRunning = false; }
             Finished?.Invoke(summary);
         }
     }

@@ -18,7 +18,7 @@ public sealed record RenamePlan(RenameProblem Problem, IReadOnlyList<(string Fro
     public static RenamePlan Fail(RenameProblem p) => new(p, []);
 }
 
-public sealed class RenameConflictException(string path) : Exception("Já existe no PS3: " + path)
+public sealed class RenameConflictException(string path) : Exception(Say.In("Já existe no PS3: ", "Already on the PS3: ") + path)
 {
     public string Path { get; } = path;
 }

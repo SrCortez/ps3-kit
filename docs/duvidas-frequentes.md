@@ -55,28 +55,35 @@ endereços ou modo ADMIN, veja a pergunta sobre segurança abaixo.
 Não use. O programa envia para o disco interno do PS3, que é muito mais rápido e confiável.
 
 **Quanto espaço livre eu preciso?**
-O dobro do tamanho do item. O arquivo enviado e o jogo instalado existem juntos até o fim da instalação.
+O dobro do tamanho do item, mais uma folga de 2 GB. O arquivo enviado e o jogo instalado existem juntos até o fim da instalação.
 Ao terminar, o PS3 apaga sozinho o arquivo de um jogo grande; o de um pacote pequeno o programa apaga
 quando consegue confirmar a instalação. O programa avisa quando o espaço não basta.
 
 **O que acontece com um jogo que foi pulado?**
-O programa pula o que não cabe no disco do PS3 ou que já foi enviado antes. Ele mostra o motivo na lista.
-Libere espaço (apague jogos que você não usa mais) e envie de novo só o item pulado.
+Pulado é o jogo cuja instalação ficou parada no PS3 por muito tempo: o programa passa para o próximo e, no fim,
+pergunta se quer tentar esse de novo. Falta de espaço é outra coisa: aparece como falha, com quanto há e quanto
+precisa. Nesse caso, apague do PS3 o que você não usa mais e envie o item de novo.
 
 **O PS3 não instalou sozinho (`install.ps3` falhou).**
 Isso depende da versão do webMAN e pode falhar. Nesse caso o arquivo já está no PS3, e você instala à mão:
 no menu do console, vá em Jogo > Package Manager > Install Package Files > Standard e escolha o arquivo.
 
-**Marquei o modo rede instável e um arquivo grande foi por FTP mesmo assim. Por quê?**
-Nesse modo é o PS3 que busca o arquivo no computador, e o baixador do PS3 não aceita arquivo com mais de 4 GB.
-Para não travar o console, o programa manda esses arquivos por FTP, que retoma do ponto em que parou se a rede cair.
+**Marquei o modo rede instável e o arquivo foi por FTP mesmo assim. Por quê?**
+Nesse modo é o PS3 que busca o arquivo no computador, e o baixador do PS3 só lida bem com pacotes (`.pkg`). Temas,
+imagens de disco e pastas vão por FTP, que retoma do ponto em que parou se a rede cair.
 
 **No modo rede instável o envio parou e não volta. O que faço?**
 Olhe a TV: quando um download falha, o PS3 pode deixar um aviso aberto que segura os pedidos seguintes. Feche o
 aviso e tente de novo. Se não resolver, reinicie o PS3 e ative o HEN outra vez.
 
 **O programa mexe em arquivos que não são dele?**
-Nunca troca um arquivo que já existe no PS3 (ele renomeia o novo) e só apaga o que ele mesmo enviou.
+Sozinho, não: no envio ele nunca troca um arquivo que não enviou (dá outro nome ao novo) e só limpa o que ele mesmo
+mandou. Um tema ou uma capa que ele já tinha enviado é trocado pela versão nova. O resto só com o seu sim: na Biblioteca você pode remover um item que o programa não enviou, depois de um
+aviso mais forte, e na tela Saves ele pergunta antes de devolver um save por cima de outro.
+
+**Como fico sabendo que saiu versão nova do PS3 Kit?**
+Ao abrir, o programa consulta a página dele no GitHub e mostra uma faixa no alto da janela quando há versão nova.
+Ele não baixa nem troca nada sozinho: o botão da faixa abre a página. Para desligar o aviso, use a janela Sobre.
 
 ## Códigos de erro que aparecem na TV
 
@@ -92,9 +99,8 @@ O PS3 foi instalar um pacote que não está mais na pasta. Acontece quando um pe
 atrás de um aviso aberto na TV e o arquivo é apagado nesse meio tempo. Feche o aviso e envie o pacote de novo.
 
 **A TV mostrou o erro 80023324 no meio de um download. O que é?**
-O download feito pelo PS3 parou. É comum com arquivo de mais de 4 GB, que o baixador do console não aceita, e
-com Wi-Fi fraco. O PS3 Kit manda esses arquivos por FTP; se você marcou o modo rede instável, desmarque e envie
-de novo.
+O download feito pelo PS3 parou. É comum com Wi-Fi fraco. Feche o aviso na TV e envie de novo; se repetir,
+desmarque o modo rede instável, e o envio passa a ir por FTP.
 
 **A TV mostrou o erro 8071053D ou 80710092 no modo rede instável. O que é?**
 O PS3 não conseguiu chegar ao seu computador para buscar o arquivo. Confira se o firewall do Windows liberou o

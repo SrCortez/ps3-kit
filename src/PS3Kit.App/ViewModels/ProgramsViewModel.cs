@@ -61,11 +61,12 @@ public sealed partial class ProgramsViewModel : ObservableObject
     private readonly IShellService _shell;
     private readonly IProgramSource? _source;
     private readonly string _folder;
-    private readonly Action<IReadOnlyList<string>> _addToQueue;
+    private readonly Func<IReadOnlyList<string>, bool> _addToQueue;
     private Ps3Session? _session;
 
+    /// <param name="addToQueue">Returns false when the queue takes nothing now (it is running).</param>
     /// <param name="source">Null where the program must never touch the internet (the demo): only the page and "já baixei" work.</param>
-    public ProgramsViewModel(IDialogService dialogs, IShellService shell, IProgramSource? source, string downloadFolder, Action<IReadOnlyList<string>> addToQueue)
+    public ProgramsViewModel(IDialogService dialogs, IShellService shell, IProgramSource? source, string downloadFolder, Func<IReadOnlyList<string>, bool> addToQueue)
     {
         _dialogs = dialogs;
         _shell = shell;
@@ -183,7 +184,11 @@ public sealed partial class ProgramsViewModel : ObservableObject
             var release = await _source.LatestAsync(row.Program, CancellationToken.None);
             row.AvailableText = AvailableLine(release);
             var path = await _source.DownloadAsync(release, _folder, new Progress<double>(p => row.Progress = p), CancellationToken.None);
-            _addToQueue([path]);
+            if (!_addToQueue([path]))
+            {
+                row.Status = string.Format(Format.PtBr, Strings.Queue_TakesNothingNow, release.FileName);
+                return;
+            }
             row.Status = string.Format(Format.PtBr, Strings.Programs_Queued, release.FileName);
             QueueRequested?.Invoke();
         }
@@ -214,7 +219,7 @@ public sealed partial class ProgramsViewModel : ObservableObject
         // under, they are asked before it goes to the queue (a slip of the hand in the file window is the usual cause).
         var odd = files.Select(Path.GetFileName).Where(n => n is not null && !LooksLike(row.Program, n)).ToList();
         if (odd.Count > 0 && !_dialogs.Confirm(string.Format(Format.PtBr, Strings.Programs_PickOdd, string.Join(", ", odd), row.Name))) return;
-        _addToQueue(files);
+        if (!_addToQueue(files)) { row.Status = Strings.Programs_PickedNotTaken; return; }
         row.Status = Strings.Programs_PickedQueued;
         QueueRequested?.Invoke();
     }

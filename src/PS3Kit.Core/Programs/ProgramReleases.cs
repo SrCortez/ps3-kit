@@ -49,14 +49,14 @@ public sealed class GitHubProgramSource(HttpClient http) : IProgramSource
 
     public async Task<ProgramRelease> LatestAsync(Ps3Program program, CancellationToken ct)
     {
-        if (!program.CanDownload) throw new ReleaseLookupException(ReleaseProblem.NoSuitableFile, "este programa não é baixado pelo PS3 Kit");
+        if (!program.CanDownload) throw new ReleaseLookupException(ReleaseProblem.NoSuitableFile, Say.In("este programa não é baixado pelo PS3 Kit", "PS3 Kit does not download this program"));
         string? json;
         // Vários programas saem da mesma página de versões; uma consulta serve a todos. O GitHub dá 60 por hora a cada
         // endereço de internet, e uma consulta por programa gastava a cota em poucos cliques.
         lock (_pages) json = _pages.TryGetValue(program.Repo, out var kept) && Clock() - kept.At < PageLife ? kept.Json : null;
         if (json is not null)
             return Parse(program, json) ?? throw new ReleaseLookupException(ReleaseProblem.NoSuitableFile,
-                "a última publicação do autor não tem um arquivo com soma publicada que o PS3 Kit reconheça");
+                Say.In("a última publicação do autor não tem um arquivo com soma publicada que o PS3 Kit reconheça", "the author's latest release has no file with a published checksum that PS3 Kit recognises"));
         try
         {
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -66,9 +66,9 @@ public sealed class GitHubProgramSource(HttpClient http) : IProgramSource
             request.Headers.Accept.ParseAdd("application/vnd.github+json");
             using var response = await http.SendAsync(request, cts.Token);
             if (response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests)
-                throw new ReleaseLookupException(ReleaseProblem.RateLimited, "o GitHub limitou as consultas deste endereço");
+                throw new ReleaseLookupException(ReleaseProblem.RateLimited, Say.In("o GitHub limitou as consultas deste endereço", "GitHub limited the requests from this address"));
             if (response.StatusCode == HttpStatusCode.NotFound)
-                throw new ReleaseLookupException(ReleaseProblem.NotFound, "a página de versões não foi encontrada");
+                throw new ReleaseLookupException(ReleaseProblem.NotFound, Say.In("a página de versões não foi encontrada", "the releases page was not found"));
             if (!response.IsSuccessStatusCode)
                 throw new ReleaseLookupException(ReleaseProblem.Offline, $"o GitHub respondeu {(int)response.StatusCode}");
             json = await response.Content.ReadAsStringAsync(cts.Token);
@@ -76,10 +76,10 @@ public sealed class GitHubProgramSource(HttpClient http) : IProgramSource
         }
         catch (Exception e) when (e is HttpRequestException or IOException || (e is OperationCanceledException && !ct.IsCancellationRequested))
         {
-            throw new ReleaseLookupException(ReleaseProblem.Offline, "sem resposta do GitHub", e);
+            throw new ReleaseLookupException(ReleaseProblem.Offline, Say.In("sem resposta do GitHub", "no answer from GitHub"), e);
         }
         return Parse(program, json) ?? throw new ReleaseLookupException(ReleaseProblem.NoSuitableFile,
-            "a última publicação do autor não tem um arquivo com soma publicada que o PS3 Kit reconheça");
+            Say.In("a última publicação do autor não tem um arquivo com soma publicada que o PS3 Kit reconheça", "the author's latest release has no file with a published checksum that PS3 Kit recognises"));
     }
 
     /// <summary>
@@ -126,7 +126,7 @@ public sealed class GitHubProgramSource(HttpClient http) : IProgramSource
     {
         // Conferido de novo aqui: quem chama pode ter montado o registro à mão.
         if (!release.Url.AbsoluteUri.StartsWith(release.Program.DownloadPrefix, StringComparison.Ordinal) || release.Size is <= 0 or > MaxBytes)
-            throw new DownloadMismatchException("o endereço do arquivo não é da página de versões do autor");
+            throw new DownloadMismatchException(Say.In("o endereço do arquivo não é da página de versões do autor", "the file's address is not on the author's releases page"));
         return await Net.VerifiedDownload.ToFileAsync(http, release.Url, folder, release.FileName, release.Size, release.Sha256, IdleTimeout,
             progress, ct);
     }

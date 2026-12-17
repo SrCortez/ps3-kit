@@ -14,7 +14,7 @@ public interface IReleaseCheck
 }
 
 /// <summary>
-/// The only thing the program asks of the internet: the author's list of versions on GitHub. Nothing of the user goes in the
+/// The author's list of webMAN versions on GitHub. Nothing of the user goes in the
 /// request, and nothing is downloaded: the program only says there is a newer version and opens the author's page.
 /// </summary>
 public sealed class GitHubReleaseCheck(HttpClient http) : IReleaseCheck

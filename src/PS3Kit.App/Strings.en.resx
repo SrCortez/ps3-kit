@@ -109,8 +109,8 @@ It takes a few seconds; new games show up in the webMAN folder of the PS3 menu.<
   <data name="Console_OpenReleasePage" xml:space="preserve"><value>Open the author's page</value></data>
   <data name="Console_HintsTitle" xml:space="preserve"><value>Tips</value></data>
   <data name="Console_FtpHint" xml:space="preserve"><value>Any device on your network can talk to webMAN. If the network is shared with other people, it is worth setting an FTP password and limiting access to your computer, in webMAN's Settings (on the PS3). Then enter the user and password under "FTP with password", on the Connect screen.</value></data>
-  <data name="Console_LowSpaceHint" xml:space="preserve"><value>Little free space. A game in a package needs, during installation, room for the package and for the installed game at the same time. Besides deleting what you no longer use, webMAN has a command that frees the part of the HDD the system reserves; its effect has not been measured yet, so PS3 Kit does not use it on its own.</value></data>
-  <data name="About_Internet" xml:space="preserve"><value>Internet: the program uses it in only two places, both on the authors' GitHub: to read whether there is a new webMAN MOD version (can be turned off on the Console screen) and, on the Programs screen, to see versions and download when you click. Nothing of yours is sent. Each program on the Programs screen has its own author and license, shown there; PS3 Kit does not redistribute them, it only fetches them from the author's page.</value></data>
+  <data name="Console_LowSpaceHint" xml:space="preserve"><value>Little free space. A game in a package needs, during installation, room for the package and for the installed game at the same time. Delete from the PS3 what you no longer use before sending.</value></data>
+  <data name="About_Internet" xml:space="preserve"><value>Internet: the program uses it in four places. On GitHub: when it opens, to see whether there is a new version of PS3 Kit (can be turned off below); on the Console screen, to see whether there is a new webMAN MOD version (can be turned off there); and on the Programs screen, to see versions and download when you click. On the ThemeLab PS site: on the Themes screen, to read the list, the previews and the theme you choose. Nothing of yours is sent. Each program on the Programs screen has its own author and license, shown there; PS3 Kit does not redistribute them, it only fetches them from the author's page.</value></data>
   <data name="Main_Library" xml:space="preserve"><value>Library</value></data>
   <data name="Library_Title" xml:space="preserve"><value>Library — what is on PS3 {0}</value></data>
   <data name="Library_Reload" xml:space="preserve"><value>_Read again</value></data>
@@ -289,7 +289,7 @@ If the one on the PS3 is newer, you lose the progress made since. Write over it?
   <data name="Programs_PickTitle" xml:space="preserve"><value>Choose the file you already downloaded</value></data>
   <data name="Main_Faq" xml:space="preserve"><value>Frequent questions</value></data>
   <data name="Main_About" xml:space="preserve"><value>About</value></data>
-  <data name="Close_QueueActive" xml:space="preserve"><value>The queue is still running. If you close now, the sending stops halfway and the program stops following the installation, but nothing is lost: the queue is kept, the PS3 finishes by itself the installation that already started and, when you open the program again, you can continue from where it stopped.
+  <data name="Close_QueueActive" xml:space="preserve"><value>The queue is still running. If you close now, the sending stops halfway and the program stops following the installation, but nothing is lost: the queue is kept, the PS3 finishes by itself the installation that already started and, when you open the program again, you can continue the queue (in unstable network mode, the current file starts over).
 
 Close anyway?</value></data>
   <data name="Resume_Question" xml:space="preserve"><value>The last queue did not reach the end: {0} file(s) left, of {1} item(s).
@@ -399,7 +399,7 @@ Whatever is open on the PS3 closes.</value></data>
   <data name="Queue_InstallingLast" xml:space="preserve"><value>Almost there. Wait for the last item to install.</value></data>
   <data name="Queue_SendWaiting" xml:space="preserve"><value>The connection to the PS3 dropped. The send continues by itself when it answers again; this can take a few minutes.</value></data>
   <data name="Queue_ProgressDetail" xml:space="preserve"><value>{0} of {1}</value></data>
-  <data name="Queue_Stopped" xml:space="preserve"><value>Queue stopped. What did not finish stays in the list; the interrupted sending resumes from where it stopped.</value></data>
+  <data name="Queue_Stopped" xml:space="preserve"><value>Queue stopped. What did not finish stays in the list. The interrupted sending resumes from where it stopped; in unstable network mode, the current file starts over.</value></data>
   <data name="Queue_AlreadyOnPs3" xml:space="preserve"><value>The PS3 already has content with this identifier ({0}). If it is the same file, sending again just reinstalls over it.</value></data>
   <data name="Queue_Remaining" xml:space="preserve"><value>{0} left to finish the queue</value></data>
   <data name="Queue_RunFailed" xml:space="preserve"><value>The queue stopped on an unexpected error.</value></data>
@@ -461,7 +461,7 @@ Whatever is open on the PS3 closes.</value></data>
   <data name="Themes_Send" xml:space="preserve"><value>Send to the PS3</value></data>
   <data name="Themes_OpenPage" xml:space="preserve"><value>See on the site</value></data>
   <data name="Themes_Downloading" xml:space="preserve"><value>Downloading and checking…</value></data>
-  <data name="Themes_Queued" xml:space="preserve"><value>{0} was checked and is in the queue. Click Start on the queue to send it; the summary then shows the button to apply the theme.</value></data>
+  <data name="Themes_Queued" xml:space="preserve"><value>{0} was checked and is in the queue. Click Send and install on the queue to send it; the summary then shows the button to apply the theme.</value></data>
   <data name="Themes_Mismatch" xml:space="preserve"><value>Refused: {0}. The downloaded file was deleted. Try again; if it repeats, do not send it and tell ThemeLab PS.</value></data>
   <data name="Themes_DownloadFailed" xml:space="preserve"><value>The download did not finish (the internet dropped or the folder did not accept the file). Nothing was left half done; try again.</value></data>
   <data name="Programs_PickOdd" xml:space="preserve"><value>The chosen file ({0}) does not have the name the author publishes {1} under. It may be another program, or the same one renamed. Put it in the queue anyway?</value></data>
@@ -483,4 +483,23 @@ Whatever is open on the PS3 closes.</value></data>
   <data name="Tools_BuildNameTooLong" xml:space="preserve"><value>This name is too long to fit in a disc image: {0}</value></data>
   <data name="Tools_BuildChanged" xml:space="preserve"><value>A file changed while the image was being written: {0}. Nothing was left written; try again with the folder at rest.</value></data>
   <data name="Tools_BuildFailed" xml:space="preserve"><value>Making the image stopped: {0}</value></data>
+  <data name="Update_Text" xml:space="preserve"><value>PS3 Kit {0} is out. You are using {1}.</value></data>
+  <data name="Update_Open" xml:space="preserve"><value>See the new version</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Not now</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Tell me when a new version of PS3 Kit is out</value></data>
+  <data name="Reason_ReadingFiles" xml:space="preserve"><value>Reading the chosen files…</value></data>
+  <data name="Reason_SaveCopying" xml:space="preserve"><value>Wait for the save to finish copying, on the Saves screen.</value></data>
+  <data name="Console_SaveCopying" xml:space="preserve"><value>A save is being copied: restarting or turning off now would cut the copy.</value></data>
+  <data name="Close_SaveCopying" xml:space="preserve"><value>A save is still being copied. If you close now, the copy stops halfway; if it is a restore, the save on the PS3 may be left incomplete.
+
+Close anyway?</value></data>
+  <data name="Close_ToolWriting" xml:space="preserve"><value>An ISO is still being created or extracted. If you close now, what was already written is left half done and is of no use.
+
+Close anyway?</value></data>
+  <data name="Queue_TakesNothingNow" xml:space="preserve"><value>{0} was downloaded and checked, but did not go into the queue: it is running. Wait for the queue to finish and click again.</value></data>
+  <data name="Programs_PickedNotTaken" xml:space="preserve"><value>The file did not go into the queue: it is running. Wait for the queue to finish and choose it again.</value></data>
+  <data name="Library_ReadFailed" xml:space="preserve"><value>Could not put together the list of what is on the PS3. The details are in the error log. Click Read again.</value></data>
+  <data name="Tools_BuildLink" xml:space="preserve"><value>The folder has a shortcut, or a file that is only in the cloud, and the image would be missing it: {0}. Replace it with the real file and try again.</value></data>
+  <data name="Tools_BuildMissingPart" xml:space="preserve"><value>A piece of a split file (.66600, .66601…) is missing. This one is left without the previous one: {0}</value></data>
+  <data name="PartFailure_LocalFile" xml:space="preserve"><value>could not read the file on this computer. Check that it is still in its place and that no other program is using it, and try again.</value></data>
 </root>

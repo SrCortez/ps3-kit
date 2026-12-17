@@ -18,12 +18,12 @@
                         <DataTemplate>
                             <Border Style="{StaticResource WarningBanner}" Margin="0,0,0,8" Padding="{StaticResource SpaceL}">
                                 <StackPanel>
-                                    <TextBlock Text="{Binding Question}" TextWrapping="Wrap" Foreground="{DynamicResource BrushWarning}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Question}" Loaded="OnShown" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Foreground="{DynamicResource BrushWarning}" FontWeight="SemiBold" />
                                     <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding IsOpen, Converter={StaticResource BoolToVisible}}">
                                         <Button Content="{x:Static app:Strings.Summary_Yes}" Command="{Binding YesCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" />
                                         <Button Content="{x:Static app:Strings.Summary_No}" Command="{Binding NoCommand}" />
                                     </StackPanel>
-                                    <TextBlock Text="{Binding Answer}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                    <TextBlock Text="{Binding Answer, NotifyOnTargetUpdated=True}" Binding.TargetUpdated="OnSpoken" AutomationProperties.LiveSetting="Polite" Margin="0,8,0,0" TextWrapping="Wrap"
                                                Visibility="{Binding Answer, Converter={StaticResource NullToCollapsed}}" />
                                 </StackPanel>
                             </Border>
@@ -56,7 +56,7 @@
                                 <DataTemplate>
                                     <StackPanel Margin="0,0,0,8">
                                         <Button Content="{Binding Text}" Command="{Binding PlayCommand}" HorizontalAlignment="Left" />
-                                        <TextBlock Text="{Binding Result}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                        <TextBlock Text="{Binding Result, NotifyOnTargetUpdated=True}" Binding.TargetUpdated="OnSpoken" AutomationProperties.LiveSetting="Polite" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"
                                                    Visibility="{Binding Result, Converter={StaticResource NullToCollapsed}}" />
                                     </StackPanel>
                                 </DataTemplate>

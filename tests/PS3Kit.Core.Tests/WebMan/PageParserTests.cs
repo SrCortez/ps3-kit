@@ -92,6 +92,13 @@ public class PageParserTests
     [Fact]
     public void FreeGb_RealListing() => Assert.Equal(194.1, PageParser.FreeGb(Fixture("listing-packages-real-14750e.html")));
 
+    [Theory]
+    [InlineData("5:24:51", 5)]
+    [InlineData("30:24:51", 30)]   // on for more than a day: it is hours, not days
+    [InlineData("123:24:51", 123)]
+    public void Status_Uptime_HoursGoPastTwentyFour(string shown, int hours) =>
+        Assert.Equal(new TimeSpan(hours, 24, 51), PageParser.Status($"<label title=\"Startup\">x</label> {shown}").Uptime);
+
     [Fact]
     public void Status_RealPageDuringInstall_ReadsEveryField()
     {

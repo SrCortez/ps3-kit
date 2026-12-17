@@ -126,6 +126,32 @@ public sealed class Ps3IsoBuilderTests : IDisposable
         Assert.DoesNotContain(entries, e => e.Path.Contains(".666"));
     }
 
+    [Theory]
+    [InlineData("filme.dat.66601")]   // without the .66600
+    [InlineData("filme.dat.66600", "filme.dat.66602")]   // a hole in the middle
+    public void ASplitFileWithAPieceMissing_IsRefused_AndNamed(params string[] pieces)
+    {
+        SampleGame();
+        foreach (var p in pieces) Put(@"PS3_GAME\USRDIR\" + p, Bytes(10, 6));
+        var e = Assert.Throws<IsoBuildException>(() => Ps3IsoBuilder.Plan(Game));
+        Assert.Equal(IsoBuildProblem.MissingPart, e.Problem);
+        Assert.Contains(pieces[^1], e.Message);
+    }
+
+    [Fact]
+    public void AShortcutInsideTheFolder_IsRefused_InsteadOfLeftOutInSilence()
+    {
+        SampleGame();
+        var elsewhere = Directory.CreateDirectory(Path.Combine(_dir, "fora")).FullName;
+        var link = Path.Combine(Game, "PS3_GAME", "LINK");
+        using (var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd", $"/c mklink /J \"{link}\" \"{elsewhere}\"") { CreateNoWindow = true })!) p.WaitForExit();
+        Assert.True(Directory.Exists(link));
+        var e = Assert.Throws<IsoBuildException>(() => Ps3IsoBuilder.Plan(Game));
+        Directory.Delete(link);
+        Assert.Equal(IsoBuildProblem.Link, e.Problem);
+        Assert.Contains("LINK", e.Message);
+    }
+
     [Fact]
     public async Task AFolderWithManyFiles_SpillsIntoMoreSectors_AndNothingIsLost()
     {

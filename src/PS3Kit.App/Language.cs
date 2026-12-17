@@ -27,7 +27,12 @@ public static class Language
     public static string Resolve(string? saved, CultureInfo windows) =>
         saved is Portuguese or English ? saved : windows.TwoLetterISOLanguageName == Portuguese ? Portuguese : English;
 
-    public static void Apply(string? saved) => Strings.Culture = Resolve(saved, CultureInfo.CurrentUICulture) == English ? EnUs : PtBr;
+    public static void Apply(string? saved)
+    {
+        var english = Resolve(saved, CultureInfo.CurrentUICulture) == English;
+        Strings.Culture = english ? EnUs : PtBr;
+        PS3Kit.Core.Say.English = english;   // the core keeps its few texts in both languages
+    }
 
     /// <summary>"--lang=en" or "--lang=pt" on the command line wins over what is saved (for trying it out).</summary>
     public static string? FromArgs(IReadOnlyList<string> args) =>

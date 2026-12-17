@@ -54,9 +54,23 @@ public sealed class ThemesViewModelTests
     private readonly Source _source = new();
     private readonly List<string> _queued = [];
     private readonly List<string> _names = [];
+    private bool _queueTakes = true;
 
     private ThemesViewModel Make(bool withSource = true) =>
-        new(_shell, withSource ? _source : null, @"C:\dados\temas", (file, name) => { _queued.Add(file); _names.Add(name); });
+        new(_shell, withSource ? _source : null, @"C:\dados\temas", (file, name) => { if (_queueTakes) { _queued.Add(file); _names.Add(name); } return _queueTakes; });
+
+    [Fact]
+    public async Task QueueRunning_TheScreenDoesNotSayTheThemeIsInIt()
+    {
+        _queueTakes = false;
+        var vm = Make();
+        await vm.OpenedAsync();
+        var shown = 0;
+        vm.QueueRequested += () => shown++;
+        await vm.SendAsync(vm.Rows[0]);
+        Assert.Contains("não entrou na fila", vm.Rows[0].Status);
+        Assert.Equal(0, shown);
+    }
 
     [Fact]
     public async Task Opening_ReadsTheCatalogueOnce_AndShowsEachThemeWithCreditAndPreview()

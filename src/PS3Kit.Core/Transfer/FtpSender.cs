@@ -17,10 +17,13 @@ public sealed class FtpSender : ISender
     private readonly IFtpOps _ops;
     private readonly Func<string, bool> _isOurs;
     private readonly TimeSpan[] _retryDelays;
+    private readonly Func<string, string, bool>? _cameFrom;
 
     /// <param name="isOurs">Diz se um caminho remoto foi criado por este app (registro de envios).</param>
-    public FtpSender(IFtpOps ops, Func<string, bool> isOurs, TimeSpan[]? retryDelays = null)
+    /// <param name="cameFrom">Diz se o que está num caminho remoto nosso veio deste arquivo do computador (caminho remoto, caminho local).</param>
+    public FtpSender(IFtpOps ops, Func<string, bool> isOurs, TimeSpan[]? retryDelays = null, Func<string, string, bool>? cameFrom = null)
     {
+        _cameFrom = cameFrom;
         _ops = ops;
         _isOurs = isOurs;
         _retryDelays = retryDelays is { Length: > 0 } ? retryDelays : DefaultDelays;
@@ -28,8 +31,8 @@ public sealed class FtpSender : ISender
 
     public async Task<string> SendAsync(string localPath, string remoteDir, IProgress<SendProgress> p, CancellationToken ct, Action<string>? nameChosen = null)
     {
-        var total = new FileInfo(localPath).Length;
-        var name = await ChooseNameAsync(Path.GetFileName(localPath), remoteDir, total, ct);
+        var total = LocalFile.Guard(localPath, () => new FileInfo(localPath).Length);
+        var name = await ChooseNameAsync(localPath, remoteDir, total, ct);
         var remotePath = Join(remoteDir, name);
         nameChosen?.Invoke(name);
 
@@ -54,14 +57,14 @@ public sealed class FtpSender : ISender
                 // Por isso, depois de uma queda, o envio só continua quando o arquivo some (recomeça do zero) ou fica
                 // parado por mais tempo que essa desistência (retoma de onde está).
                 if (dropped) { offset = await SettledSizeAsync(remotePath, offset, ct); dropped = false; startedAt = offset; clock.Restart(); }
-                if (offset > total) throw new TransferIncompleteException($"{remotePath} no PS3 já é maior ({offset}) que o arquivo local ({total}).");
+                if (offset > total) throw new TransferIncompleteException(Say.In($"{remotePath} no PS3 já é maior ({offset}) que o arquivo local ({total}).", $"{remotePath} on the PS3 is already larger ({offset}) than the local file ({total})."));
                 if (startedAt < 0 || offset < startedAt) startedAt = offset;
                 if (offset < total || total == 0)
                 {
-                    await using var file = new FileStream(localPath, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, true);
+                    await using var file = LocalFile.Guard(localPath, () => new FileStream(localPath, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, true));
                     file.Seek(offset, SeekOrigin.Begin);
                     uploading = true;
-                    await using var reporting = new ReportingStream(file, ct, sent =>
+                    await using var reporting = new ReportingStream(file, localPath, ct, sent =>
                     {
                         lastSent = sent;
                         var secs = clock.Elapsed.TotalSeconds;
@@ -74,7 +77,7 @@ public sealed class FtpSender : ISender
 
                 var remoteSize = await _ops.SizeAsync(remotePath);
                 if (remoteSize != total)
-                    throw new TransferIncompleteException($"Tamanho no PS3 ({remoteSize?.ToString() ?? "ausente"}) difere do local ({total}) em {remotePath}.");
+                    throw new TransferIncompleteException(Say.In($"Tamanho no PS3 ({remoteSize?.ToString() ?? "ausente"}) difere do local ({total}) em {remotePath}.", $"Size on the PS3 ({remoteSize?.ToString() ?? "missing"}) differs from the local one ({total}) for {remotePath}."));
                 break;
             }
             catch (IOException) when (attempt < MaxAttempts)
@@ -93,7 +96,7 @@ public sealed class FtpSender : ISender
     /// Escolhe o nome remoto com a mesma retentativa do envio. Entre uma parte e outra a conexão FTP fica parada durante a
     /// instalação (uns 15 min por parte) e o PS3 a encerra: a primeira consulta falha e a seguinte já reconecta.
     /// </summary>
-    private async Task<string> ChooseNameAsync(string fileName, string remoteDir, long total, CancellationToken ct)
+    private async Task<string> ChooseNameAsync(string localPath, string remoteDir, long total, CancellationToken ct)
     {
         for (var attempt = 1; ; attempt++)
         {
@@ -101,7 +104,8 @@ public sealed class FtpSender : ISender
             try
             {
                 await _ops.EnsureDirAsync(remoteDir);
-                return (await RemoteNames.ChooseAsync(_ops, _isOurs, fileName, remoteDir, total, allowPartial: true)).Name;
+                return (await RemoteNames.ChooseAsync(_ops, _isOurs, Path.GetFileName(localPath), remoteDir, total, allowPartial: true,
+                    cameFromHere: _cameFrom is null ? null : remote => _cameFrom(remote, localPath))).Name;
             }
             catch (IOException) when (attempt < MaxAttempts)
             {
@@ -132,7 +136,7 @@ public sealed class FtpSender : ISender
     internal static string Join(string dir, string name) => dir.TrimEnd('/') + "/" + name.TrimStart('/');
 
     /// <summary>Repassa a leitura contando bytes enviados e avisando o progresso.</summary>
-    private sealed class ReportingStream(Stream inner, CancellationToken ct, Action<long> report, long start) : Stream
+    private sealed class ReportingStream(Stream inner, string path, CancellationToken ct, Action<long> report, long start) : Stream
     {
         private long _sent = start;
 
@@ -145,7 +149,9 @@ public sealed class FtpSender : ISender
         public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
         {
             ct.ThrowIfCancellationRequested();
-            var n = await inner.ReadAsync(buffer, cancellationToken);
+            int n;
+            try { n = await inner.ReadAsync(buffer, cancellationToken); }
+            catch (IOException e) { throw new LocalFileException(path, e); }
             _sent += n;
             if (n > 0) report(_sent);
             return n;
@@ -154,7 +160,7 @@ public sealed class FtpSender : ISender
         public override int Read(byte[] buffer, int offset, int count)
         {
             ct.ThrowIfCancellationRequested();
-            var n = inner.Read(buffer, offset, count);
+            var n = LocalFile.Guard(path, () => inner.Read(buffer, offset, count));
             _sent += n;
             if (n > 0) report(_sent);
             return n;

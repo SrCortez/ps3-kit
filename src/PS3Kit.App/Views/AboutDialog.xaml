@@ -26,6 +26,10 @@
                 <TextBlock Text="{x:Static app:Strings.About_License}" TextWrapping="Wrap" Margin="0,0,0,4" />
                 <TextBlock Text="{x:Static app:Strings.About_WebMan}" Style="{StaticResource Muted}" Margin="0,0,0,12" />
                 <TextBlock Text="{x:Static app:Strings.About_Internet}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                <CheckBox IsChecked="{Binding Update.Enabled}" Margin="0,0,0,14"
+                          Visibility="{Binding Update, Converter={StaticResource NullToCollapsed}}">
+                    <TextBlock Text="{x:Static app:Strings.Update_Check}" TextWrapping="Wrap" />
+                </CheckBox>
                 <TextBlock Text="{x:Static app:Strings.About_BundledTitle}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,6"
                            AutomationProperties.HeadingLevel="Level2" />
                 <ItemsControl ItemsSource="{Binding BundledCredits}" Focusable="False" AutomationProperties.Name="{x:Static app:Strings.About_BundledTitle}">

@@ -27,32 +27,34 @@ public sealed record Ps3Program(string Id, string Name, string Purpose, string A
 /// </summary>
 public static class ProgramCatalog
 {
-    public const string WebManCaution =
+    public static string WebManCaution => Say.In(
         "O webMAN MOD é a peça de que o PS3 Kit depende. Se a atualização falhar no meio, o PS3 pode ficar sem ele até você " +
-        "reinstalar pelo pendrive. Tenha esse pendrive à mão. Depois de instalar, abra o instalador no menu do PS3 e reinicie o console.";
+        "reinstalar pelo pendrive. Tenha esse pendrive à mão. Depois de instalar, abra o instalador no menu do PS3 e reinicie o console.",
+        "webMAN MOD is the piece PS3 Kit depends on. If the update fails halfway, the PS3 may be left without it until you " +
+        "reinstall it from the USB drive. Keep that drive at hand. After installing, open the installer in the PS3 menu and restart the console.");
 
-    public static readonly IReadOnlyList<Ps3Program> All =
+    public static IReadOnlyList<Ps3Program> All =>
     [
-        new("webman", "webMAN MOD (atualização)", "A peça que recebe os arquivos e instala. Atualize quando houver versão nova.",
+        new("webman", Say.In("webMAN MOD (atualização)", "webMAN MOD (update)"), Say.In("A peça que recebe os arquivos e instala. Atualize quando houver versão nova.", "The piece that receives the files and installs them. Update it when there is a new version."),
             "aldostools", "GPL-3.0", "aldostools/webMAN-MOD", @"webMAN_MOD_[\d.]+[a-z]?_Installer\.pkg", Caution: WebManCaution, IsWebMan: true),
-        new("ps2-launcher", "PS2 Classics Launcher", "Necessário para abrir jogos de PS2 (.BIN.ENC) pelo webMAN.",
+        new("ps2-launcher", "PS2 Classics Launcher", Say.In("Necessário para abrir jogos de PS2 (.BIN.ENC) pelo webMAN.", "Needed to open PS2 games (.BIN.ENC) through webMAN."),
             "aldostools", "GPL-3.0", "aldostools/webMAN-MOD", @"PS2_Classics_Launcher\.pkg"),
-        new("psp-remasters", "PSP Remasters Launcher", "Necessário para abrir jogos de PSP pelo webMAN.",
+        new("psp-remasters", "PSP Remasters Launcher", Say.In("Necessário para abrir jogos de PSP pelo webMAN.", "Needed to open PSP games through webMAN."),
             "aldostools", "GPL-3.0", "aldostools/webMAN-MOD", @"PSP_Remasters_Launcher\.pkg"),
-        new("psp-minis", "PSP Minis Launcher", "Alternativa para jogos de PSP que não abrem pelo Remasters.",
+        new("psp-minis", "PSP Minis Launcher", Say.In("Alternativa para jogos de PSP que não abrem pelo Remasters.", "Alternative for PSP games that do not open with Remasters."),
             "aldostools", "GPL-3.0", "aldostools/webMAN-MOD", @"PSP_Minis_Launcher\.pkg"),
-        new("prepiso", "prepISO", "Faz o PS3 enxergar jogos em HD externo formatado em NTFS ou exFAT.",
+        new("prepiso", "prepISO", Say.In("Faz o PS3 enxergar jogos em HD externo formatado em NTFS ou exFAT.", "Lets the PS3 see games on an external drive formatted as NTFS or exFAT."),
             "aldostools", "GPL-3.0", "aldostools/webMAN-MOD", @"prepISO_[\d.]+\.pkg"),
-        new("ezremote", "ezRemote Client", "O PS3 busca arquivos de uma pasta compartilhada do PC (FTP, SMB, WebDAV) e os instala.",
+        new("ezremote", "ezRemote Client", Say.In("O PS3 busca arquivos de uma pasta compartilhada do PC (FTP, SMB, WebDAV) e os instala.", "The PS3 fetches files from a shared folder on the PC (FTP, SMB, WebDAV) and installs them."),
             "cy33hc", "GPL-3.0", "cy33hc/ps3-ezremote-client", @"ps3-ezremote-client\.pkg"),
         // Só a página: a publicação é antiga e o GitHub não informa a soma do arquivo.
-        new("irisman", "IRISMAN", "Vitrine de jogos com capas e gerenciador de arquivos, no próprio PS3.",
+        new("irisman", "IRISMAN", Say.In("Vitrine de jogos com capas e gerenciador de arquivos, no próprio PS3.", "Game browser with covers and a file manager, on the PS3 itself."),
             "aldostools", "GPL-3.0", "aldostools/IRISMAN", GameFolder: "IRISMAN00"),
         // Só a página: não há publicação de versões no GitHub.
-        new("movian", "Movian", "Tocador de vídeo e música para o PS3.",
+        new("movian", "Movian", Say.In("Tocador de vídeo e música para o PS3.", "Video and music player for the PS3."),
             "andoma", "GPL-3.0", "andoma/movian"),
         // Só a página: licença não identificada.
-        new("capas", "Capas e complementos do webMAN", "Pacotes de capas para a lista de jogos do webMAN.",
-            "aldostools", "não identificada", "aldostools/Resources"),
+        new("capas", Say.In("Capas e complementos do webMAN", "webMAN covers and add-ons"), Say.In("Pacotes de capas para a lista de jogos do webMAN.", "Cover packs for webMAN's game list."),
+            "aldostools", Say.In("não identificada", "not identified"), "aldostools/Resources"),
     ];
 }

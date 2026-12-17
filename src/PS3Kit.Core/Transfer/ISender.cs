@@ -32,12 +32,12 @@ public interface IFtpOps
 }
 
 /// <summary>O PS3 recusou o usuário ou a senha do FTP. Tentar de novo com os mesmos dados não adianta.</summary>
-public sealed class FtpLoginException(Exception inner) : Exception("O PS3 recusou o usuário ou a senha do FTP.", inner);
+public sealed class FtpLoginException(Exception inner) : Exception(Say.In("O PS3 recusou o usuário ou a senha do FTP.", "The PS3 refused the FTP user or password."), inner);
 
 /// <summary>O PC não conseguiu abrir a porta em que o PS3 viria buscar o arquivo (modo "o PS3 puxa").</summary>
 public sealed class LocalPortException : IOException
 {
-    public LocalPortException(int port, Exception inner) : base($"Não foi possível abrir a porta {port} para o PS3 baixar o arquivo.", inner)
+    public LocalPortException(int port, Exception inner) : base(Say.In($"Não foi possível abrir a porta {port} para o PS3 baixar o arquivo.", $"Could not open port {port} for the PS3 to download the file."), inner)
     {
         Port = port;
     }

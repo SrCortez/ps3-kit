@@ -16,16 +16,23 @@ public sealed record SavedConsole(string Id, string Name, string Ip);
 public sealed class AppConfig(string path, Func<byte[], byte[]>? protect = null, Func<byte[], byte[]>? unprotect = null)
 {
     private sealed record Data(string? LastIp, string? FtpUser = null, string? FtpPassword = null, bool? CheckWebManVersion = null,
-        List<SavedConsole>? Consoles = null, string? Language = null);
+        List<SavedConsole>? Consoles = null, string? Language = null, bool? CheckOwnVersion = null);
 
     private readonly Func<byte[], byte[]> _protect = protect ?? (b => ProtectedData.Protect(b, null, DataProtectionScope.CurrentUser));
     private readonly Func<byte[], byte[]> _unprotect = unprotect ?? (b => ProtectedData.Unprotect(b, null, DataProtectionScope.CurrentUser));
 
-    /// <summary>Whether the program may ask the author's page for the newest webMAN (its only use of the internet). On until turned off.</summary>
+    /// <summary>Whether the program may ask the author's page for the newest webMAN. On until turned off.</summary>
     public bool CheckWebManVersion
     {
         get => Load()?.CheckWebManVersion ?? true;
         set => Save((Load() ?? new Data(null)) with { CheckWebManVersion = value });
+    }
+
+    /// <summary>Whether the program may look, when it opens, for a newer PS3 Kit. On until turned off.</summary>
+    public bool CheckOwnVersion
+    {
+        get => Load()?.CheckOwnVersion ?? true;
+        set => Save((Load() ?? new Data(null)) with { CheckOwnVersion = value });
     }
 
     public const int MaxConsoles = 20;

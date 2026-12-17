@@ -70,15 +70,15 @@ public sealed partial class ThemesViewModel : ObservableObject
     private readonly IShellService _shell;
     private readonly IThemeSource? _source;
     private readonly string _folder;
-    private readonly Action<string, string> _addToQueue;
+    private readonly Func<string, string, bool> _addToQueue;
     private CancellationTokenSource? _previewsStop;
     private bool _loaded;
     private readonly Action<Exception>? _log;
 
-    /// <param name="addToQueue">Receives the checked file and the name of the theme.</param>
+    /// <param name="addToQueue">Receives the checked file and the name of the theme; returns false when the queue takes nothing now (it is running).</param>
     /// <param name="log">Where the cause of a download that did not finish is written (the error record); the screen shows one plain sentence.</param>
     /// <param name="source">Null where the program must never touch the internet (the demo): the screen says so and lists nothing.</param>
-    public ThemesViewModel(IShellService shell, IThemeSource? source, string downloadFolder, Action<string, string> addToQueue,
+    public ThemesViewModel(IShellService shell, IThemeSource? source, string downloadFolder, Func<string, string, bool> addToQueue,
         Action<Exception>? log = null)
     {
         _log = log;
@@ -170,7 +170,11 @@ public sealed partial class ThemesViewModel : ObservableObject
         try
         {
             var path = await _source.DownloadAsync(row.Theme, _folder, new Progress<double>(p => row.Progress = p), CancellationToken.None);
-            _addToQueue(path, row.Theme.Name);   // the queue shows the theme's name, not the file's
+            if (!_addToQueue(path, row.Theme.Name))   // the queue shows the theme's name, not the file's
+            {
+                row.Status = string.Format(Format.PtBr, Strings.Queue_TakesNothingNow, row.Theme.Name);
+                return;
+            }
             row.Status = string.Format(Format.PtBr, Strings.Themes_Queued, row.Theme.Name);
             QueueRequested?.Invoke();
         }

@@ -4,10 +4,11 @@ namespace PS3Kit.Core.Transfer;
 /// Envia uma pasta inteira (um jogo em pasta) por FTP, arquivo por arquivo, para dentro de <c>remoteDir/nome-da-pasta/</c>.
 /// Um caminho que não é pasta segue para o remetente de arquivos. Regras:
 /// a pasta de destino que já existe e não é nossa nunca é mexida (vira "nome (2)"); a que é nossa é retomada — arquivo
-/// completo é pulado, parcial continua de onde parou; a ficha do jogo (<c>PS3_GAME/PARAM.SFO</c>) vai primeiro, e é por ela
+/// completo é pulado, parcial continua de onde parou, desde que a pasta do computador ainda seja a mesma; a ficha do jogo (<c>PS3_GAME/PARAM.SFO</c>) vai primeiro, e é por ela
 /// que se sabe que a pasta existe no console.
 /// </summary>
-public sealed class FolderSender(IFtpOps ops, Func<string, bool> isOurs, ISender files, TimeSpan[]? retryDelays = null) : ISender
+public sealed class FolderSender(IFtpOps ops, Func<string, bool> isOurs, ISender files, TimeSpan[]? retryDelays = null,
+    Func<string, string, bool>? cameFrom = null) : ISender
 {
     public const string Marker = "PS3_GAME/PARAM.SFO";
     private const int MaxAttempts = 5;
@@ -17,9 +18,9 @@ public sealed class FolderSender(IFtpOps ops, Func<string, bool> isOurs, ISender
         if (!Directory.Exists(localPath)) return await files.SendAsync(localPath, remoteDir, p, ct, nameChosen);
 
         var root = Path.GetFullPath(localPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        var list = Files(root);
+        var list = LocalFile.Guard(root, () => Files(root));
         var total = list.Sum(f => f.Size);
-        var name = await ChooseFolderAsync(Path.GetFileName(root), remoteDir, ct);
+        var name = await ChooseFolderAsync(root, remoteDir, ct);
         nameChosen?.Invoke(name);
         var target = FtpSender.Join(remoteDir, name) + "/";
 
@@ -35,10 +36,10 @@ public sealed class FolderSender(IFtpOps ops, Func<string, bool> isOurs, ISender
             // Conferido antes: o remetente de arquivos, diante de um arquivo maior que o local, escolheria outro nome.
             var remoteFile = dir + Path.GetFileName(full);
             if (await RetryAsync(() => ops.SizeAsync(remoteFile), ct) is { } there && there > size)
-                throw new TransferIncompleteException($"{remoteFile} no PS3 é maior que o arquivo local; a pasta do console não bate com a do computador.");
+                throw new TransferIncompleteException(Say.In($"{remoteFile} no PS3 é maior que o arquivo local; a pasta do console não bate com a do computador.", $"{remoteFile} on the PS3 is larger than the local file; the folder on the console does not match the one on the computer."));
             var sentAs = await one.SendAsync(full, dir, new Inline(sp => p.Report(new SendProgress(before + sp.Sent, total, sp.BytesPerSecond))), ct);
             if (!string.Equals(sentAs, Path.GetFileName(full), StringComparison.Ordinal))
-                throw new TransferIncompleteException($"{dir}{Path.GetFileName(full)} no PS3 é maior que o arquivo local; a pasta do console não bate com a do computador.");
+                throw new TransferIncompleteException(Say.In($"{dir}{Path.GetFileName(full)} no PS3 é maior que o arquivo local; a pasta do console não bate com a do computador.", $"{dir}{Path.GetFileName(full)} on the PS3 is larger than the local file; the folder on the console does not match the one on the computer."));
             done += size;
         }
         p.Report(new SendProgress(total, total, 0));
@@ -68,8 +69,9 @@ public sealed class FolderSender(IFtpOps ops, Func<string, bool> isOurs, ISender
             ShouldRecursePredicate = (ref System.IO.Enumeration.FileSystemEntry e) => !e.Attributes.HasFlag(FileAttributes.ReparsePoint),
         }.Any();
 
-    private Task<string> ChooseFolderAsync(string folder, string remoteDir, CancellationToken ct) => RetryAsync(async () =>
+    private Task<string> ChooseFolderAsync(string root, string remoteDir, CancellationToken ct) => RetryAsync(async () =>
     {
+        var folder = Path.GetFileName(root);
         for (var n = 1; ; n++)
         {
             var name = n == 1 ? folder : $"{folder} ({n})";
@@ -78,7 +80,7 @@ public sealed class FolderSender(IFtpOps ops, Func<string, bool> isOurs, ISender
             // A pasta que já existe e não é nossa fica como está, tenha ou não a ficha do jogo: pode ser a cópia pela
             // metade de outro programa, e completar por cima dela estragaria os arquivos de lá.
             var there = await ops.DirExistsAsync(path) || await ops.SizeAsync(marker) is not null || await ops.ExistsAsync(marker);
-            if (!there || isOurs(path)) return name;
+            if (!there || (isOurs(path) && cameFrom?.Invoke(path, root) != false)) return name;
         }
     }, ct);
 

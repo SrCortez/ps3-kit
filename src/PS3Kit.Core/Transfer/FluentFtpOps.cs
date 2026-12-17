@@ -48,7 +48,7 @@ public sealed class FluentFtpOps : IFtpOps, PS3Kit.Core.Saves.ISaveFiles, PS3Kit
 
     public Task DownloadAsync(string remotePath, Stream to, CancellationToken ct) => Run(async () =>
     {
-        if (!await _client.DownloadStream(to, remotePath, token: ct)) throw new IOException("o PS3 não entregou o arquivo " + remotePath);
+        if (!await _client.DownloadStream(to, remotePath, token: ct)) throw new IOException(Say.In("o PS3 não entregou o arquivo ", "the PS3 did not deliver the file ") + remotePath);
         return true;
     });
 
@@ -56,7 +56,7 @@ public sealed class FluentFtpOps : IFtpOps, PS3Kit.Core.Saves.ISaveFiles, PS3Kit
     public Task UploadAsync(Stream from, string remotePath, CancellationToken ct) => Run(async () =>
     {
         var status = await _client.UploadStream(from, remotePath, FtpRemoteExists.Overwrite, createRemoteDir: false, token: ct);
-        if (status == FtpStatus.Failed) throw new IOException("o PS3 não aceitou o arquivo " + remotePath);
+        if (status == FtpStatus.Failed) throw new IOException(Say.In("o PS3 não aceitou o arquivo ", "the PS3 did not accept the file ") + remotePath);
         return true;
     });
 
@@ -64,14 +64,14 @@ public sealed class FluentFtpOps : IFtpOps, PS3Kit.Core.Saves.ISaveFiles, PS3Kit
     public Task RenameAsync(string from, string to) => Run(async () =>
     {
         try { await _client.Rename(from, to); }
-        catch (FtpCommandException e) { throw new IOException("o PS3 não aceitou trocar o nome de " + from, e); }
+        catch (FtpCommandException e) { throw new IOException(Say.In("o PS3 não aceitou trocar o nome de ", "the PS3 did not accept renaming ") + from, e); }
         return true;
     });
 
     public Task DeleteAsync(string path) => Run(async () =>
     {
         try { await _client.DeleteFile(path); }
-        catch (FtpCommandException e) { throw new IOException("o PS3 não aceitou apagar " + path, e); }
+        catch (FtpCommandException e) { throw new IOException(Say.In("o PS3 não aceitou apagar ", "the PS3 did not accept deleting ") + path, e); }
         return true;
     });
 
@@ -90,12 +90,18 @@ public sealed class FluentFtpOps : IFtpOps, PS3Kit.Core.Saves.ISaveFiles, PS3Kit
             // Não é IOException de propósito: o envio retenta IOException, e senha errada não melhora com o tempo.
             throw new FtpLoginException(e);
         }
+        catch (LocalFileException)
+        {
+            // O envio parou no meio por causa do arquivo daqui: a conexão ficou com uma resposta pendente e não serve mais.
+            try { await _client.Disconnect(); } catch { /* conexão já morta */ }
+            throw;
+        }
         // IOException também: a conexão que o PS3 encerrou por ficar parada aparece assim, e sem o Disconnect o cliente
         // continuaria se dizendo conectado e falharia de novo na próxima chamada.
         catch (Exception e) when (e is FtpException or TimeoutException or System.Net.Sockets.SocketException or IOException)
         {
             try { await _client.Disconnect(); } catch { /* conexão já morta */ }
-            throw new IOException("Falha FTP: " + e.Message, e);
+            throw new IOException(Say.In("Falha FTP: ", "FTP failure: ") + e.Message, e);
         }
     }
 }

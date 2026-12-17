@@ -41,10 +41,11 @@ public sealed class ProgramsViewModelTests
     private readonly Shell _shell = new();
     private readonly Source _source = new();
     private readonly List<string> _queued = [];
+    private bool _queueTakes = true;
 
     private ProgramsViewModel Make(bool withSource = true)
     {
-        var vm = new ProgramsViewModel(_dialogs, _shell, withSource ? _source : null, @"C:\dados\programas", files => _queued.AddRange(files));
+        var vm = new ProgramsViewModel(_dialogs, _shell, withSource ? _source : null, @"C:\dados\programas", files => { if (_queueTakes) _queued.AddRange(files); return _queueTakes; });
         return vm;
     }
 
@@ -96,6 +97,23 @@ public sealed class ProgramsViewModelTests
         Assert.Equal(1, shown);
         Assert.Contains("ezremote.pkg", Row(vm, "ezremote").Status);
         Assert.Empty(_dialogs.Questions);   // no warning for an ordinary program
+    }
+
+    [Fact]
+    public async Task QueueRunning_TheScreenDoesNotSayTheFileIsInIt()
+    {
+        _queueTakes = false;
+        var vm = Make();
+        var shown = 0;
+        vm.QueueRequested += () => shown++;
+
+        await Row(vm, "ezremote").DownloadCommand.ExecuteAsync(null);
+        Assert.Contains("não entrou na fila", Row(vm, "ezremote").Status);
+
+        _dialogs.Picked = [@"C:\baixados\ps3-ezremote-client.pkg"];
+        Row(vm, "ezremote").AlreadyHaveCommand.Execute(null);
+        Assert.Equal(Strings.Programs_PickedNotTaken, Row(vm, "ezremote").Status);
+        Assert.Equal(0, shown);
     }
 
     [Fact]
