@@ -35,6 +35,9 @@ public interface IPs3Network
 {
     IClock Clock { get; }
 
+    /// <summary>The network cards that are on, for the person to choose one; empty where there is nothing to choose (the demo).</summary>
+    IReadOnlyList<NetworkCard> Cards() => [];
+
     Task<IReadOnlyList<FoundPs3>> ScanAsync(CancellationToken ct);
 
     Task<ConnectResult> ConnectAsync(string ip, CancellationToken ct);

@@ -373,7 +373,7 @@ Whatever is open on the PS3 closes.</value></data>
   <data name="Queue_Ps3Line" xml:space="preserve"><value>PS3 {0} — firmware {1}, webMAN {2}{3}</value></data>
   <data name="Queue_FreeSpace" xml:space="preserve"><value>{0} GB free on the PS3</value></data>
   <data name="Queue_DropHere" xml:space="preserve"><value>Drag the files here</value></data>
-  <data name="Queue_Empty" xml:space="preserve"><value>PKG package, .p3t theme, PS3, PS2, PS1 or PSP disc image (.iso, .cue + .bin, .BIN.ENC), movie in ISO, or the folder of a PS3 game. You can drag folders with several files, or use the Add buttons.</value></data>
+  <data name="Queue_Empty" xml:space="preserve"><value>PKG package, .p3t theme, PS3, PS2, PS1 or PSP disc image (.iso, .cue + .bin, .BIN.ENC), movie in ISO, the folder of a PS3 game, or ROMs (the folder named after the system, such as SNES or MAME). You can drag folders with several files, or use the Add buttons.</value></data>
   <data name="Queue_Add" xml:space="preserve"><value>_Add files…</value></data>
   <data name="Queue_Clear" xml:space="preserve"><value>C_lear queue</value></data>
   <data name="Queue_NotifyOnTv" xml:space="preserve"><value>Notify on the TV when done</value></data>
@@ -502,4 +502,24 @@ Close anyway?</value></data>
   <data name="Tools_BuildLink" xml:space="preserve"><value>The folder has a shortcut, or a file that is only in the cloud, and the image would be missing it: {0}. Replace it with the real file and try again.</value></data>
   <data name="Tools_BuildMissingPart" xml:space="preserve"><value>A piece of a split file (.66600, .66601…) is missing. This one is left without the previous one: {0}</value></data>
   <data name="PartFailure_LocalFile" xml:space="preserve"><value>could not read the file on this computer. Check that it is still in its place and that no other program is using it, and try again.</value></data>
+  <data name="Kind_Rom" xml:space="preserve"><value>ROM</value></data>
+  <data name="Library_Roms" xml:space="preserve"><value>ROMs</value></data>
+  <data name="Connect_CardTitle" xml:space="preserve"><value>Network card used to talk to the PS3</value></data>
+  <data name="Connect_CardHelp" xml:space="preserve"><value>Leave it on Automatic. Choose a card only if a VPN or virtual card is on and the PS3 is not found.</value></data>
+  <data name="Connect_CardAuto" xml:space="preserve"><value>Automatic (recommended)</value></data>
+  <data name="Connect_CardLine" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Connect_CardVirtualLine" xml:space="preserve"><value>{0} ({1}), virtual card</value></data>
+  <data name="Connect_CardMissing" xml:space="preserve"><value>The card you chose is not on right now. The program is using automatic mode.</value></data>
+  <data name="Connect_DirectTitle" xml:space="preserve"><value>Cable straight to the PS3</value></data>
+  <data name="Connect_DirectSteps" xml:space="preserve"><value>The cable on card "{0}" is plugged into something that gives this computer no address, as happens with a PS3 plugged straight into it. If that is the case, nothing changes in Windows; just give the PS3 an address:
+
+1. On the PS3: Settings > Network Settings > Internet Connection Settings > Custom > Wired Connection > Auto-Detect.
+2. Under IP Address Setting, choose Manual and fill in:
+   IP address: {1}
+   Subnet mask: {2}
+   Default router and primary DNS: {3}
+3. Leave the rest as it is and save. The internet connection test will fail, and that is normal: the PS3 is connected only to the computer.
+4. Come back here and click Find PS3.
+
+To put the PS3 back on the router, repeat step 1 choosing Easy.</value></data>
 </root>

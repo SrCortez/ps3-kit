@@ -23,6 +23,12 @@ public sealed record FoundRow(string Ip, WebManInfo Info)
         info.FreeGb is { } gb ? gb.ToString("0.0", Format.PtBr) : Strings.Connect_Unknown);
 }
 
+/// <summary>A line of the network card list; a null id is "automatic".</summary>
+public sealed record CardChoice(string? Id, string Text)
+{
+    public override string ToString() => Text;
+}
+
 /// <summary>A console connected to before: its nickname (editable in place), and "Conectar" with the address it had last time.</summary>
 public sealed partial class SavedConsoleRow : ObservableObject
 {
@@ -75,6 +81,59 @@ public sealed partial class ConnectViewModel : ObservableObject
         FtpUser = config.LoadFtpUser() ?? "";
         HasSavedFtpLogin = FtpUser.Length > 0;
         LoadSaved();
+        RefreshCards();
+    }
+
+    /// <summary>"Automático" and the cards that are on now.</summary>
+    public ObservableCollection<CardChoice> Cards { get; } = [];
+
+    /// <summary>With one card there is nothing to choose, unless another was chosen before.</summary>
+    [ObservableProperty] public partial bool HasCardChoice { get; private set; }
+
+    [ObservableProperty] public partial CardChoice? SelectedCard { get; set; }
+
+    /// <summary>The card chosen before is off: the program goes on in automatic and says so.</summary>
+    [ObservableProperty] public partial string? CardNote { get; private set; }
+
+    /// <summary>The PS3 seems to be plugged straight into this computer: what to type on it. Null when it does not.</summary>
+    [ObservableProperty] public partial string? DirectCableText { get; private set; }
+
+    private bool _fillingCards;
+
+    /// <summary>Reads the cards again: at the start, before a search and when Windows says the network changed.</summary>
+    public void RefreshCards()
+    {
+        IReadOnlyList<NetworkCard> cards;
+        try { cards = _net.Cards(); }
+        catch (System.Net.NetworkInformation.NetworkInformationException) { return; }   // the list stays as it was
+        var wanted = _config.NetworkCard;
+        var choices = new List<CardChoice> { new(null, Strings.Connect_CardAuto) };
+        choices.AddRange(cards.Select(c => new CardChoice(c.Id,
+            string.Format(Format.PtBr, c.IsVirtual ? Strings.Connect_CardVirtualLine : Strings.Connect_CardLine, c.Name, c.Address))));
+        _fillingCards = true;
+        try
+        {
+            if (!choices.SequenceEqual(Cards))
+            {
+                SelectedCard = null;
+                Cards.Clear();
+                foreach (var c in choices) Cards.Add(c);
+            }
+            SelectedCard = Cards.FirstOrDefault(c => c.Id == wanted) ?? Cards[0];
+        }
+        finally { _fillingCards = false; }
+        HasCardChoice = cards.Count > 1 || wanted is not null;
+        CardNote = wanted is not null && SelectedCard.Id is null ? Strings.Connect_CardMissing : null;
+        DirectCableText = DirectCable.Detect(cards) is { } d
+            ? string.Format(Format.PtBr, Strings.Connect_DirectSteps, d.CardName, d.Ps3Address, d.Mask, d.PcAddress) : null;
+    }
+
+    partial void OnSelectedCardChanged(CardChoice? value)
+    {
+        if (_fillingCards || value is null) return;
+        _config.NetworkCard = value.Id;
+        CardNote = null;
+        HasCardChoice = true;   // the list does not vanish under the person's hand
     }
 
     /// <summary>The consoles connected to before, with the nickname the person gave each.</summary>
@@ -123,7 +182,7 @@ public sealed partial class ConnectViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ConnectCommand), nameof(ScanCommand))]
-    [NotifyPropertyChangedFor(nameof(ConnectDisabledReason), nameof(ScanDisabledReason), nameof(FoundEmptyText))]
+    [NotifyPropertyChangedFor(nameof(ConnectDisabledReason), nameof(ScanDisabledReason), nameof(FoundEmptyText), nameof(CanChooseCard))]
     public partial bool IsBusy { get; private set; }
 
     [ObservableProperty] public partial string? Status { get; private set; }
@@ -145,6 +204,8 @@ public sealed partial class ConnectViewModel : ObservableObject
     public string FoundEmptyText => IsBusy && !Scanned ? Strings.Connect_Searching
         : Scanned ? Strings.Connect_NoneFound : Strings.Connect_EmptyBeforeScan;
 
+    public bool CanChooseCard => !IsBusy;
+
     public string ScanDisabledReason => IsBusy ? Strings.Reason_Busy : "";
 
     public string ConnectDisabledReason => IsBusy ? Strings.Reason_Busy : IsValidIp(Ip) ? "" : Strings.Reason_TypeIp;
@@ -158,6 +219,7 @@ public sealed partial class ConnectViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanScan))]
     private async Task ScanAsync()
     {
+        RefreshCards();
         IsBusy = true;
         Scanned = false;
         Found.Clear();

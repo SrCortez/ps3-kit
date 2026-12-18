@@ -16,7 +16,7 @@ public sealed record SavedConsole(string Id, string Name, string Ip);
 public sealed class AppConfig(string path, Func<byte[], byte[]>? protect = null, Func<byte[], byte[]>? unprotect = null)
 {
     private sealed record Data(string? LastIp, string? FtpUser = null, string? FtpPassword = null, bool? CheckWebManVersion = null,
-        List<SavedConsole>? Consoles = null, string? Language = null, bool? CheckOwnVersion = null);
+        List<SavedConsole>? Consoles = null, string? Language = null, bool? CheckOwnVersion = null, string? NetworkCard = null);
 
     private readonly Func<byte[], byte[]> _protect = protect ?? (b => ProtectedData.Protect(b, null, DataProtectionScope.CurrentUser));
     private readonly Func<byte[], byte[]> _unprotect = unprotect ?? (b => ProtectedData.Unprotect(b, null, DataProtectionScope.CurrentUser));
@@ -33,6 +33,13 @@ public sealed class AppConfig(string path, Func<byte[], byte[]>? protect = null,
     {
         get => Load()?.CheckOwnVersion ?? true;
         set => Save((Load() ?? new Data(null)) with { CheckOwnVersion = value });
+    }
+
+    /// <summary>The id of the network card chosen to talk to the PS3; null = automatic.</summary>
+    public string? NetworkCard
+    {
+        get => Load()?.NetworkCard;
+        set => Save((Load() ?? new Data(null)) with { NetworkCard = value });
     }
 
     public const int MaxConsoles = 20;

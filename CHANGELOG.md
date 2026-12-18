@@ -3,6 +3,14 @@
 As mudanças de cada versão, a mais nova primeiro. O número da versão fica num lugar só: `Directory.Build.props`. A
 janela **Sobre** mostra esse número.
 
+## [0.5.0] — versão de testes
+
+- **ROMs na fila:** arraste a pasta com o nome do sistema (SNES, MEGADRIVE, MAME…) ou um arquivo de extensão conhecida; o
+  programa envia para a pasta em que o webMAN procura ROMs. Elas aparecem também na Biblioteca.
+- **Placa de rede:** com VPN ou placa virtual ligada, dá para escolher na tela Conectar por qual placa falar com o PS3.
+- **Cabo direto:** com o PS3 ligado direto no computador, sem roteador, a tela Conectar mostra o endereço a digitar no
+  console. Nada muda na configuração do Windows.
+
 ## [0.4.0] — versão de testes
 
 - **Aviso de versão nova:** ao abrir, o programa consulta a página dele no GitHub e mostra uma faixa no alto da janela

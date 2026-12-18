@@ -373,7 +373,7 @@ O que estiver aberto no PS3 fecha.</value></data>
   <data name="Queue_Ps3Line" xml:space="preserve"><value>PS3 {0} — firmware {1}, webMAN {2}{3}</value></data>
   <data name="Queue_FreeSpace" xml:space="preserve"><value>{0} GB livres no PS3</value></data>
   <data name="Queue_DropHere" xml:space="preserve"><value>Arraste os arquivos para cá</value></data>
-  <data name="Queue_Empty" xml:space="preserve"><value>Pacote PKG, tema .p3t, imagem de disco de PS3, PS2, PS1 ou PSP (.iso, .cue + .bin, .BIN.ENC), filme em ISO, ou a pasta de um jogo de PS3. Pode arrastar pastas com vários arquivos, ou usar os botões Adicionar.</value></data>
+  <data name="Queue_Empty" xml:space="preserve"><value>Pacote PKG, tema .p3t, imagem de disco de PS3, PS2, PS1 ou PSP (.iso, .cue + .bin, .BIN.ENC), filme em ISO, a pasta de um jogo de PS3, ou ROMs (a pasta com o nome do sistema, como SNES ou MAME). Pode arrastar pastas com vários arquivos, ou usar os botões Adicionar.</value></data>
   <data name="Queue_Add" xml:space="preserve"><value>_Adicionar arquivos…</value></data>
   <data name="Queue_Clear" xml:space="preserve"><value>_Limpar fila</value></data>
   <data name="Queue_NotifyOnTv" xml:space="preserve"><value>Avisar na TV quando terminar</value></data>
@@ -502,4 +502,24 @@ Fechar mesmo assim?</value></data>
   <data name="Tools_BuildLink" xml:space="preserve"><value>A pasta tem um atalho, ou um arquivo que só está na nuvem, e a imagem sairia sem ele: {0}. Troque pelo arquivo de verdade e tente de novo.</value></data>
   <data name="Tools_BuildMissingPart" xml:space="preserve"><value>Falta um pedaço de um arquivo dividido (.66600, .66601…). Este ficou sem o anterior: {0}</value></data>
   <data name="PartFailure_LocalFile" xml:space="preserve"><value>não foi possível ler o arquivo neste computador. Veja se ele continua no lugar e se outro programa não o está usando, e tente de novo.</value></data>
+  <data name="Kind_Rom" xml:space="preserve"><value>ROM</value></data>
+  <data name="Library_Roms" xml:space="preserve"><value>ROMs</value></data>
+  <data name="Connect_CardTitle" xml:space="preserve"><value>Placa de rede usada para falar com o PS3</value></data>
+  <data name="Connect_CardHelp" xml:space="preserve"><value>Deixe em Automático. Escolha uma placa só se houver VPN ou placa virtual ligada e o PS3 não for encontrado.</value></data>
+  <data name="Connect_CardAuto" xml:space="preserve"><value>Automático (recomendado)</value></data>
+  <data name="Connect_CardLine" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Connect_CardVirtualLine" xml:space="preserve"><value>{0} ({1}), placa virtual</value></data>
+  <data name="Connect_CardMissing" xml:space="preserve"><value>A placa que você escolheu não está ligada agora. O programa está usando o modo automático.</value></data>
+  <data name="Connect_DirectTitle" xml:space="preserve"><value>Cabo direto no PS3</value></data>
+  <data name="Connect_DirectSteps" xml:space="preserve"><value>O cabo da placa "{0}" está ligado a algo que não dá endereço ao computador, como acontece com o PS3 ligado direto nele. Se for esse o caso, nada muda no Windows; é só dar um endereço ao PS3:
+
+1. No PS3: Configurações > Configurações de rede > Configurações de conexão à Internet > Personalizado > Conexão com fio > Detecção automática.
+2. Em Configuração de endereço IP, escolha Manual e preencha:
+   Endereço IP: {1}
+   Máscara da sub-rede: {2}
+   Roteador padrão e DNS primário: {3}
+3. Deixe o resto como está e salve. O teste de conexão com a internet vai falhar, e isso é normal: o PS3 fica ligado só ao computador.
+4. Volte aqui e clique em Procurar PS3.
+
+Para o PS3 voltar ao roteador, refaça o passo 1 escolhendo Fácil.</value></data>
 </root>

@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 using System.Net;
-using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using PS3Kit.Core.WebMan;
 
@@ -53,20 +52,6 @@ public static class Discovery
     }
 
     /// <summary>Endereços IPv4 das placas Ethernet/Wi-Fi ativas (ignora loopback e túneis).</summary>
-    public static IReadOnlyList<(IPAddress Address, int PrefixLength)> LocalIPv4()
-    {
-        var list = new List<(IPAddress, int)>();
-        foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())
-        {
-            if (nic.OperationalStatus != OperationalStatus.Up) continue;
-            if (nic.NetworkInterfaceType is not (NetworkInterfaceType.Ethernet or NetworkInterfaceType.Wireless80211
-                or NetworkInterfaceType.GigabitEthernet or NetworkInterfaceType.FastEthernetT)) continue;
-            foreach (var ua in nic.GetIPProperties().UnicastAddresses)
-            {
-                if (ua.Address.AddressFamily != AddressFamily.InterNetwork || IPAddress.IsLoopback(ua.Address)) continue;
-                list.Add((ua.Address, ua.PrefixLength));
-            }
-        }
-        return list;
-    }
+    public static IReadOnlyList<(IPAddress Address, int PrefixLength)> LocalIPv4() =>
+        NetworkCards.List().SelectMany(c => c.Addresses).ToList();
 }

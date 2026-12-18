@@ -82,6 +82,7 @@ public sealed partial class GameRow(string key, string title, ItemKind kind) : O
                 ItemKind.DvdIso => Strings.Kind_Dvd,
                 ItemKind.BluRayIso => Strings.Kind_BluRay,
                 ItemKind.GameFolder => Strings.Kind_GameFolder,
+                ItemKind.Rom => Strings.Kind_Rom,
                 _ => Family switch
                 {
                     PkgFamily.GameOrApp => Strings.Family_GameOrApp,

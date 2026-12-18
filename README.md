@@ -1,6 +1,6 @@
 # PS3 Kit
 
-> **Versão de testes (0.4.0).** Pode ter falhas. Se algo der errado, avise.
+> **Versão de testes (0.5.0).** Pode ter falhas. Se algo der errado, avise.
 
 Programa grátis para Windows que envia pela rede de casa, para um PS3 desbloqueado, os arquivos que você já tem
 (pacotes `.pkg`, temas `.p3t`, imagens `.iso`) e manda o console instalar. Conversa com o
@@ -30,10 +30,10 @@ Página de versões: <https://github.com/SrCortez/ps3-kit/releases>. Site do pro
 ## O que ele faz
 
 - **Conectar:** procura o PS3 na rede ou aceita o endereço digitado; guarda os consoles já usados. Quando não conecta,
-  diz o que conferir.
+  diz o que conferir. Com mais de uma placa de rede ligada, deixa escolher qual usar.
 - **Fila de envio:** arraste arquivos ou uma pasta. O programa reconhece cada arquivo pelo conteúdo, junta as partes de
   um mesmo jogo, confere o espaço livre no PS3, envia por FTP, manda instalar e mostra o resumo do que entrou e do que
-  não entrou, com o motivo. Se a rede cair no meio, espera e continua. No **modo rede instável** é o PS3 que puxa o
+  não entrou, com o motivo. Aceita também a pasta de ROMs de um sistema. Se a rede cair no meio, espera e continua. No **modo rede instável** é o PS3 que puxa o
   arquivo do computador.
 - **Console:** temperatura, ventoinha, espaço livre e o que o PS3 está fazendo; atualizar a lista de jogos, recarregar
   o menu, reiniciar e desligar; avisa se existe webMAN MOD mais novo.

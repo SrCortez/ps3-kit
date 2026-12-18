@@ -49,6 +49,15 @@ Algum programa de segurança ou firewall do computador, ou o próprio webMAN, es
 FTP. Libere o PS3 Kit no firewall do Windows quando ele pedir. Se o webMAN estiver com limite de
 endereços ou modo ADMIN, veja a pergunta sobre segurança abaixo.
 
+**Posso ligar o PS3 direto no computador, sem roteador?**
+Sim, com um cabo de rede comum, se o computador tiver uma entrada de rede livre. Ligue o cabo, espere cerca de um
+minuto e abra a tela Conectar: o programa percebe o cabo e mostra o endereço que você deve digitar no PS3. Nada muda na
+configuração do Windows. Enquanto estiver assim, o PS3 fica sem internet.
+
+**Uso VPN ou máquina virtual e o programa não acha o PS3.**
+O Windows pode estar procurando pelo caminho errado. Na tela Conectar, em "Placa de rede usada para falar com o PS3",
+escolha a placa que está no mesmo roteador que o console. A opção só aparece quando há mais de uma placa ligada.
+
 ## Envio e instalação
 
 **Posso instalar a partir de um pendrive ligado no PS3?**
@@ -58,6 +67,12 @@ Não use. O programa envia para o disco interno do PS3, que é muito mais rápid
 O dobro do tamanho do item, mais uma folga de 2 GB. O arquivo enviado e o jogo instalado existem juntos até o fim da instalação.
 Ao terminar, o PS3 apaga sozinho o arquivo de um jogo grande; o de um pacote pequeno o programa apaga
 quando consegue confirmar a instalação. O programa avisa quando o espaço não basta.
+
+**Como envio ROMs?**
+Arraste a pasta em que elas estão, com o nome do sistema: `SNES`, `NES`, `MEGADRIVE`, `GBA`, `MAME` e os outros que o
+webMAN reconhece. Arquivo solto também serve quando a extensão não deixa dúvida (`.sfc`, `.nes`, `.gba`). Tudo vai para
+`/dev_hdd0/ROMS/`, na pasta do sistema. Para aparecer no PS3, ele precisa da opção ROMS marcada na página de
+configuração do webMAN, do ROMS/PKG Launcher (vem com o instalador do webMAN MOD) e do RetroArch.
 
 **O que acontece com um jogo que foi pulado?**
 Pulado é o jogo cuja instalação ficou parada no PS3 por muito tempo: o programa passa para o próximo e, no fim,

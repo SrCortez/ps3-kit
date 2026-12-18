@@ -47,6 +47,15 @@ reservation, usually on the router's "DHCP" or "LAN" screen).
 Some security program or firewall on the computer, or webMAN itself, is blocking the FTP port. Allow PS3 Kit in the
 Windows firewall when it asks. If webMAN has an address limit or ADMIN mode, see the question about security below.
 
+**Can I connect the PS3 straight to the computer, without a router?**
+Yes, with an ordinary network cable, if the computer has a free network port. Plug the cable in, wait about a minute and
+open the Connect screen: the program notices the cable and shows the address to type on the PS3. Nothing changes in the
+Windows settings. While it is like this, the PS3 has no internet.
+
+**I use a VPN or a virtual machine and the program does not find the PS3.**
+Windows may be looking the wrong way. On the Connect screen, under "Network card used to talk to the PS3", choose the
+card that is on the same router as the console. The option only shows up when more than one card is on.
+
 ## Sending and installing
 
 **Can I install from a USB drive connected to the PS3?**
@@ -56,6 +65,12 @@ Do not use one. The program sends to the PS3's internal disk, which is much fast
 Twice the size of the item, plus 2 GB to spare. The file sent and the installed game exist together until the installation ends. When it
 ends, the PS3 deletes the file of a large game by itself; the file of a small package is deleted by the program when it
 can confirm the installation. The program warns you when there is not enough space.
+
+**How do I send ROMs?**
+Drag the folder they are in, named after the system: `SNES`, `NES`, `MEGADRIVE`, `GBA`, `MAME` and the others webMAN
+recognises. A single file also works when its extension leaves no doubt (`.sfc`, `.nes`, `.gba`). Everything goes to
+`/dev_hdd0/ROMS/`, into the system's folder. To show up on the PS3, it needs the ROMS option ticked on webMAN's setup
+page, the ROMS/PKG Launcher (it comes with the webMAN MOD installer) and RetroArch.
 
 **What happens to a game that was skipped?**
 A skipped game is one whose installation stood still on the PS3 for a long time: the program goes on to the next one

@@ -26,6 +26,23 @@
                         <TextBlock Text="{Binding FoundEmptyText}" Style="{StaticResource Muted}" Margin="{StaticResource SpaceM}" IsHitTestVisible="False"
                                    Visibility="{Binding Found.Count, Converter={StaticResource ZeroToVisible}}" />
                     </Grid>
+                    <!-- Only when there is more than one card: most people never see it. -->
+                    <StackPanel Margin="0,12,0,0" Visibility="{Binding HasCardChoice, Converter={StaticResource BoolToVisible}}">
+                        <TextBlock Text="{x:Static app:Strings.Connect_CardTitle}" />
+                        <ComboBox ItemsSource="{Binding Cards}" SelectedItem="{Binding SelectedCard}" IsEnabled="{Binding CanChooseCard}" DisplayMemberPath="Text"
+                                  HorizontalAlignment="Left" MinWidth="320" Margin="0,4,0,4" AutomationProperties.Name="{x:Static app:Strings.Connect_CardTitle}"
+                                  AutomationProperties.HelpText="{x:Static app:Strings.Connect_CardHelp}" />
+                        <TextBlock Text="{x:Static app:Strings.Connect_CardHelp}" Style="{StaticResource Muted}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding CardNote}" TextWrapping="Wrap" Margin="0,4,0,0" AutomationProperties.LiveSetting="Polite"
+                                   Visibility="{Binding CardNote, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16" Visibility="{Binding DirectCableText, Converter={StaticResource NullToCollapsed}}">
+                <StackPanel>
+                    <TextBlock Text="{x:Static app:Strings.Connect_DirectTitle}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock Text="{Binding DirectCableText}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
                 </StackPanel>
             </Border>
 

@@ -9,11 +9,12 @@ public sealed class FluentFtpOps : IFtpOps, PS3Kit.Core.Saves.ISaveFiles, PS3Kit
 {
     private readonly AsyncFtpClient _client;
 
-    public FluentFtpOps(string host, int port = 21, string? user = null, string? password = null)
+    public FluentFtpOps(string host, int port = 21, string? user = null, string? password = null, IPAddress? localIp = null)
     {
         var credential = user is null ? new NetworkCredential("anonymous", "anonymous@") : new NetworkCredential(user, password ?? "");
         _client = new AsyncFtpClient(host, credential, port);
         _client.Config.DataConnectionType = FtpDataConnectionType.PASV;
+        if (localIp is not null) _client.Config.SocketLocalIp = localIp;   // a placa que a pessoa escolheu
         _client.Config.ConnectTimeout = 10_000;
         _client.Config.DataConnectionConnectTimeout = 10_000;
         _client.Config.DataConnectionReadTimeout = 30_000;

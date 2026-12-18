@@ -38,7 +38,7 @@ public static class LibraryRename
             ? LibraryReader.Folders.Select(f => f.Kind).Where(k => IsDisc(k) && k != item.Kind).ToList()
             : [];
 
-    private static bool IsDisc(LibraryKind k) => k is not (LibraryKind.Game or LibraryKind.GameFolder or LibraryKind.Package or LibraryKind.Theme);
+    private static bool IsDisc(LibraryKind k) => k is not (LibraryKind.Game or LibraryKind.GameFolder or LibraryKind.Package or LibraryKind.Theme or LibraryKind.Rom);
 
     private static string? Single(LibraryItem item) =>
         !item.IsFolder && item.Paths.Count == 1 && LibraryReader.IsRemovableFile(item.Paths[0]) ? item.Paths[0] : null;

@@ -362,6 +362,7 @@ public sealed partial class LibraryViewModel : ObservableObject
         LibraryKind.DvdIso => Strings.Library_Dvd,
         LibraryKind.BluRayIso => Strings.Library_BluRay,
         LibraryKind.Package => Strings.Library_Packages,
+        LibraryKind.Rom => Strings.Library_Roms,
         _ => Strings.Library_Themes,
     };
 }

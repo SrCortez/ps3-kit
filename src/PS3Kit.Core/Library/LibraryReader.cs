@@ -4,7 +4,7 @@ using PS3Kit.Core.WebMan;
 
 namespace PS3Kit.Core.Library;
 
-public enum LibraryKind { Game, Ps3Iso, Ps1Iso, Ps2Iso, PspIso, DvdIso, BluRayIso, Package, Theme, GameFolder }
+public enum LibraryKind { Game, Ps3Iso, Ps1Iso, Ps2Iso, PspIso, DvdIso, BluRayIso, Package, Theme, GameFolder, Rom }
 
 /// <summary>Uma coisa que está no PS3: um jogo instalado (pasta), uma imagem de disco (um arquivo ou várias partes), um pacote, um tema.</summary>
 /// <param name="Name">Nome mostrado: o do arquivo sem as partes, ou o identificador da pasta do jogo.</param>
@@ -32,6 +32,7 @@ public static class LibraryReader
         (LibraryKind.PspIso, ItemClassifier.PspDir),
         (LibraryKind.DvdIso, ItemClassifier.DvdDir),
         (LibraryKind.BluRayIso, ItemClassifier.BluRayDir),
+        (LibraryKind.Rom, RomFolders.RomsDir),
         (LibraryKind.Package, ItemClassifier.PackageDir),
         (LibraryKind.Theme, ItemClassifier.ThemeDir),
     ];
@@ -52,6 +53,11 @@ public static class LibraryReader
             IReadOnlyList<RemoteEntry> entries;
             try { entries = await web.ListAsync(dir.TrimEnd('/'), ct); }
             catch (WebManUnreachableException e) when (e.StatusCode is not null) { continue; }
+            if (kind == LibraryKind.Rom)
+            {
+                await AddRomsAsync(web, entries, items, ct);
+                continue;
+            }
             items.AddRange(kind switch
             {
                 LibraryKind.Game => Games(entries),
@@ -60,6 +66,18 @@ public static class LibraryReader
             });
         }
         return items;
+    }
+
+    /// <summary>ROMs: uma pasta por sistema, e só as que o webMAN também lê. O nome mostrado leva o sistema.</summary>
+    private static async Task AddRomsAsync(IWebMan web, IReadOnlyList<RemoteEntry> systems, List<LibraryItem> items, CancellationToken ct)
+    {
+        foreach (var system in systems.Where(s => s.IsFolder && RomFolders.IsRomFile(RomFolders.RomsDir + s.Name + "/x")).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase))
+        {
+            IReadOnlyList<RemoteEntry> roms;
+            try { roms = await web.ListAsync(RomFolders.RomsDir + system.Name, ct); }
+            catch (WebManUnreachableException e) when (e.StatusCode is not null) { continue; }
+            items.AddRange(Files(LibraryKind.Rom, RomFolders.RomsDir + system.Name + "/", roms).Select(i => i with { Name = $"{i.Name} ({system.Name})" }));
+        }
     }
 
     private static IEnumerable<LibraryItem> Games(IReadOnlyList<RemoteEntry> entries) =>
@@ -172,6 +190,11 @@ public static class LibraryReader
         if (path.Contains("..", StringComparison.Ordinal) || path.Contains('\\') || path.EndsWith('/')) return false;
         foreach (var (kind, dir) in Folders)
         {
+            if (kind == LibraryKind.Rom)
+            {
+                if (RomFolders.IsRomFile(path)) return true;
+                continue;
+            }
             if (kind is LibraryKind.Game or LibraryKind.GameFolder || !path.StartsWith(dir, StringComparison.Ordinal)) continue;
             var name = path[dir.Length..];
             return name.Length > 0 && !name.Contains('/');

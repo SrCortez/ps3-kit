@@ -61,9 +61,12 @@ public partial class App : Application
         var registry = new SentRegistry(demo ? Path.Combine(dataDir, "enviados.json") : AppPaths.SentRegistry);
         var config = new AppConfig(demo ? Path.Combine(dataDir, "config.json") : AppPaths.Config);
         // WebManClient applies its own timeout to each call; the HttpClient must not cut a long refresh short.
-        IPs3Network network = demo ? new DemoNetwork() : new Ps3Network(
+        var real = demo ? null : new Ps3Network(
             // The console's pages are a few KB; whatever answers at that address with far more than that is not read whole.
-            new HttpClient { Timeout = Timeout.InfiniteTimeSpan, MaxResponseContentBufferSize = 16 * 1024 * 1024 }, config.LoadFtpLogin);
+            local => new HttpClient(local is null ? new SocketsHttpHandler() : PS3Kit.Core.Connect.BoundHttp.Handler(local))
+                { Timeout = Timeout.InfiniteTimeSpan, MaxResponseContentBufferSize = 16 * 1024 * 1024 },
+            config.LoadFtpLogin, () => config.NetworkCard);
+        IPs3Network network = real is null ? new DemoNetwork() : real;
         // The demo never touches the internet: no version check there.
         var update = new UpdateViewModel(demo ? null : new GitHubOwnReleaseCheck(new HttpClient { MaxResponseContentBufferSize = 4 * 1024 * 1024 }), new ShellService(), config, AppInfo.Version);
         var dialogs = new DialogService { SaveLanguage = config.SaveLanguage, Update = update };
@@ -76,14 +79,15 @@ public partial class App : Application
         IReleaseCheck? releases = demo ? null : new GitHubReleaseCheck(new HttpClient());
         var console = new ConsoleViewModel(dialogs, new ShellService(), config, () => queue.IsRunning, releases);
         var themeCatalog = ThemeCatalogOverride(Environment.GetEnvironmentVariable(ThemeCatalogVariable));
-        var main = new MainViewModel(new ConnectViewModel(network, config, dialogs), queue, dialogs, console,
+        var connect = new ConnectViewModel(network, config, dialogs);
+        var main = new MainViewModel(connect, queue, dialogs, console,
             new LibraryViewModel(dialogs, registry, () => queue.IsRunning,
-                demo ? null : session => { var login = config.LoadFtpLogin(); return new PS3Kit.Core.Transfer.FluentFtpOps(session.Ip, user: login?.User, password: login?.Password); }),
+                real is null ? null : session => real.OpenFtp(session.Ip)),
             // The demo never touches the internet: no source there, only "já baixei" and the author's page.
             new ProgramsViewModel(dialogs, new ShellService(), demo ? null : new PS3Kit.Core.Programs.GitHubProgramSource(new HttpClient { Timeout = Timeout.InfiniteTimeSpan }),
                 Path.Combine(dataDir, "programas"), files => queue.AddFiles(files)),
             new SavesViewModel(dialogs, new ShellService(),
-                demo ? null : session => { var login = config.LoadFtpLogin(); return new PS3Kit.Core.Transfer.FluentFtpOps(session.Ip, user: login?.User, password: login?.Password); },
+                real is null ? null : session => real.OpenFtp(session.Ip),
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "PS3 Kit", "Saves"), () => queue.IsRunning),
             new ToolsViewModel(dialogs),
             // The demo never touches the internet: no catalogue there, unless a rehearsal address was given on purpose.
@@ -103,6 +107,8 @@ public partial class App : Application
             tray.Notify(Strings.Tray_QueueDoneTitle, summary.Short);
             PS3Kit.App.Services.WindowAttention.Ask(window);
         };
+        // A cable plugged in or a VPN turned on changes the list of cards and the direct cable tip.
+        System.Net.NetworkInformation.NetworkChange.NetworkAddressChanged += (_, _) => Dispatcher.BeginInvoke(connect.RefreshCards);
         window.Show();
         _ = update.CheckAsync();
     }

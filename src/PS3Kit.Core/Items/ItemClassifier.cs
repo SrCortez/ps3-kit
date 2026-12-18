@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 namespace PS3Kit.Core.Items;
 
 // Novos valores só no fim: o diário da fila guarda o número.
-public enum ItemKind { Package, Theme, Ps3Iso, Ps1Iso, Ps2Iso, PspIso, DvdIso, BluRayIso, GameFolder }
+public enum ItemKind { Package, Theme, Ps3Iso, Ps1Iso, Ps2Iso, PspIso, DvdIso, BluRayIso, GameFolder, Rom }
 
 public sealed record QueueItem(string LocalPath, ItemKind Kind, string GameKey, string Title, int Part, long SizeBytes, string RemoteDir);
 
@@ -36,6 +36,8 @@ public static class ItemClassifier
 
     public static string Ps1NoCue => Say.In("Jogo de PS1 sem o arquivo .cue: alguns jogos (os que têm música em faixas de áudio) não abrem ou ficam sem som sem ele. Se você tem o .cue, adicione junto.", "PS1 game without its .cue file: some games (those with music in audio tracks) do not open, or have no sound, without it. If you have the .cue, add it too.");
     public static string Ps2PlainIso => Say.In("ISO comum de PS2: em PS3 com HEN o webMAN só abre PS2 no formato já encriptado (.BIN.ENC). Em console com CFW funciona. O programa envia assim mesmo, sem converter.", "Plain PS2 ISO: on a PS3 with HEN, webMAN only opens PS2 games already in the encrypted format (.BIN.ENC). On a console with CFW it works. The program sends it anyway, without converting.");
+
+    public static string RomNeeds => Say.In("ROMs só aparecem no PS3 com três coisas prontas nele: a opção ROMS marcada na página de configuração do webMAN, o ROMS/PKG Launcher (vem com o instalador do webMAN MOD) e o RetroArch. Sem isso o arquivo chega, mas o jogo não aparece nem abre.", "ROMs only show up on the PS3 with three things ready there: the ROMS option ticked on webMAN's setup page, the ROMS/PKG Launcher (it comes with the webMAN MOD installer) and RetroArch. Without them the file arrives, but the game neither shows up nor opens.");
 
     private static readonly Regex CueFile = new(@"^\s*FILE\s+""([^""]+)""", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.Multiline);
     private static readonly string[] CoverExtensions = [".jpg", ".jpeg", ".png"];
@@ -76,10 +78,13 @@ public static class ItemClassifier
         var all = new List<string>();
         foreach (var path in paths.Distinct(StringComparer.OrdinalIgnoreCase))
         {
-            if (Directory.Exists(path)) AddFolder(path, 0, all, items, rejected);
+            if (Directory.Exists(path)) AddFolder(path, 0, all, items, rejected, null);
             else all.Add(path);
         }
         all = all.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        // Uma ROM que também foi escolhida solta já está na lista.
+        var roms = items.Where(i => i.Kind == ItemKind.Rom).Select(i => i.LocalPath).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        all.RemoveAll(p => roms.Contains(Path.GetFullPath(p)));
         // Arquivos .bin citados por um .cue da mesma leva: entram pelo .cue, não sozinhos.
         var cueBins = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var covers = new List<FileInfo>();
@@ -113,6 +118,12 @@ public static class ItemClassifier
             {
                 var stem = name[..^".bin.enc".Length];
                 items.Add(new QueueItem(fi.FullName, ItemKind.Ps2Iso, stem, stem, 1, fi.Length, Ps2Dir));
+                continue;
+            }
+
+            if (RomFolders.SystemOfFile(fi.FullName) is { } system)
+            {
+                items.Add(Rom(fi, system));
                 continue;
             }
 
@@ -153,7 +164,7 @@ public static class ItemClassifier
                     items.Add(Package(fi));
                     break;
                 case ".zip" or ".rar" or ".7z":
-                    rejected.Add((path, Say.In("Arquivo compactado: o programa não abre. Extraia no computador (botão direito no arquivo, Extrair tudo) e arraste a pasta que sair; o programa acha os arquivos dentro dela.", "Compressed file: the program does not open it. Extract it on the computer (right-click the file, Extract All) and drag the resulting folder; the program finds the files inside it.")));
+                    rejected.Add((path, Say.In("Arquivo compactado: o programa não abre. Extraia no computador (botão direito no arquivo, Extrair tudo) e arraste a pasta que sair; o programa acha os arquivos dentro dela. Se for uma ROM, deixe compactada e arraste a pasta em que ela está, com o nome do sistema (ex.: MAME, SNES).", "Compressed file: the program does not open it. Extract it on the computer (right-click the file, Extract All) and drag the resulting folder; the program finds the files inside it. If it is a ROM, leave it compressed and drag the folder it is in, named after the system (for example MAME, SNES).")));
                     break;
                 default:
                     rejected.Add((path, Say.In($"Tipo de arquivo não suportado ({(fi.Extension.Length == 0 ? "sem extensão" : fi.Extension)}). Use .pkg, .p3t ou imagem de disco (.iso; PS1 em .cue com .bin; PS2 em .BIN.ENC).", $"Unsupported file type ({(fi.Extension.Length == 0 ? "no extension" : fi.Extension)}). Use .pkg, .p3t or a disc image (.iso; PS1 as .cue with .bin; PS2 as .BIN.ENC).")));
@@ -162,7 +173,7 @@ public static class ItemClassifier
         }
 
         // A capa que está ao lado da imagem vai junto mesmo sem ter sido escolhida.
-        var discs = items.Where(i => i.Kind is not (ItemKind.Package or ItemKind.Theme or ItemKind.GameFolder) && i.Part == 1)
+        var discs = items.Where(i => i.Kind is not (ItemKind.Package or ItemKind.Theme or ItemKind.GameFolder or ItemKind.Rom) && i.Part == 1)
             .Select(i => i.LocalPath).Concat(unknown);
         foreach (var disc in discs.ToList())
         {
@@ -177,7 +188,7 @@ public static class ItemClassifier
         foreach (var cover in covers)
         {
             var stem = Path.GetFileNameWithoutExtension(cover.Name);
-            var disc = items.FirstOrDefault(i => i.Kind is not (ItemKind.Package or ItemKind.Theme) && i.Part == 1
+            var disc = items.FirstOrDefault(i => i.Kind is not (ItemKind.Package or ItemKind.Theme or ItemKind.Rom) && i.Part == 1
                 && string.Equals(DiscStem(i.LocalPath), stem, StringComparison.OrdinalIgnoreCase));
             var asked = unknown.FirstOrDefault(u => string.Equals(DiscStem(u), stem, StringComparison.OrdinalIgnoreCase));
             if (disc is null && asked is not null)
@@ -187,6 +198,8 @@ public static class ItemClassifier
             else
                 items.Add(disc with { LocalPath = cover.FullName, SizeBytes = cover.Length, Part = 1 + items.Count(i => i.GameKey == disc.GameKey && i.Kind == disc.Kind) });
         }
+
+        if (items.FirstOrDefault(i => i.Kind == ItemKind.Rom) is { } firstRom) warnings.Add((firstRom.LocalPath, RomNeeds));
 
         var ordered = items
             .OrderBy(i => i.GameKey, StringComparer.OrdinalIgnoreCase)
@@ -198,16 +211,17 @@ public static class ItemClassifier
 
     /// <summary>
     /// Uma pasta: se é um jogo de PS3 em pasta (tem <c>PS3_GAME/PARAM.SFO</c>), vira um item só; senão, os arquivos de
-    /// dentro dela entram como se tivessem sido adicionados um a um.
+    /// dentro dela entram como se tivessem sido adicionados um a um. Pasta com o nome de um sistema (SNES, MAME…) traz ROMs.
     /// </summary>
-    private static void AddFolder(string dir, int depth, List<string> all, List<QueueItem> items, List<(string, string)> rejected)
+    /// <param name="system">O sistema da pasta de fora, quando esta é uma subpasta dela.</param>
+    private static void AddFolder(string dir, int depth, List<string> all, List<QueueItem> items, List<(string, string)> rejected, string? system)
     {
         try
         {
             var info = new DirectoryInfo(dir);
             if (info.Attributes.HasFlag(FileAttributes.ReparsePoint)) return;
             // O limite já estourou numa pasta irmã: o aviso já foi dado uma vez, e ler o resto só travaria a tela.
-            if (depth > 0 && all.Count >= MaxFilesFromFolder) return;
+            if (depth > 0 && all.Count + items.Count >= MaxFilesFromFolder) return;
             if (File.Exists(Path.Combine(dir, "PS3_GAME", "PARAM.SFO")))
             {
                 if (Transfer.FolderSender.HasLinks(info.FullName))
@@ -229,18 +243,69 @@ public static class ItemClassifier
             var files = info.GetFiles();
             var dirs = info.GetDirectories();
             if (depth == 0 && files.Length == 0 && dirs.Length == 0) { rejected.Add((dir, Say.In("Pasta vazia.", "Empty folder."))); return; }
-            foreach (var f in files)
+            system = RomFolders.SystemOfFolder(info.Name) ?? system;
+            IEnumerable<FileInfo> others = system is null ? files : AddRoms(dir, files, system, items, rejected);
+            foreach (var f in others)
             {
-                if (all.Count >= MaxFilesFromFolder) { rejected.Add((dir, Say.In($"A pasta tem mais de {MaxFilesFromFolder} arquivos; os demais ficaram de fora. Adicione em levas menores.", $"The folder has more than {MaxFilesFromFolder} files; the rest were left out. Add them in smaller batches."))); return; }
+                if (all.Count + items.Count >= MaxFilesFromFolder) { rejected.Add((dir, Say.In($"A pasta tem mais de {MaxFilesFromFolder} arquivos; os demais ficaram de fora. Adicione em levas menores.", $"The folder has more than {MaxFilesFromFolder} files; the rest were left out. Add them in smaller batches."))); return; }
                 all.Add(f.FullName);
             }
-            foreach (var d in dirs) AddFolder(d.FullName, depth + 1, all, items, rejected);
+            foreach (var d in dirs) AddFolder(d.FullName, depth + 1, all, items, rejected, system);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             rejected.Add((dir, Say.In("Não foi possível ler a pasta: ", "Could not read the folder: ") + e.Message));
         }
     }
+
+    /// <summary>
+    /// As ROMs de uma pasta de sistema. Devolve o que nela é de outro tipo (pacote, tema, disco de PlayStation), que segue o
+    /// caminho de sempre. No PS3 a pasta do sistema é uma só: dois arquivos de mesmo nome, vindos de subpastas, não cabem.
+    /// </summary>
+    private static List<FileInfo> AddRoms(string dir, FileInfo[] files, string system, List<QueueItem> items, List<(string, string)> rejected)
+    {
+        var others = new List<FileInfo>();
+        var taken = items.Where(i => i.Kind == ItemKind.Rom && i.RemoteDir == RomDir(system)).Select(i => Path.GetFileName(i.LocalPath)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var inCue = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        int unknown = 0, repeated = 0, tooMany = 0;
+        foreach (var f in files.OrderBy(f => !f.Extension.Equals(".cue", StringComparison.OrdinalIgnoreCase)).ThenBy(f => f.Name, StringComparer.OrdinalIgnoreCase))
+        {
+            if (f.Name.StartsWith('.') || f.Attributes.HasFlag(FileAttributes.Hidden)) continue;   // sobras do sistema
+            if (inCue.Contains(f.FullName)) continue;
+            var ext = f.Extension.ToLowerInvariant();
+            if (ext is ".pkg" or ".p3t" || ext is ".iso" or ".bin" or ".img" && IsoSniffer.Detect(f.FullName) != DiscSystem.Unknown) { others.Add(f); continue; }
+            if (!RomFolders.HasRomExtension(f.Name)) { unknown++; continue; }
+            if (items.Count >= MaxFilesFromFolder) { tooMany++; continue; }
+            if (ext == ".cue")
+            {
+                var game = new List<QueueItem>();
+                AddCue(f.FullName, game, rejected, inCue);
+                if (game.Skip(1).Any(g => IsoSniffer.Detect(g.LocalPath) != DiscSystem.Unknown))
+                {
+                    others.Add(f);   // disco de PlayStation numa pasta de ROMs: os .bin entram pelo .cue
+                    continue;
+                }
+                if (game.Any(g => taken.Contains(Path.GetFileName(g.LocalPath)))) { repeated++; continue; }
+                foreach (var g in game)
+                {
+                    taken.Add(Path.GetFileName(g.LocalPath));
+                    items.Add(g with { Kind = ItemKind.Rom, GameKey = system + "/" + f.Name, RemoteDir = RomDir(system) });
+                }
+                continue;
+            }
+            if (taken.Add(f.Name)) items.Add(Rom(f, system));
+            else repeated++;
+        }
+        if (unknown > 0) rejected.Add((dir, Say.In($"{unknown} arquivo(s) desta pasta ficaram de fora: o webMAN não reconhece o tipo como ROM.", $"{unknown} file(s) in this folder were left out: webMAN does not recognise the type as a ROM.")));
+        if (repeated > 0) rejected.Add((dir, Say.In($"{repeated} ROM(s) ficaram de fora: já há outra com o mesmo nome na lista, e no PS3 todas vão para a mesma pasta.", $"{repeated} ROM(s) were left out: there is already one with the same name in the list, and on the PS3 they all go to the same folder.")));
+        if (tooMany > 0) rejected.Add((dir, Say.In($"{tooMany} ROM(s) ficaram de fora: a lista aceita {MaxFilesFromFolder} arquivos por vez. Adicione em levas menores.", $"{tooMany} ROM(s) were left out: the list takes {MaxFilesFromFolder} files at a time. Add them in smaller batches.")));
+        return others;
+    }
+
+    private static string RomDir(string system) => RomFolders.RomsDir + system + "/";
+
+    private static QueueItem Rom(FileInfo f, string system) =>
+        new(f.FullName, ItemKind.Rom, system + "/" + f.Name, $"{Path.GetFileNameWithoutExtension(f.Name)} ({system})", 1, f.Length, RomDir(system));
 
     /// <summary>O nome de uma imagem de disco sem as extensões (.iso, .cue, .bin, .BIN.ENC, .iso.0).</summary>
     private static string DiscStem(string path)
