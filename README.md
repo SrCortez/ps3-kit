@@ -1,6 +1,6 @@
 # PS3 Kit
 
-> **Versão de testes (0.5.0).** Pode ter falhas. Se algo der errado, avise.
+> **Versão de testes (0.5.1).** Pode ter falhas. Se algo der errado, avise.
 
 Programa grátis para Windows que envia pela rede de casa, para um PS3 desbloqueado, os arquivos que você já tem
 (pacotes `.pkg`, temas `.p3t`, imagens `.iso`) e manda o console instalar. Conversa com o
