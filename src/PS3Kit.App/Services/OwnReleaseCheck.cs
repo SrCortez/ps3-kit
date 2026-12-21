@@ -4,7 +4,7 @@ using PS3Kit.Core.WebMan;
 
 namespace PS3Kit.App.Services;
 
-/// <summary>The newest PS3 Kit published, and its page.</summary>
+/// <summary>The newest PS3 Kit published, and the page that tells how to update.</summary>
 public sealed record OwnRelease(WebManVersion Version, string PageUrl);
 
 public interface IOwnReleaseCheck
@@ -15,13 +15,15 @@ public interface IOwnReleaseCheck
 
 /// <summary>
 /// Asks GitHub for PS3 Kit's own list of versions. Nothing of the user goes in the request and nothing is downloaded: the
-/// program only says there is a newer version and opens its page. The list is read, not "latest": test versions are published
-/// as pre-releases, which "latest" leaves out.
+/// program only says there is a newer version and opens the "Atualizar" page of its own site (what changed, how to update,
+/// the download), never GitHub. The list is read, not "latest": test versions are published as pre-releases, which "latest"
+/// leaves out.
 /// </summary>
 public sealed class GitHubOwnReleaseCheck(HttpClient http) : IOwnReleaseCheck
 {
     public const string ApiUrl = "https://api.github.com/repos/SrCortez/ps3-kit/releases?per_page=10";
-    public const string ReleasesPage = "https://github.com/SrCortez/ps3-kit/releases";
+    /// <summary>Where the notice sends the person: the update page of the program's site.</summary>
+    public const string UpdatePage = "https://ps3kit.pages.dev/atualizar/";
     private static readonly TimeSpan Limit = TimeSpan.FromSeconds(8);
 
     public async Task<OwnRelease?> LatestAsync(CancellationToken ct)
@@ -59,8 +61,8 @@ public sealed class GitHubOwnReleaseCheck(HttpClient http) : IOwnReleaseCheck
                 // "v0.3.0": the "v" is glued to the number, so it goes before the search.
                 var version = WebManVersion.Find(Text(r, "tag_name")?.TrimStart('v', 'V'));
                 if (version is null || best is not null && version.CompareTo(best.Version) <= 0) continue;
-                var page = Text(r, "html_url");
-                best = new OwnRelease(version, page is not null && page.StartsWith(ReleasesPage + "/", StringComparison.Ordinal) ? page : ReleasesPage);
+                // The page is always ours: nothing GitHub answers decides where the browser goes.
+                best = new OwnRelease(version, UpdatePage);
             }
             return best;
         }

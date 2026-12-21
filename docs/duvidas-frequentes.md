@@ -98,7 +98,8 @@ aviso mais forte, e na tela Saves ele pergunta antes de devolver um save por cim
 
 **Como fico sabendo que saiu versão nova do PS3 Kit?**
 Ao abrir, o programa consulta a página dele no GitHub e mostra uma faixa no alto da janela quando há versão nova.
-Ele não baixa nem troca nada sozinho: o botão da faixa abre a página. Para desligar o aviso, use a janela Sobre.
+Ele não baixa nem troca nada sozinho: o botão da faixa abre a página Atualizar do site do PS3 Kit, com o que mudou e
+como atualizar. Para desligar o aviso, use a janela Sobre.
 
 ## Códigos de erro que aparecem na TV
 

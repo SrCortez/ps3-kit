@@ -27,7 +27,7 @@ public sealed class UpdateTests : IDisposable
     }
 
     private AppConfig Config() => new(Path.Combine(_dir, "config.json"));
-    private static OwnRelease Release(string v) => new(WebManVersion.Find(v)!, GitHubOwnReleaseCheck.ReleasesPage + "/tag/v" + v);
+    private static OwnRelease Release(string v) => new(WebManVersion.Find(v)!, GitHubOwnReleaseCheck.UpdatePage);
 
     [Fact]
     public async Task Newer_ShowsTheStrip_OpensThePage_AndLaterHidesIt()
@@ -38,7 +38,7 @@ public sealed class UpdateTests : IDisposable
         Assert.Contains("0.10.0", vm.Text);
         Assert.Contains("0.9.1", vm.Text);
         vm.OpenCommand.Execute(null);
-        Assert.Equal(GitHubOwnReleaseCheck.ReleasesPage + "/tag/v0.10.0", shell.Page);
+        Assert.Equal("https://ps3kit.pages.dev/atualizar/", shell.Page);
         vm.LaterCommand.Execute(null);
         Assert.Null(vm.Text);
     }
@@ -68,7 +68,7 @@ public sealed class UpdateTests : IDisposable
     }
 
     [Fact]
-    public void List_TakesTheHighest_CountsPreReleases_SkipsDrafts_AndOnlyTrustsOurPage()
+    public void List_TakesTheHighest_CountsPreReleases_SkipsDrafts_AndAlwaysOpensTheSiteUpdatePage()
     {
         const string json = """
             [{"tag_name":"v0.2.0","prerelease":true,"html_url":"https://github.com/SrCortez/ps3-kit/releases/tag/v0.2.0"},
@@ -78,7 +78,8 @@ public sealed class UpdateTests : IDisposable
             """;
         var r = GitHubOwnReleaseCheck.Parse(json)!;
         Assert.Equal("0.10.0", r.Version.ToString());
-        Assert.Equal(GitHubOwnReleaseCheck.ReleasesPage, r.PageUrl);
+        Assert.Equal("https://ps3kit.pages.dev/atualizar/", r.PageUrl);
+        Assert.Equal(r.PageUrl, GitHubOwnReleaseCheck.Parse("""[{"tag_name":"v0.9.0","html_url":"https://github.com/SrCortez/ps3-kit/releases/tag/v0.9.0"}]""")!.PageUrl);
         Assert.Null(GitHubOwnReleaseCheck.Parse("{}"));
         Assert.Null(GitHubOwnReleaseCheck.Parse("[]"));
         Assert.Null(GitHubOwnReleaseCheck.Parse("<html>"));

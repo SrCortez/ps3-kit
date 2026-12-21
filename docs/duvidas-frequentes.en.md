@@ -96,7 +96,8 @@ after a stronger warning, and on the Saves screen it asks before restoring a sav
 
 **How do I know there is a new version of PS3 Kit?**
 When it opens, the program checks its page on GitHub and shows a strip at the top of the window when there is a new
-version. It downloads and replaces nothing by itself: the button on the strip opens the page. To turn the notice off,
+version. It downloads and replaces nothing by itself: the button on the strip opens the Update page of the PS3 Kit
+site (in Portuguese for now), with what changed and how to update. To turn the notice off,
 use the About window.
 
 ## Error codes that appear on the TV

@@ -56,7 +56,7 @@ internal static class MainWindowLoad
     private sealed class NewerRelease : PS3Kit.App.Services.IOwnReleaseCheck
     {
         public Task<PS3Kit.App.Services.OwnRelease?> LatestAsync(CancellationToken ct) =>
-            Task.FromResult<PS3Kit.App.Services.OwnRelease?>(new(PS3Kit.Core.WebMan.WebManVersion.Find("10.20.30")!, PS3Kit.App.Services.GitHubOwnReleaseCheck.ReleasesPage));
+            Task.FromResult<PS3Kit.App.Services.OwnRelease?>(new(PS3Kit.Core.WebMan.WebManVersion.Find("10.20.30")!, PS3Kit.App.Services.GitHubOwnReleaseCheck.UpdatePage));
     }
 
     private static IEnumerable<DependencyObject> Descendants(DependencyObject parent)
