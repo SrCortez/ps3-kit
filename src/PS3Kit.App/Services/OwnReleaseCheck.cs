@@ -24,6 +24,11 @@ public sealed class GitHubOwnReleaseCheck(HttpClient http) : IOwnReleaseCheck
     public const string ApiUrl = "https://api.github.com/repos/SrCortez/ps3-kit/releases?per_page=10";
     /// <summary>Where the notice sends the person: the update page of the program's site.</summary>
     public const string UpdatePage = "https://ps3kit.pages.dev/atualizar/";
+    /// <summary>The same page in English, for a program shown in English.</summary>
+    public const string UpdatePageEn = "https://ps3kit.pages.dev/en/update/";
+
+    /// <summary>The update page in the language of the interface.</summary>
+    public static string UpdatePageFor(string language) => language == Language.English ? UpdatePageEn : UpdatePage;
     private static readonly TimeSpan Limit = TimeSpan.FromSeconds(8);
 
     public async Task<OwnRelease?> LatestAsync(CancellationToken ct)

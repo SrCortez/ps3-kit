@@ -3,6 +3,12 @@
 As mudanças de cada versão, a mais nova primeiro. O número da versão fica num lugar só: `Directory.Build.props`. A
 janela **Sobre** mostra esse número.
 
+## [0.5.2] — versão de testes
+
+- **Aviso de versão nova em inglês:** com o programa em inglês, o botão da faixa abre a página Update do site em inglês,
+  em vez da página em português.
+- **Dúvidas frequentes em inglês:** tirada a frase que dizia que a página Update do site só existia em português.
+
 ## [0.5.1] — versão de testes
 
 - **Aviso de versão nova:** o botão da faixa agora abre a página Atualizar do site do PS3 Kit, com o que mudou e como

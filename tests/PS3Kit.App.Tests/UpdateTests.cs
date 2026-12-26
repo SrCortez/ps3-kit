@@ -84,4 +84,11 @@ public sealed class UpdateTests : IDisposable
         Assert.Null(GitHubOwnReleaseCheck.Parse("[]"));
         Assert.Null(GitHubOwnReleaseCheck.Parse("<html>"));
     }
+
+    [Fact]
+    public void UpdatePage_FollowsTheLanguageOfTheInterface()
+    {
+        Assert.Equal("https://ps3kit.pages.dev/atualizar/", GitHubOwnReleaseCheck.UpdatePageFor(PS3Kit.App.Language.Portuguese));
+        Assert.Equal("https://ps3kit.pages.dev/en/update/", GitHubOwnReleaseCheck.UpdatePageFor(PS3Kit.App.Language.English));
+    }
 }

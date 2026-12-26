@@ -31,7 +31,8 @@ public sealed partial class UpdateViewModel(IOwnReleaseCheck? releases, IShellSe
         if (releases is null || !Enabled || WebManVersion.Find(currentVersion) is not { } mine) return;
         var latest = await releases.LatestAsync(CancellationToken.None);
         if (latest is null || !Enabled || latest.Version.CompareTo(mine) <= 0) return;
-        _page = latest.PageUrl;
+        // The page is always ours; it follows the language of the interface.
+        _page = GitHubOwnReleaseCheck.UpdatePageFor(Language.Current);
         Text = string.Format(Format.PtBr, Strings.Update_Text, latest.Version, mine);
     }
 
