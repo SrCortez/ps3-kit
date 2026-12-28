@@ -10,7 +10,7 @@ public static class Format
 
     /// <summary>
     /// The culture for numbers, dates and <c>string.Format</c> all over the program. The name is from when the program was
-    /// Portuguese only: it now follows the language of the interface (Brazilian Portuguese unless English was chosen).
+    /// Portuguese only: it now follows the language of the interface (Portuguese, English or Spanish).
     /// </summary>
     public static CultureInfo PtBr => Language.Culture;
 

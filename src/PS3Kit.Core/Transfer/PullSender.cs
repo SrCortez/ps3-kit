@@ -76,7 +76,7 @@ public sealed class PullSender : ISender
 
                 var size = await PatientAsync(() => _sizeSource.SizeAsync(remotePath), ct) ?? 0;
                 if (size > total)
-                    throw new TransferIncompleteException(Say.In($"{remotePath} no PS3 ({size}) é maior que o arquivo local ({total}).", $"{remotePath} on the PS3 ({size}) is larger than the local file ({total})."));
+                    throw new TransferIncompleteException(Say.In($"{remotePath} no PS3 ({size}) é maior que o arquivo local ({total}).", $"{remotePath} on the PS3 ({size}) is larger than the local file ({total}).", $"{remotePath} en la PS3 ({size}) es más grande que el archivo del PC ({total})."));
                 // Destino ainda vazio: o que cresce é o temporário do baixador.
                 var seen = size > 0 ? size : Math.Min(total, await TempSizeAsync(name));
                 if (seen != last) { last = seen; lastGrowth.Restart(); fullPolls = 0; }
@@ -93,7 +93,7 @@ public sealed class PullSender : ISender
 
                 if (size == total && _server.Hits > 0) break;
                 if (lastGrowth.Elapsed >= _stallTimeout)
-                    throw new TransferIncompleteException(Say.In($"O PS3 parou de baixar {remotePath} em {seen} de {total} bytes.", $"The PS3 stopped downloading {remotePath} at {seen} of {total} bytes."));
+                    throw new TransferIncompleteException(Say.In($"O PS3 parou de baixar {remotePath} em {seen} de {total} bytes.", $"The PS3 stopped downloading {remotePath} at {seen} of {total} bytes.", $"La PS3 dejó de descargar {remotePath} en {seen} de {total} bytes."));
             }
         }
         finally

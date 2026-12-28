@@ -38,6 +38,7 @@
     <EmbeddedResource Include="..\..\LICENSE" LogicalName="PS3Kit.App.LICENSE.txt" />
     <EmbeddedResource Include="..\..\docs\duvidas-frequentes.md" LogicalName="PS3Kit.App.duvidas-frequentes.md" />
     <EmbeddedResource Include="..\..\docs\duvidas-frequentes.en.md" LogicalName="PS3Kit.App.frequent-questions.md" WithCulture="false" />
+    <EmbeddedResource Include="..\..\docs\duvidas-frequentes.es.md" LogicalName="PS3Kit.App.preguntas-frecuentes.md" WithCulture="false" />
   </ItemGroup>
 
   <!-- pt-BR texts shown by the ViewModels; the class is generated at build time (no designer file to keep in sync). -->

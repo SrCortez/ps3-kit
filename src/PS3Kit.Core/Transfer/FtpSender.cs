@@ -57,7 +57,7 @@ public sealed class FtpSender : ISender
                 // Por isso, depois de uma queda, o envio só continua quando o arquivo some (recomeça do zero) ou fica
                 // parado por mais tempo que essa desistência (retoma de onde está).
                 if (dropped) { offset = await SettledSizeAsync(remotePath, offset, ct); dropped = false; startedAt = offset; clock.Restart(); }
-                if (offset > total) throw new TransferIncompleteException(Say.In($"{remotePath} no PS3 já é maior ({offset}) que o arquivo local ({total}).", $"{remotePath} on the PS3 is already larger ({offset}) than the local file ({total})."));
+                if (offset > total) throw new TransferIncompleteException(Say.In($"{remotePath} no PS3 já é maior ({offset}) que o arquivo local ({total}).", $"{remotePath} on the PS3 is already larger ({offset}) than the local file ({total}).", $"{remotePath} en la PS3 ya es más grande ({offset}) que el archivo del PC ({total})."));
                 if (startedAt < 0 || offset < startedAt) startedAt = offset;
                 if (offset < total || total == 0)
                 {
@@ -77,7 +77,7 @@ public sealed class FtpSender : ISender
 
                 var remoteSize = await _ops.SizeAsync(remotePath);
                 if (remoteSize != total)
-                    throw new TransferIncompleteException(Say.In($"Tamanho no PS3 ({remoteSize?.ToString() ?? "ausente"}) difere do local ({total}) em {remotePath}.", $"Size on the PS3 ({remoteSize?.ToString() ?? "missing"}) differs from the local one ({total}) for {remotePath}."));
+                    throw new TransferIncompleteException(Say.In($"Tamanho no PS3 ({remoteSize?.ToString() ?? "ausente"}) difere do local ({total}) em {remotePath}.", $"Size on the PS3 ({remoteSize?.ToString() ?? "missing"}) differs from the local one ({total}) for {remotePath}.", $"El tamaño en la PS3 ({remoteSize?.ToString() ?? "ausente"}) no coincide con el del PC ({total}) en {remotePath}."));
                 break;
             }
             catch (IOException) when (attempt < MaxAttempts)

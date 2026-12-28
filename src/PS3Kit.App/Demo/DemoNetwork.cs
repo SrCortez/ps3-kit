@@ -47,10 +47,12 @@ public sealed class DemoNetwork : IPs3Network
     {
         const long Gb = 1024L * 1024 * 1024;
         const string Folder = @"C:\Demo\";
-        var english = Language.Current == Language.English;
-        var game = english ? "Sample Game" : "Jogo de Exemplo";
-        var stuck = english ? "Stuck Game" : "Jogo Travado";
-        var theme = english ? "Blue Theme" : "Tema Azul";
+        var (game, stuck, theme) = Language.Current switch
+        {
+            Language.English => ("Sample Game", "Stuck Game", "Blue Theme"),
+            Language.Spanish => ("Juego de ejemplo", "Juego atascado", "Tema azul"),
+            _ => ("Jogo de Exemplo", "Jogo Travado", "Tema Azul"),
+        };
         return
         [
             new(Folder + $"1 - {game}.pkg", ItemKind.Package, "EP0000-DEMO00001_00-0000000000000001", game, 1, 3 * Gb / 2, ItemClassifier.PackageDir),
@@ -92,7 +94,7 @@ public sealed class DemoNetwork : IPs3Network
             foreach (var (path, started) in _installs.ToList())
             {
                 var name = Path.GetFileName(path);
-                if (name is "Jogo Travado.pkg" or "Stuck Game.pkg" || clock.Now - started < TimeSpan.FromMinutes(2)) continue;
+                if (name is "Jogo Travado.pkg" or "Stuck Game.pkg" or "Juego atascado.pkg" || clock.Now - started < TimeSpan.FromMinutes(2)) continue;
                 _packages.Remove(name);
                 _installs.Remove(path);
             }

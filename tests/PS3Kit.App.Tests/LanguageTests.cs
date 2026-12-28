@@ -23,11 +23,13 @@ public sealed class LanguageTests
         return set.Cast<DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string)e.Value!);
     }
 
-    [Fact]
-    public void English_HasEveryText_WithTheSamePlaceholders_AndAnAccessKeyWhereThePortugueseHasOne()
+    [Theory]
+    [InlineData("en")]
+    [InlineData("es")]
+    public void EachTranslation_HasEveryText_WithTheSamePlaceholders_AndAnAccessKeyWhereThePortugueseHasOne(string language)
     {
         var pt = Texts("");
-        var en = Texts("en");
+        var en = Texts(language);
 
         Assert.Empty(pt.Keys.Except(en.Keys));
         Assert.Empty(en.Keys.Except(pt.Keys));
@@ -36,6 +38,7 @@ public sealed class LanguageTests
         {
             Assert.True(Holes(text).SequenceEqual(Holes(en[key])), key);
             Assert.False(string.IsNullOrWhiteSpace(en[key]), key);
+            Assert.Equal(Regex.IsMatch(text, @"(?<!PS3)_\w"), Regex.IsMatch(en[key], @"(?<!PS3)_\w"));
         }
         // Where both languages may say the same thing; everything else must have been translated.
         var same = pt.Where(p => p.Value == en[p.Key] && p.Value.Any(char.IsLetter)).Select(p => p.Key).ToList();
@@ -51,7 +54,7 @@ public sealed class LanguageTests
     }
 
     [Fact]
-    public void WithNothingSaved_PortugueseWindowsGetsPortuguese_AnyOtherGetsEnglish_AndTheSavedChoiceWins()
+    public void WithNothingSaved_PortugueseAndSpanishWindowsGetTheirOwn_AnyOtherGetsEnglish_AndTheSavedChoiceWins()
     {
         Assert.Equal(Language.Portuguese, Language.Resolve(null, CultureInfo.GetCultureInfo("pt-BR")));
         Assert.Equal(Language.Portuguese, Language.Resolve(null, CultureInfo.GetCultureInfo("pt-PT")));
@@ -59,18 +62,31 @@ public sealed class LanguageTests
         Assert.Equal(Language.English, Language.Resolve("en", CultureInfo.GetCultureInfo("pt-BR")));
         Assert.Equal(Language.Portuguese, Language.Resolve("pt", CultureInfo.GetCultureInfo("en-US")));
         Assert.Equal(Language.Portuguese, Language.Resolve("xx", CultureInfo.GetCultureInfo("pt-BR")));
+        Assert.Equal(Language.Spanish, Language.Resolve(null, CultureInfo.GetCultureInfo("es-MX")));
+        Assert.Equal(Language.Spanish, Language.Resolve("es", CultureInfo.GetCultureInfo("pt-BR")));
+        Assert.Equal("es", Language.FromArgs(["--lang=es"]));
         Assert.Equal("en", Language.FromArgs(["--demo", "--LANG=EN"]));
         Assert.Null(Language.FromArgs(["--lang=fr"]));
     }
 
     [Fact]
-    public void About_SwitchSavesTheOtherLanguage_AndSaysToReopen()
+    public void About_OffersTheOtherLanguages_SavesTheChosenOne_AndSaysToReopenInIt()
     {
         string? saved = null;
         var vm = new AboutViewModel(() => { }, l => saved = l);
-        vm.SwitchLanguageCommand.Execute(null);
-        Assert.Equal(Language.English, saved);
-        Assert.Equal(Strings.About_SwitchDone, vm.LanguageNote);
-        Assert.False(new AboutViewModel(() => { }).CanSwitchLanguage);
+        Assert.Equal([new LanguageChoice("en", "Switch to _English"), new LanguageChoice("es", "Cambiar a e_spañol")], vm.OtherLanguages);
+        vm.SwitchLanguageCommand.Execute(Language.Spanish);
+        Assert.Equal(Language.Spanish, saved);
+        Assert.StartsWith("Listo.", vm.LanguageNote);
+        Assert.Empty(new AboutViewModel(() => { }).OtherLanguages);
+    }
+
+    [Fact]
+    public void Spanish_HasNoPortugueseLeftOver()
+    {
+        // Letters and words Spanish does not have: a text pasted from the Portuguese would carry one of them.
+        var leftover = new Regex(@"[ãõçâêô]|\b(você|não|arquivo|pasta|jogo|console|computador|fila|uma|com)\b", RegexOptions.IgnoreCase);
+        Assert.All(Texts("es"), t => Assert.False(leftover.IsMatch(t.Value), t.Key + ": " + t.Value));
+        Assert.All(new FaqViewModel(FaqViewModel.ReadEmbedded(Language.Spanish)).Blocks, b => Assert.False(leftover.IsMatch(b.Text), b.Text));
     }
 }

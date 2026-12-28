@@ -281,8 +281,8 @@ Se o do PS3 for mais novo, você perde o progresso feito depois. Gravar por cima
   <data name="Connect_SavedName" xml:space="preserve"><value>Apelido do console</value></data>
   <data name="Connect_SavedConnect" xml:space="preserve"><value>Conectar</value></data>
   <data name="Connect_SavedForget" xml:space="preserve"><value>Tirar da lista</value></data>
-  <data name="About_SwitchLanguage" xml:space="preserve"><value>Switch to _English</value></data>
-  <data name="About_SwitchDone" xml:space="preserve"><value>Done. Close and open the program again to see it in English.</value></data>
+  <data name="About_SwitchLanguage" xml:space="preserve"><value>Mudar para _português</value></data>
+  <data name="About_SwitchDone" xml:space="preserve"><value>Pronto. Feche e abra o programa de novo para vê-lo em português.</value></data>
   <data name="Tools_PickAnyTitle" xml:space="preserve"><value>Escolha o arquivo</value></data>
   <data name="Tools_PickIsoTitle" xml:space="preserve"><value>Escolha a imagem de disco (.iso) a extrair</value></data>
   <data name="Tools_PickTargetTitle" xml:space="preserve"><value>Escolha onde criar a pasta com os arquivos extraídos</value></data>

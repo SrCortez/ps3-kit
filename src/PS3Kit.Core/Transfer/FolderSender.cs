@@ -36,10 +36,10 @@ public sealed class FolderSender(IFtpOps ops, Func<string, bool> isOurs, ISender
             // Conferido antes: o remetente de arquivos, diante de um arquivo maior que o local, escolheria outro nome.
             var remoteFile = dir + Path.GetFileName(full);
             if (await RetryAsync(() => ops.SizeAsync(remoteFile), ct) is { } there && there > size)
-                throw new TransferIncompleteException(Say.In($"{remoteFile} no PS3 é maior que o arquivo local; a pasta do console não bate com a do computador.", $"{remoteFile} on the PS3 is larger than the local file; the folder on the console does not match the one on the computer."));
+                throw new TransferIncompleteException(Say.In($"{remoteFile} no PS3 é maior que o arquivo local; a pasta do console não bate com a do computador.", $"{remoteFile} on the PS3 is larger than the local file; the folder on the console does not match the one on the computer.", $"{remoteFile} en la PS3 es más grande que el archivo del PC; la carpeta de la consola no coincide con la del PC."));
             var sentAs = await one.SendAsync(full, dir, new Inline(sp => p.Report(new SendProgress(before + sp.Sent, total, sp.BytesPerSecond))), ct);
             if (!string.Equals(sentAs, Path.GetFileName(full), StringComparison.Ordinal))
-                throw new TransferIncompleteException(Say.In($"{dir}{Path.GetFileName(full)} no PS3 é maior que o arquivo local; a pasta do console não bate com a do computador.", $"{dir}{Path.GetFileName(full)} on the PS3 is larger than the local file; the folder on the console does not match the one on the computer."));
+                throw new TransferIncompleteException(Say.In($"{dir}{Path.GetFileName(full)} no PS3 é maior que o arquivo local; a pasta do console não bate com a do computador.", $"{dir}{Path.GetFileName(full)} on the PS3 is larger than the local file; the folder on the console does not match the one on the computer.", $"{dir}{Path.GetFileName(full)} en la PS3 es más grande que el archivo del PC; la carpeta de la consola no coincide con la del PC."));
             done += size;
         }
         p.Report(new SendProgress(total, total, 0));

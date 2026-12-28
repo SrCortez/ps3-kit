@@ -84,16 +84,16 @@ public sealed class WebManClient : IWebMan
         {
             using var resp = await _http.GetAsync(new Uri($"http://{_host}{pathAndQuery}"), cts.Token).ConfigureAwait(false);
             if (!resp.IsSuccessStatusCode)
-                throw new WebManUnreachableException(Say.In($"webMAN respondeu {(int)resp.StatusCode} em {pathAndQuery}.", $"webMAN answered {(int)resp.StatusCode} at {pathAndQuery}."), statusCode: (int)resp.StatusCode);
+                throw new WebManUnreachableException(Say.In($"webMAN respondeu {(int)resp.StatusCode} em {pathAndQuery}.", $"webMAN answered {(int)resp.StatusCode} at {pathAndQuery}.", $"webMAN respondió {(int)resp.StatusCode} en {pathAndQuery}."), statusCode: (int)resp.StatusCode);
             return await resp.Content.ReadAsStringAsync(cts.Token).ConfigureAwait(false);
         }
         catch (HttpRequestException e)
         {
-            throw new WebManUnreachableException(Say.In($"Sem resposta do PS3 em {_host}.", $"No answer from the PS3 at {_host}."), e);
+            throw new WebManUnreachableException(Say.In($"Sem resposta do PS3 em {_host}.", $"No answer from the PS3 at {_host}.", $"La PS3 no responde en {_host}."), e);
         }
         catch (OperationCanceledException e) when (!ct.IsCancellationRequested)
         {
-            throw new WebManUnreachableException(Say.In($"Tempo esgotado falando com o PS3 em {_host}.", $"Timed out talking to the PS3 at {_host}."), e);
+            throw new WebManUnreachableException(Say.In($"Tempo esgotado falando com o PS3 em {_host}.", $"Timed out talking to the PS3 at {_host}.", $"Se agotó el tiempo de espera al comunicarse con la PS3 en {_host}."), e);
         }
     }
 }

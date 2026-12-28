@@ -146,9 +146,14 @@ public sealed class ViewsLoadTests : IDisposable
                 var summary = new SummaryViewModel(["Jogo de Exemplo"], [new FailedRow("Outro", "o PS3 parou de responder.")], [], ["Pacote Pequeno"]);
                 Show("resumo", new SummaryView { DataContext = summary });
                 headerOutside = MainWindowLoad.HeaderLinksOutside();
-                // English words are other lengths: the header must fit in that language too.
+                // Other languages have words of other lengths: the header must fit in them too.
                 Language.Apply(Language.English);
-                try { headerOutside.AddRange(MainWindowLoad.HeaderLinksOutside("janela-estreita-en.png")); }
+                try
+                {
+                    headerOutside.AddRange(MainWindowLoad.HeaderLinksOutside("janela-estreita-en.png"));
+                    Language.Apply(Language.Spanish);
+                    headerOutside.AddRange(MainWindowLoad.HeaderLinksOutside("janela-estreita-es.png"));
+                }
                 finally { Language.Apply(Language.Portuguese); }
             }
             catch (Exception e)

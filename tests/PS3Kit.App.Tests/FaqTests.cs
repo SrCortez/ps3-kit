@@ -18,11 +18,12 @@ public class FaqTests
     }
 
     [Fact]
-    public void Faq_English_HasTheSameSectionsAndQuestions_InTheSameOrder()
+    public void Faq_EnglishAndSpanish_HaveTheSameSectionsAndQuestions_InTheSameOrder()
     {
         var pt = new FaqViewModel(FaqViewModel.ReadEmbedded(Language.Portuguese)).Blocks;
         var en = new FaqViewModel(FaqViewModel.ReadEmbedded(Language.English)).Blocks;
         Assert.Equal(pt.Select(b => b.Kind), en.Select(b => b.Kind));
+        Assert.Equal(pt.Select(b => b.Kind), new FaqViewModel(FaqViewModel.ReadEmbedded(Language.Spanish)).Blocks.Select(b => b.Kind));
         Assert.DoesNotContain(en, b => b.Text.Any(c => "áàâãéêíóôõúç".Contains(char.ToLowerInvariant(c))));
     }
 

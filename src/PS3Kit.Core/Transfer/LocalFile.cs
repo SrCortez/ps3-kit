@@ -5,7 +5,7 @@ namespace PS3Kit.Core.Transfer;
 /// propósito: o envio retenta <see cref="IOException"/> como queda de rede, e a tela diria que o PS3 sumiu.
 /// </summary>
 public sealed class LocalFileException(string path, Exception inner)
-    : Exception(Say.In($"Não foi possível ler {path}.", $"Could not read {path}."), inner);
+    : Exception(Say.In($"Não foi possível ler {path}.", $"Could not read {path}.", $"No se pudo leer {path}."), inner);
 
 internal static class LocalFile
 {

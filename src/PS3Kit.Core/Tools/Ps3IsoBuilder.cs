@@ -109,9 +109,9 @@ public static partial class Ps3IsoBuilder
         if (maxExtent == 0 || maxExtent % Sector != 0) throw new ArgumentOutOfRangeException(nameof(maxExtent));
         var rootPath = Path.GetFullPath(gameFolder);
         var sfo = SfoFile.Read(Path.Combine(rootPath, "PS3_GAME", "PARAM.SFO"))
-            ?? throw new IsoBuildException(IsoBuildProblem.NotAGameFolder, Say.In("A pasta não tem PS3_GAME\\PARAM.SFO.", "The folder has no PS3_GAME\\PARAM.SFO."));
+            ?? throw new IsoBuildException(IsoBuildProblem.NotAGameFolder, Say.In("A pasta não tem PS3_GAME\\PARAM.SFO.", "The folder has no PS3_GAME\\PARAM.SFO.", "La carpeta no tiene PS3_GAME\\PARAM.SFO."));
         var id = sfo.FirstOrDefault(f => f.Key == "TITLE_ID").Value?.Trim() ?? "";
-        if (!TitleIdShape().IsMatch(id)) throw new IsoBuildException(IsoBuildProblem.NotAGameFolder, Say.In("O PARAM.SFO da pasta não tem o identificador do jogo.", "The folder's PARAM.SFO does not have the game's identifier."));
+        if (!TitleIdShape().IsMatch(id)) throw new IsoBuildException(IsoBuildProblem.NotAGameFolder, Say.In("O PARAM.SFO da pasta não tem o identificador do jogo.", "The folder's PARAM.SFO does not have the game's identifier.", "El PARAM.SFO de la carpeta no tiene el identificador del juego."));
         var title = sfo.FirstOrDefault(f => f.Key == "TITLE").Value?.Trim() ?? "";
 
         var layout = new Ps3IsoLayout { TitleId = id, Title = title, MaxExtent = maxExtent };
@@ -173,7 +173,7 @@ public static partial class Ps3IsoBuilder
             foreach (var sub in entries.OfType<DirectoryInfo>())
             {
                 CheckName(sub.Name, sub.FullName);
-                if (layout.Dirs.Count >= MaxFolders) throw new IsoBuildException(IsoBuildProblem.TooManyFolders, Say.In($"A pasta tem mais de {MaxFolders} pastas dentro.", $"The folder has more than {MaxFolders} folders inside."));
+                if (layout.Dirs.Count >= MaxFolders) throw new IsoBuildException(IsoBuildProblem.TooManyFolders, Say.In($"A pasta tem mais de {MaxFolders} pastas dentro.", $"The folder has more than {MaxFolders} folders inside.", $"La carpeta contiene más de {MaxFolders} carpetas."));
                 var child = new Dir { Name = sub.Name, FullPath = sub.FullName, Parent = i + 1, Modified = sub.LastWriteTimeUtc };
                 dir.Dirs.Add(child);
                 layout.Dirs.Add(child);
@@ -424,7 +424,7 @@ public static partial class Ps3IsoBuilder
     /// </summary>
     public static async Task WriteAsync(Ps3IsoLayout layout, string isoPath, IProgress<double>? progress, CancellationToken ct)
     {
-        if (File.Exists(isoPath)) throw new IOException(Say.In("Já existe um arquivo com este nome.", "A file with this name already exists."));
+        if (File.Exists(isoPath)) throw new IOException(Say.In("Já existe um arquivo com este nome.", "A file with this name already exists.", "Ya existe un archivo con este nombre."));
         var part = isoPath + ".part";
         var total = Math.Max(1, layout.IsoBytes);
         long done = 0;
@@ -440,7 +440,7 @@ public static partial class Ps3IsoBuilder
                 foreach (var f in layout.Dirs.SelectMany(d => d.Files))
                 {
                     ct.ThrowIfCancellationRequested();
-                    if (iso.Position != (long)f.Lba * Sector) throw new InvalidOperationException(Say.In("A gravação saiu do lugar planejado.", "The writing left its planned place."));
+                    if (iso.Position != (long)f.Lba * Sector) throw new InvalidOperationException(Say.In("A gravação saiu do lugar planejado.", "The writing left its planned place.", "La escritura se salió del lugar previsto."));
                     long written = 0;
                     foreach (var source in f.Sources)
                     {
@@ -459,7 +459,7 @@ public static partial class Ps3IsoBuilder
                     var pad = (int)((Sector - written % Sector) % Sector);
                     if (pad > 0) { await iso.WriteAsync(zeros.AsMemory(0, pad), ct); done += pad; }
                 }
-                if (iso.Position != layout.IsoBytes) throw new InvalidOperationException(Say.In("A imagem saiu com tamanho diferente do planejado.", "The image came out with a size different from the planned one."));
+                if (iso.Position != layout.IsoBytes) throw new InvalidOperationException(Say.In("A imagem saiu com tamanho diferente do planejado.", "The image came out with a size different from the planned one.", "La imagen quedó con un tamaño distinto del previsto."));
                 await iso.FlushAsync(ct);
             }
             File.Move(part, isoPath);

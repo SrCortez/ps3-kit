@@ -83,7 +83,7 @@ public sealed class AppConfig(string path, Func<byte[], byte[]>? protect = null,
         Save(data with { Consoles = data.Consoles.Where(c => c.Id != id).ToList() });
     }
 
-    /// <summary>"pt", "en", or null to follow Windows.</summary>
+    /// <summary>"pt", "en", "es", or null to follow Windows.</summary>
     public string? LoadLanguage() => Load()?.Language;
 
     public void SaveLanguage(string language) => Save((Load() ?? new Data(null)) with { Language = language });

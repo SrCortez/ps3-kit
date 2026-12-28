@@ -3,6 +3,13 @@
 As mudanças de cada versão, a mais nova primeiro. O número da versão fica num lugar só: `Directory.Build.props`. A
 janela **Sobre** mostra esse número.
 
+## [0.6.0] — versão de testes
+
+- **Espanhol:** o programa inteiro em espanhol, com textos escritos para quem lê nessa língua: telas, mensagens, motivos de
+  recusa e dúvidas frequentes. Os menus do PS3 aparecem com o nome que o console mostra em espanhol. Num Windows em espanhol
+  o programa já abre assim; em outro, a troca fica na janela Sobre, que agora tem um botão para cada idioma.
+- **LEIA-ME:** a lista de quando o programa usa a internet agora inclui o aviso de versão nova.
+
 ## [0.5.3] — versão de testes
 
 - **Tempo restante:** quando a instalação demora mais que o previsto, ou a rede cai e o programa espera o PS3, a previsão

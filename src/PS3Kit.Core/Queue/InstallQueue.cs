@@ -82,7 +82,7 @@ public sealed class InstallQueue
         }
 
         try { await _web.RefreshAsync(ct); }
-        catch (Exception e) when (e is not OperationCanceledException) { Notice?.Invoke(Say.In("Não foi possível atualizar a lista de jogos do PS3.", "Could not update the PS3's game list.")); }
+        catch (Exception e) when (e is not OperationCanceledException) { Notice?.Invoke(Say.In("Não foi possível atualizar a lista de jogos do PS3.", "Could not update the PS3's game list.", "No se pudo actualizar la lista de juegos de la PS3.")); }
         _journal?.Clear();   // tudo teve um resultado: não há o que retomar
         return skipped;
     }
@@ -108,7 +108,7 @@ public sealed class InstallQueue
         if (!_reg.SaveFailed || _saveWarned) return;
         _saveWarned = true;
         Notice?.Invoke(Say.In("Não foi possível gravar o registro de envios neste computador (disco cheio ou sem acesso). O envio continua, mas o programa pode não reconhecer depois o que enviou agora.",
-            "Could not save the record of what was sent on this computer (full disk or no access). The sending goes on, but later the program may not recognise what it sent now."));
+            "Could not save the record of what was sent on this computer (full disk or no access). The sending goes on, but later the program may not recognise what it sent now.", "No se pudo escribir el registro de envíos en este PC (disco lleno o sin acceso). El envío continúa, pero puede que más adelante el programa no reconozca lo que envió ahora."));
     }
 
     private sealed record Failure(PartState State, PartFailure Info, TimeSpan StalledFor);

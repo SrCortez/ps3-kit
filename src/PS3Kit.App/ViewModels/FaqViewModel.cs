@@ -25,7 +25,12 @@ public sealed class FaqViewModel(string markdown)
     /// <param name="language">The language of the program when not given.</param>
     public static string ReadEmbedded(string? language = null)
     {
-        var resource = (language ?? Language.Current) == Language.English ? "PS3Kit.App.frequent-questions.md" : "PS3Kit.App.duvidas-frequentes.md";
+        var resource = (language ?? Language.Current) switch
+        {
+            Language.English => "PS3Kit.App.frequent-questions.md",
+            Language.Spanish => "PS3Kit.App.preguntas-frecuentes.md",
+            _ => "PS3Kit.App.duvidas-frequentes.md",
+        };
         using var stream = typeof(FaqViewModel).Assembly.GetManifestResourceStream(resource)
             ?? throw new InvalidOperationException($"Embedded resource {resource} is missing.");
         using var reader = new StreamReader(stream, new UTF8Encoding(false), detectEncodingFromByteOrderMarks: true);

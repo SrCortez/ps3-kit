@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Hint_WrongSubnet" xml:space="preserve"><value>La dirección de la PS3 no parece estar en la misma red que este PC. Comprueba que los dos estén conectados al mismo router y que la dirección de la PS3 no haya cambiado.</value></data>
+  <data name="Hint_GuestOrIsolation" xml:space="preserve"><value>La PS3 no responde, aunque está en la misma red. Una red de invitados o el "aislamiento de clientes" del router ocultan la consola: conecta los dos a la red principal.</value></data>
+  <data name="Hint_Ps3WifiSlow" xml:space="preserve"><value>El envío va lento, como suele pasar cuando la PS3 usa Wi-Fi. Conéctala con un cable de red y todo irá mucho más rápido.</value></data>
+  <data name="Hint_WebManNotLoaded" xml:space="preserve"><value>La PS3 está en la red, pero webMAN no respondió. Activa el HEN y espera a que aparezca el aviso de webMAN en la pantalla de la PS3 antes de volver a intentarlo.</value></data>
+  <data name="Hint_WebManReduced" xml:space="preserve"><value>Esta PS3 usa una edición reducida de webMAN MOD. El envío funciona, pero puede que esa edición no instale sola: si algo queda sin instalar, instálalo desde la PS3 (Package Manager, Install Package Files) o cambia webMAN por la edición completa.</value></data>
+  <data name="Hint_FtpBlocked" xml:space="preserve"><value>webMAN responde, pero el FTP está bloqueado. Permite PS3 Kit en el firewall de Windows y comprueba que webMAN no esté limitando el acceso a otras direcciones.</value></data>
+  <data name="App_Title" xml:space="preserve"><value>PS3 Kit</value></data>
+  <data name="App_DemoSuffix" xml:space="preserve"><value>demostración (sin una PS3 real)</value></data>
+  <data name="App_AlreadyRunning" xml:space="preserve"><value>PS3 Kit ya está abierto. Usa la ventana que ya tienes: dos ventanas enviando archivos a la misma PS3 pueden estropear una instalación en curso.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Ocurrió un error que el programa no esperaba.</value></data>
+  <data name="Error_Fatal" xml:space="preserve"><value>PS3 Kit tuvo un error inesperado y debe cerrarse.
+
+Vuelve a abrir el programa. Los detalles quedaron en el registro (archivo erros.log, en la carpeta log del programa).</value></data>
+  <data name="Error_DoDiskFull" xml:space="preserve"><value>No queda espacio. Libera un poco y vuelve a intentarlo.</value></data>
+  <data name="Error_DoInUse" xml:space="preserve"><value>Cierra el programa que está usando el archivo y vuelve a intentarlo.</value></data>
+  <data name="Error_DoNetwork" xml:space="preserve"><value>Comprueba que la PS3 esté encendida, con webMAN cargado y en la misma red que el PC. Después vuelve a intentarlo.</value></data>
+  <data name="Error_DoNoPermission" xml:space="preserve"><value>Windows no permitió tocar este archivo. Comprueba que tengas acceso a él y vuelve a intentarlo.</value></data>
+  <data name="Error_DoPathTooLong" xml:space="preserve"><value>La ruta del archivo es demasiado larga para Windows. Usa una carpeta con un nombre más corto y vuelve a intentarlo.</value></data>
+  <data name="Error_DoUnknown" xml:space="preserve"><value>Vuelve a intentarlo. Si se repite, usa Copiar detalles y envía ese texto al avisar del error.</value></data>
+  <data name="Error_OpenLog" xml:space="preserve"><value>Abrir la carpeta del registro</value></data>
+  <data name="Failure_Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Failure_Copied" xml:space="preserve"><value>Copiado.</value></data>
+  <data name="Failure_Copy" xml:space="preserve"><value>Copiar detalles</value></data>
+  <data name="Failure_CopyFailed" xml:space="preserve"><value>No se pudo copiar. Haz clic en el texto de Detalles técnicos, pulsa Ctrl+A y luego Ctrl+C.</value></data>
+  <data name="Failure_CopyText" xml:space="preserve"><value>Qué pasó: {0}
+Qué está a salvo: {1}
+Qué hacer: {2}
+Detalles técnicos: {3}</value></data>
+  <data name="Failure_CopyVersion" xml:space="preserve"><value>Versión: {0}</value></data>
+  <data name="Failure_Details" xml:space="preserve"><value>Detalles técnicos</value></data>
+  <data name="Failure_Do" xml:space="preserve"><value>Qué hacer</value></data>
+  <data name="Failure_Safe" xml:space="preserve"><value>Qué está a salvo</value></data>
+  <data name="Failure_Title" xml:space="preserve"><value>Algo salió mal</value></data>
+  <data name="Failure_What" xml:space="preserve"><value>Qué pasó</value></data>
+  <data name="Licenses_Close" xml:space="preserve"><value>_Cerrar</value></data>
+  <data name="Licenses_Copied" xml:space="preserve"><value>Copiado.</value></data>
+  <data name="Licenses_Copy" xml:space="preserve"><value>C_opiar</value></data>
+  <data name="Licenses_CopyFailed" xml:space="preserve"><value>No se pudo copiar. Haz clic en el texto, pulsa Ctrl+A y luego Ctrl+C.</value></data>
+  <data name="Licenses_Title" xml:space="preserve"><value>Licencia — PS3 Kit</value></data>
+  <data name="Progress_AboutHours" xml:space="preserve"><value>aprox. {0} h {1} min</value></data>
+  <data name="Progress_AboutMinutes" xml:space="preserve"><value>aprox. {0} min</value></data>
+  <data name="Progress_AboutSeconds" xml:space="preserve"><value>aprox. {0} s</value></data>
+  <data name="Progress_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Progress_Remaining" xml:space="preserve"><value>Tiempo restante: {0}</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Acerca de PS3 Kit</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Versión {0}</value></data>
+  <data name="About_Free" xml:space="preserve"><value>Programa gratuito y sin anuncios.</value></data>
+  <data name="About_License" xml:space="preserve"><value>Software libre con licencia GPL versión 3: puedes usarlo, estudiarlo, modificarlo y redistribuirlo. Sin garantía.</value></data>
+  <data name="About_WebMan" xml:space="preserve"><value>PS3 Kit se comunica con el webMAN MOD instalado en tu PS3; no viene con el programa. El programa solo trabaja con archivos que ya tienes.</value></data>
+  <data name="About_BundledTitle" xml:space="preserve"><value>Bibliotecas incluidas en el programa</value></data>
+  <data name="About_ShowLicense" xml:space="preserve"><value>Ver _licencia</value></data>
+  <data name="About_Close" xml:space="preserve"><value>_Cerrar</value></data>
+  <data name="Faq_Title" xml:space="preserve"><value>Preguntas frecuentes</value></data>
+  <data name="Faq_Close" xml:space="preserve"><value>_Cerrar</value></data>
+  <data name="Main_Tagline" xml:space="preserve"><value>Juegos, temas y programas en tu PS3 a través de la red</value></data>
+  <data name="Main_ChangePs3" xml:space="preserve"><value>Cambiar de PS3</value></data>
+  <data name="Main_Console" xml:space="preserve"><value>Consola</value></data>
+  <data name="Console_Title" xml:space="preserve"><value>Consola — PS3 {0}</value></data>
+  <data name="Console_Back" xml:space="preserve"><value>_Volver a la cola</value></data>
+  <data name="Console_StatusTitle" xml:space="preserve"><value>Estado actual de la PS3</value></data>
+  <data name="Console_Cpu" xml:space="preserve"><value>Procesador (CPU)</value></data>
+  <data name="Console_Rsx" xml:space="preserve"><value>Chip gráfico (RSX)</value></data>
+  <data name="Console_Fan" xml:space="preserve"><value>Ventilador</value></data>
+  <data name="Console_Free" xml:space="preserve"><value>Espacio libre en el disco duro</value></data>
+  <data name="Console_UptimeLabel" xml:space="preserve"><value>Tiempo encendida</value></data>
+  <data name="Console_ActivityLabel" xml:space="preserve"><value>Qué está haciendo</value></data>
+  <data name="Console_Temp" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Console_TempWithMax" xml:space="preserve"><value>{0} °C (máxima desde que se encendió: {1} °C)</value></data>
+  <data name="Console_Percent" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Console_FreeGb" xml:space="preserve"><value>{0:0.0} GB</value></data>
+  <data name="Console_Uptime" xml:space="preserve"><value>{0} h {1:00} min</value></data>
+  <data name="Console_Idle" xml:space="preserve"><value>nada, según webMAN</value></data>
+  <data name="Console_Installing" xml:space="preserve"><value>instalando un paquete</value></data>
+  <data name="Console_ReadAt" xml:space="preserve"><value>Leído a las {0:HH:mm:ss}. Se actualiza cada 5 segundos mientras esta pantalla está abierta.</value></data>
+  <data name="Console_NoAnswer" xml:space="preserve"><value>La PS3 no respondió esta vez. Los datos de arriba son los de la última lectura.</value></data>
+  <data name="Console_ActionsTitle" xml:space="preserve"><value>Acciones</value></data>
+  <data name="Console_Restart" xml:space="preserve"><value>_Reiniciar la PS3</value></data>
+  <data name="Console_Shutdown" xml:space="preserve"><value>_Apagar la PS3</value></data>
+  <data name="Console_ReloadXmb" xml:space="preserve"><value>Recargar el _menú de la PS3</value></data>
+  <data name="Console_RefreshList" xml:space="preserve"><value>Actualizar la _lista de juegos</value></data>
+  <data name="Console_QueueRunning" xml:space="preserve"><value>Estas acciones quedan bloqueadas mientras la cola está en marcha: reiniciar o apagar ahora cortaría el envío o la instalación.</value></data>
+  <data name="Console_RestartQuestion" xml:space="preserve"><value>¿Reiniciar la PS3 ahora?
+
+Lo que esté abierto en la TV se cerrará sin guardar. Cuando arranque de nuevo, tendrás que activar el HEN para que el programa vuelva a comunicarse con ella.</value></data>
+  <data name="Console_ShutdownQuestion" xml:space="preserve"><value>¿Apagar la PS3 ahora?
+
+Lo que esté abierto en la TV se cerrará sin guardar.</value></data>
+  <data name="Console_ReloadXmbQuestion" xml:space="preserve"><value>¿Recargar el menú de la PS3 ahora?
+
+La pantalla parpadea y vuelve al menú. Si hay un juego abierto, puede cerrarse.</value></data>
+  <data name="Console_RefreshListQuestion" xml:space="preserve"><value>¿Actualizar ahora la lista de juegos de webMAN?
+
+Tarda unos segundos; los juegos nuevos aparecen en la carpeta de webMAN, en el menú de la PS3.</value></data>
+  <data name="Console_RestartDone" xml:space="preserve"><value>Orden enviada: la PS3 se está reiniciando. Cuando vuelva, activa el HEN y conéctate de nuevo.</value></data>
+  <data name="Console_ShutdownDone" xml:space="preserve"><value>Orden enviada: la PS3 se está apagando.</value></data>
+  <data name="Console_ReloadXmbDone" xml:space="preserve"><value>Orden enviada: se recargó el menú de la PS3.</value></data>
+  <data name="Console_RefreshListDone" xml:space="preserve"><value>Lista de juegos actualizada.</value></data>
+  <data name="Console_ActionFailed" xml:space="preserve"><value>La PS3 no respondió a la orden. Comprueba que esté encendida y con webMAN cargado.</value></data>
+  <data name="Console_VersionTitle" xml:space="preserve"><value>Versión de webMAN MOD</value></data>
+  <data name="Console_CheckVersion" xml:space="preserve"><value>Buscar en internet si hay una versión más nueva de webMAN MOD</value></data>
+  <data name="Console_CheckVersionHelp" xml:space="preserve"><value>El programa consulta la página de versiones del autor de webMAN MOD en GitHub. No se envía ningún dato tuyo ni se descarga nada desde aquí; los programas solo se descargan en la pantalla Programas, cuando tú haces clic.</value></data>
+  <data name="Console_NewVersion" xml:space="preserve"><value>El autor publicó webMAN MOD {0}; tu PS3 tiene la {1}. Actualizar es opcional y se hace desde la propia PS3, con el archivo de la página del autor.</value></data>
+  <data name="Console_OpenReleasePage" xml:space="preserve"><value>Abrir la página del autor</value></data>
+  <data name="Console_HintsTitle" xml:space="preserve"><value>Consejos</value></data>
+  <data name="Console_FtpHint" xml:space="preserve"><value>Cualquier dispositivo de tu red puede comunicarse con webMAN. Si compartes la red con otras personas, conviene ponerle contraseña al FTP y limitar el acceso a tu PC en la configuración de webMAN (en la PS3). Después, escribe el usuario y la contraseña en "FTP con contraseña", en la pantalla Conectar.</value></data>
+  <data name="Console_LowSpaceHint" xml:space="preserve"><value>Queda poco espacio libre. Mientras se instala un juego en paquete, tienen que caber a la vez el paquete y el juego instalado. Borra de la PS3 lo que ya no uses antes de enviar.</value></data>
+  <data name="About_Internet" xml:space="preserve"><value>Internet: el programa la usa en cuatro casos. En GitHub: al abrirse, para ver si hay una versión nueva de PS3 Kit (puedes desactivarlo aquí abajo); en la pantalla Consola, para ver si hay una versión nueva de webMAN MOD (se desactiva allí); y en la pantalla Programas, para consultar versiones y descargar cuando haces clic. En el sitio de ThemeLab PS: en la pantalla Temas, para leer la lista, las vistas previas y el tema que elijas. No se envía ningún dato tuyo. Cada programa de la pantalla Programas tiene su propio autor y su propia licencia, que se muestran allí; PS3 Kit no los redistribuye, solo los descarga de la página del autor.</value></data>
+  <data name="Main_Library" xml:space="preserve"><value>Biblioteca</value></data>
+  <data name="Library_Title" xml:space="preserve"><value>Biblioteca — contenido de la PS3 {0}</value></data>
+  <data name="Library_Reload" xml:space="preserve"><value>Volver a _leer</value></data>
+  <data name="Library_Loading" xml:space="preserve"><value>Leyendo el contenido de la PS3…</value></data>
+  <data name="Library_Empty" xml:space="preserve"><value>No hay juegos, imágenes, paquetes ni temas en las carpetas que usa webMAN.</value></data>
+  <data name="Library_NoAnswer" xml:space="preserve"><value>La PS3 no respondió. Comprueba que esté encendida y haz clic en Volver a leer.</value></data>
+  <data name="Library_Free" xml:space="preserve"><value>{0:0.0} GB libres en el disco duro de la PS3</value></data>
+  <data name="Library_SectionTitle" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Library_Games" xml:space="preserve"><value>Juegos y programas instalados</value></data>
+  <data name="Library_GameFolders" xml:space="preserve"><value>Juegos de PS3 en carpeta</value></data>
+  <data name="Library_FolderNotRemovable" xml:space="preserve"><value>El programa todavía no borra juegos en carpeta: son miles de archivos, y un borrado a medias dejaría el juego inservible. Bórralo con el administrador de archivos de webMAN, en la PS3.</value></data>
+  <data name="Library_Ps3Iso" xml:space="preserve"><value>Imágenes de PS3</value></data>
+  <data name="Library_Ps2Iso" xml:space="preserve"><value>Juegos de PS2</value></data>
+  <data name="Library_Ps1Iso" xml:space="preserve"><value>Juegos de PS1</value></data>
+  <data name="Library_PspIso" xml:space="preserve"><value>Juegos de PSP</value></data>
+  <data name="Library_Dvd" xml:space="preserve"><value>Películas en DVD</value></data>
+  <data name="Library_BluRay" xml:space="preserve"><value>Películas en Blu-ray</value></data>
+  <data name="Library_Packages" xml:space="preserve"><value>Paquetes guardados (sin instalar o ya instalados)</value></data>
+  <data name="Library_Themes" xml:space="preserve"><value>Temas</value></data>
+  <data name="Library_TitleWithId" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Library_Measuring" xml:space="preserve"><value>calculando…</value></data>
+  <data name="Library_NoSize" xml:space="preserve"><value>—</value></data>
+  <data name="Library_SentByUs" xml:space="preserve"><value>enviado con este programa</value></data>
+  <data name="Library_Remove" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="Library_NotRemovable" xml:space="preserve"><value>Este elemento no se puede eliminar desde aquí; usa el menú de la PS3.</value></data>
+  <data name="Library_RemoveForeignQuestion" xml:space="preserve"><value>Atención: "{0}" ({1}) no se envió con este programa.
+
+Si no tienes otra copia, lo perderás: el archivo se borra del disco duro de la consola, junto con la carátula del mismo nombre, y no pasa por ninguna papelera.
+
+¿Eliminarlo de la PS3 de todos modos?</value></data>
+  <data name="Library_Footer" xml:space="preserve"><value>Lo marcado como "enviado con este programa" se copió desde un archivo de tu PC. Lo demás también se puede eliminar, con una advertencia extra. Los juegos instalados se borran desde el menú de la PS3.</value></data>
+  <data name="Library_GameNotRemovable" xml:space="preserve"><value>Los juegos instalados se borran desde el menú de la PS3 (botón triángulo sobre el juego, Eliminar): si se borra la carpeta por fuera, queda un icono roto en el menú.</value></data>
+  <data name="Library_RemoveQuestion" xml:space="preserve"><value>¿Eliminar "{0}" ({1}) de la PS3?
+
+El archivo se borra del disco duro de la consola y no pasa por ninguna papelera. La copia que tienes en el PC no se toca.</value></data>
+  <data name="Library_Removed" xml:space="preserve"><value>"{0}" se eliminó de la PS3.</value></data>
+  <data name="Library_RefreshingList" xml:space="preserve"><value>"{0}" se eliminó de la PS3. Actualizando la lista de juegos de webMAN…</value></data>
+  <data name="Library_RemovedNotRefreshed" xml:space="preserve"><value>"{0}" se eliminó de la PS3, pero la lista de juegos de webMAN no se actualizó. Actualízala en la pantalla Consola.</value></data>
+  <data name="Library_RemoveFailed" xml:space="preserve"><value>La PS3 no respondió a la orden de eliminar. Haz clic en Volver a leer para ver qué quedó.</value></data>
+  <data name="Library_Rename" xml:space="preserve"><value>Cambiar nombre</value></data>
+  <data name="Library_Move" xml:space="preserve"><value>Cambiar de carpeta</value></data>
+  <data name="Library_RenameAsk" xml:space="preserve"><value>Nuevo nombre para "{0}" (sin la extensión; la carátula del mismo nombre también cambia):</value></data>
+  <data name="Library_MoveAsk" xml:space="preserve"><value>¿"{0}" está en la carpeta equivocada? Elige de qué tipo es y el archivo pasará a la carpeta de ese tipo en el disco duro de la PS3.</value></data>
+  <data name="Library_RenameBadName" xml:space="preserve"><value>Ese nombre no sirve: no puede estar vacío, empezar ni terminar con un punto, ni contener / \ : * ? " &lt; &gt; |.</value></data>
+  <data name="Library_RenameConflict" xml:space="preserve"><value>Esa carpeta de la PS3 ya tiene un archivo con ese nombre. No se cambió nada.</value></data>
+  <data name="Library_RenameFailed" xml:space="preserve"><value>La PS3 no aceptó el cambio. Haz clic en Volver a leer para ver cómo quedó.</value></data>
+  <data name="Library_Renamed" xml:space="preserve"><value>Ahora se llama "{0}". En el menú de la PS3, el nombre nuevo aparece después de actualizar la lista de juegos.</value></data>
+  <data name="Library_Moved" xml:space="preserve"><value>"{0}" cambió de carpeta. En el menú de la PS3, aparece en su nuevo lugar después de actualizar la lista de juegos.</value></data>
+  <data name="Tools_ExtractTitle" xml:space="preserve"><value>Extraer una ISO a una carpeta</value></data>
+  <data name="Tools_ExtractNote" xml:space="preserve"><value>Saca los archivos de una imagen de disco (.iso) y los guarda en una carpeta nueva del PC. La imagen no se modifica y no se descifra nada. No admite imágenes divididas en partes (.iso.0, .iso.1).</value></data>
+  <data name="Tools_ExtractButton" xml:space="preserve"><value>Elegir la imagen y el destino…</value></data>
+  <data name="Tools_ExtractCancel" xml:space="preserve"><value>Detener</value></data>
+  <data name="Tools_ExtractReading" xml:space="preserve"><value>Leyendo la lista de archivos de "{0}"…</value></data>
+  <data name="Tools_Extracting" xml:space="preserve"><value>Extrayendo "{0}": {1} archivos, {2}.</value></data>
+  <data name="Tools_Extracted" xml:space="preserve"><value>"{0}" se extrajo en {1}</value></data>
+  <data name="Tools_ExtractTargetExists" xml:space="preserve"><value>Ya existe una carpeta con contenido en {0}. No se guardó nada; elige otro lugar o quita esa carpeta.</value></data>
+  <data name="Tools_ExtractNoSpace" xml:space="preserve"><value>No cabe: el contenido ocupa {0} y el disco de destino tiene {1} libres.</value></data>
+  <data name="Tools_ExtractCancelled" xml:space="preserve"><value>Detenido, como pediste. Lo que ya se había extraído quedó en {0}; puedes borrar esa carpeta.</value></data>
+  <data name="Tools_ExtractSplit" xml:space="preserve"><value>"{0}" es una parte de una imagen dividida (.iso.0, .iso.1…). Esta herramienta solo extrae imágenes completas, en un único archivo .iso.</value></data>
+  <data name="Tools_ExtractBadImage" xml:space="preserve"><value>No se pudo extraer "{0}": {1}</value></data>
+  <data name="Tools_ExtractFailed" xml:space="preserve"><value>La extracción se detuvo: {0}</value></data>
+  <data name="Tools_ExtractLeftovers" xml:space="preserve"><value>Lo que ya se había extraído quedó en {0}.</value></data>
+  <data name="Library_BiggestTitle" xml:space="preserve"><value>Lo que más espacio ocupa</value></data>
+  <data name="Library_BiggestLine" xml:space="preserve"><value>{1} — {0}</value></data>
+  <data name="Main_Programs" xml:space="preserve"><value>Programas</value></data>
+  <data name="Programs_Title" xml:space="preserve"><value>Programas para tu PS3</value></data>
+  <data name="Programs_Intro" xml:space="preserve"><value>Programas libres, hechos por otras personas, que le suman funciones a una PS3 desbloqueada. PS3 Kit solo descarga desde la página de versiones del propio autor en GitHub, comprueba el tamaño y la suma de verificación que publica GitHub y pone el archivo en la cola. No se descarga nada sin que hagas clic, y nada de lo descargado se ejecuta en este PC. La suma protege contra un archivo cortado o cambiado por el camino, pero no si alguien entra en la cuenta del autor.</value></data>
+  <data name="Programs_CheckVersions" xml:space="preserve"><value>Ver versiones _disponibles</value></data>
+  <data name="Programs_Checking" xml:space="preserve"><value>Consultando la página de cada autor…</value></data>
+  <data name="Programs_Credit" xml:space="preserve"><value>Autor: {0} — Licencia: {1}</value></data>
+  <data name="Programs_Installed" xml:space="preserve"><value>En la PS3: versión {0}</value></data>
+  <data name="Programs_NotInstalled" xml:space="preserve"><value>En la PS3: no instalado</value></data>
+  <data name="Programs_InstalledUnknown" xml:space="preserve"><value>En la PS3: no se sabe</value></data>
+  <data name="Programs_Available" xml:space="preserve"><value>En la página del autor: {0} ({1})</value></data>
+  <data name="Programs_AvailableDated" xml:space="preserve"><value>En la página del autor: {0}, del {1:dd/MM/yyyy} ({2})</value></data>
+  <data name="Programs_Download" xml:space="preserve"><value>Descargar de la página del autor e instalar</value></data>
+  <data name="Programs_AlreadyHave" xml:space="preserve"><value>Ya lo descargué, instalar</value></data>
+  <data name="Programs_OpenPage" xml:space="preserve"><value>Abrir la página del autor</value></data>
+  <data name="Programs_PageOnly" xml:space="preserve"><value>PS3 Kit no descarga este programa: la página del autor no publica la suma de verificación, no tiene versiones publicadas o no indica una licencia reconocible. Descárgalo tú desde la página y usa "Ya lo descargué, instalar".</value></data>
+  <data name="Programs_Downloading" xml:space="preserve"><value>Descargando y comprobando…</value></data>
+  <data name="Programs_Queued" xml:space="preserve"><value>{0} pasó la comprobación y está en la cola. Haz clic en Enviar e instalar en la pantalla de la cola.</value></data>
+  <data name="Programs_PickedQueued" xml:space="preserve"><value>El archivo elegido está en la cola. Haz clic en Enviar e instalar en la pantalla de la cola.</value></data>
+  <data name="Programs_Mismatch" xml:space="preserve"><value>Rechazado: {0}. El archivo descargado se borró. Vuelve a intentarlo; si se repite, no lo instales y avisa al autor.</value></data>
+  <data name="Programs_DownloadFailed" xml:space="preserve"><value>La descarga no terminó (se cortó internet o la carpeta no aceptó el archivo). No quedó nada a medias; vuelve a intentarlo.</value></data>
+  <data name="Programs_RateLimited" xml:space="preserve"><value>GitHub limitó las consultas que llegan desde tu conexión (son 60 por hora). Inténtalo dentro de una hora o abre la página del autor.</value></data>
+  <data name="Programs_Offline" xml:space="preserve"><value>GitHub no responde. Comprueba la conexión a internet del PC; "Ya lo descargué, instalar" funciona sin internet.</value></data>
+  <data name="Programs_NotFound" xml:space="preserve"><value>No se encontró la página de versiones del autor. Abre la página del autor para comprobarlo.</value></data>
+  <data name="Programs_NoFile" xml:space="preserve"><value>La última publicación del autor no tiene un archivo con suma de verificación que PS3 Kit reconozca. Abre la página del autor.</value></data>
+  <data name="Programs_CautionQuestion" xml:space="preserve"><value>¿Descargar de todos modos?</value></data>
+  <data name="Main_Saves" xml:space="preserve"><value>Partidas</value></data>
+  <data name="Saves_Title" xml:space="preserve"><value>Partidas guardadas de la PS3 {0}</value></data>
+  <data name="Saves_Intro" xml:space="preserve"><value>Guarda en el PC las partidas de la consola y devuélvelas cuando las necesites. Cada partida vuelve a la misma consola y al mismo usuario de los que salió; para llevarla a otra consola u otra cuenta habría que desbloquearla y volver a firmarla, y eso PS3 Kit no lo hace. No se toca nada fuera de la carpeta de partidas.</value></data>
+  <data name="Saves_Reload" xml:space="preserve"><value>Volver a _leer</value></data>
+  <data name="Saves_Restore" xml:space="preserve"><value>_Devolver una partida a la PS3…</value></data>
+  <data name="Saves_OpenFolder" xml:space="preserve"><value>Abrir la _carpeta de las copias</value></data>
+  <data name="Saves_Backup" xml:space="preserve"><value>Guardar en el PC</value></data>
+  <data name="Saves_Loading" xml:space="preserve"><value>Leyendo las partidas de la PS3…</value></data>
+  <data name="Saves_Empty" xml:space="preserve"><value>Esta PS3 no tiene partidas guardadas (o webMAN no mostró su carpeta).</value></data>
+  <data name="Saves_Where" xml:space="preserve"><value>usuario {0} — carpeta {1}</value></data>
+  <data name="Saves_CopyLock" xml:space="preserve"><value>Esta partida está protegida contra copia: puedes guardarla y devolverla a esta misma consola y usuario; en otra consola no se abre.</value></data>
+  <data name="Saves_BackingUp" xml:space="preserve"><value>Guardando "{0}"…</value></data>
+  <data name="Saves_BackedUp" xml:space="preserve"><value>"{0}" se guardó en el archivo {1}.</value></data>
+  <data name="Saves_BackupFailed" xml:space="preserve"><value>La partida no se guardó: {0} No quedó ningún archivo a medias en el PC.</value></data>
+  <data name="Saves_Restoring" xml:space="preserve"><value>Devolviendo "{0}" a la PS3…</value></data>
+  <data name="Saves_Restored" xml:space="preserve"><value>"{0}" ya está de vuelta en la PS3. Abre el juego para comprobarlo.</value></data>
+  <data name="Saves_RestoreRefused" xml:space="preserve"><value>La partida no se devolvió: {0} No se escribió nada en la PS3.</value></data>
+  <data name="Saves_RestoreFailed" xml:space="preserve"><value>La partida no se devolvió completa: {0} Es posible que una parte ya esté en la PS3: devuélvela otra vez antes de abrir el juego.</value></data>
+  <data name="Saves_RestoreQuestion" xml:space="preserve"><value>¿Devolver "{0}" al usuario {1} de la PS3?
+
+Copia del {2:dd/MM/yyyy HH:mm}. Ahora mismo no hay ninguna partida de este juego en esa carpeta de la consola.</value></data>
+  <data name="Saves_OverwriteQuestion" xml:space="preserve"><value>La PS3 ya tiene una partida de "{0}". Si devuelves la copia, la reemplazarás.
+
+Partida que está ahora en la PS3: {1}
+Copia que está en el PC: guardada el {2:dd/MM/yyyy HH:mm} (en la consola era del {3})
+
+Si la de la PS3 es más nueva, perderás lo que avanzaste después. ¿Reemplazarla?</value></data>
+  <data name="Saves_DateUnknown" xml:space="preserve"><value>fecha desconocida</value></data>
+  <data name="Saves_NoSuchUser" xml:space="preserve"><value>Esta partida es del usuario {0}, que no existe en esta PS3. PS3 Kit solo la devuelve a la misma consola y al mismo usuario.</value></data>
+  <data name="Saves_Ps3Silent" xml:space="preserve"><value>la PS3 dejó de responder.</value></data>
+  <data name="Saves_CopyFailed" xml:space="preserve"><value>falló la copia por el FTP de la PS3. Comprueba que la PS3 esté encendida y que el FTP de webMAN esté activo.</value></data>
+  <data name="Saves_PickTitle" xml:space="preserve"><value>Elige la copia de la partida</value></data>
+  <data name="Saves_PickFilter" xml:space="preserve"><value>Partida guardada con PS3 Kit (*.zip)|*.zip</value></data>
+  <data name="Saves_Demo" xml:space="preserve"><value>En la demostración no hay ninguna consola de donde copiar.</value></data>
+  <data name="Main_Tools" xml:space="preserve"><value>Herramientas</value></data>
+  <data name="Tools_Title" xml:space="preserve"><value>Herramientas de archivos</value></data>
+  <data name="Tools_DescribeTitle" xml:space="preserve"><value>¿Qué es este archivo?</value></data>
+  <data name="Tools_DescribeNote" xml:space="preserve"><value>Elige un archivo del PC. El programa lee solo el principio y te dice qué es, sin modificar nada.</value></data>
+  <data name="Tools_DescribeButton" xml:space="preserve"><value>_Elegir archivo…</value></data>
+  <data name="Tools_CompareTitle" xml:space="preserve"><value>Comparar con la PS3</value></data>
+  <data name="Tools_CompareNote" xml:space="preserve"><value>Elige un archivo que ya hayas enviado. El programa busca el del mismo nombre en la carpeta de la PS3 que le corresponde, compara el tamaño y, si coincide, compara la suma de verificación de los dos. Sirve para saber si la copia llegó completa a la consola.</value></data>
+  <data name="Tools_CompareButton" xml:space="preserve"><value>Elegir archivo y _comparar…</value></data>
+  <data name="Tools_KindLine" xml:space="preserve"><value>Tipo: {0}</value></data>
+  <data name="Tools_SizeLine" xml:space="preserve"><value>Tamaño: {0} ({1:N0} bytes) — modificado el {2:dd/MM/yyyy HH:mm}</value></data>
+  <data name="Tools_Pkg" xml:space="preserve"><value>paquete de PS3 (.pkg)</value></data>
+  <data name="Tools_PkgGame" xml:space="preserve"><value>paquete de PS3: juego o programa</value></data>
+  <data name="Tools_PkgData" xml:space="preserve"><value>paquete de PS3: datos de juego (actualización o contenido adicional)</value></data>
+  <data name="Tools_PkgTheme" xml:space="preserve"><value>paquete de PS3: tema</value></data>
+  <data name="Tools_PkgPs1" xml:space="preserve"><value>paquete de PS3: juego de PS1</value></data>
+  <data name="Tools_PkgPs2" xml:space="preserve"><value>paquete de PS3: juego de PS2</value></data>
+  <data name="Tools_PkgPsp" xml:space="preserve"><value>paquete de PS3: juego de PSP</value></data>
+  <data name="Tools_PkgLicense" xml:space="preserve"><value>paquete de PS3: licencia (PS3 Kit no envía este tipo)</value></data>
+  <data name="Tools_Theme" xml:space="preserve"><value>tema de PS3 (.p3t)</value></data>
+  <data name="Tools_Sfo" xml:space="preserve"><value>ficha de juego o de partida (PARAM.SFO)</value></data>
+  <data name="Tools_Unknown" xml:space="preserve"><value>no reconocido. No es un paquete, una imagen de disco de PlayStation, un tema ni un PARAM.SFO.</value></data>
+  <data name="Tools_FieldTitle" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Tools_FieldSubTitle" xml:space="preserve"><value>Detalle</value></data>
+  <data name="Tools_FieldTitleId" xml:space="preserve"><value>Identificador del juego</value></data>
+  <data name="Tools_FieldContentId" xml:space="preserve"><value>Identificador del contenido</value></data>
+  <data name="Tools_FieldAppVer" xml:space="preserve"><value>Versión del juego</value></data>
+  <data name="Tools_FieldVersion" xml:space="preserve"><value>Versión del disco</value></data>
+  <data name="Tools_FieldSystemVer" xml:space="preserve"><value>Firmware mínimo</value></data>
+  <data name="Tools_FieldCategory" xml:space="preserve"><value>Categoría</value></data>
+  <data name="Tools_FieldDeclared" xml:space="preserve"><value>Tamaño que declara el paquete</value></data>
+  <data name="Tools_Truncated" xml:space="preserve"><value>Este archivo pesa menos de lo que declara el propio paquete: la descarga o la copia se cortó. Si lo envías así, la instalación dará error.</value></data>
+  <data name="Tools_Broken" xml:space="preserve"><value>El principio del archivo es correcto, pero el resto está cortado o dañado.</value></data>
+  <data name="Tools_ExtensionMismatch" xml:space="preserve"><value>La extensión del archivo no corresponde a su contenido. Puede que le hayan cambiado el nombre o que se haya descargado mal.</value></data>
+  <data name="Tools_CannotRead" xml:space="preserve"><value>No se pudo abrir el archivo (quizá lo esté usando otro programa).</value></data>
+  <data name="Tools_Comparing" xml:space="preserve"><value>Comparando "{0}"… Con archivos grandes, la PS3 tarda unos 45 s por GB en calcular la suma.</value></data>
+  <data name="Tools_Same" xml:space="preserve"><value>Iguales. La copia de "{0}" en la PS3 ({1}) tiene el mismo tamaño y la misma suma que el archivo del PC (MD5 {2}).</value></data>
+  <data name="Tools_DifferentContent" xml:space="preserve"><value>Diferentes. "{0}" tiene el mismo tamaño en la PS3 ({1}), pero la suma no coincide: la copia de la consola está dañada. Envíalo otra vez.</value></data>
+  <data name="Tools_DifferentSize" xml:space="preserve"><value>Diferentes. "{0}" ocupa {1} en el PC y {2} en la PS3: la copia de la consola está incompleta o es otro archivo.</value></data>
+  <data name="Tools_SameSizeOnly" xml:space="preserve"><value>"{0}" está en la PS3 con el mismo tamaño. No se comparó la suma: por encima de {1}, la PS3 tarda varios minutos en calcularla (unos 45 s por GB).</value></data>
+  <data name="Tools_NotOnConsole" xml:space="preserve"><value>"{0}" no está en la PS3 con ese nombre, en la carpeta que le corresponde. Si era un paquete, puede que la PS3 lo haya borrado después de instalarlo.</value></data>
+  <data name="Tools_NotSendable" xml:space="preserve"><value>"{0}" no es un tipo de archivo que PS3 Kit envíe, así que no hay una carpeta de la PS3 donde buscarlo.</value></data>
+  <data name="Tools_NoAnswer" xml:space="preserve"><value>La PS3 no devolvió la suma. Comprueba que esté encendida y vuelve a intentarlo.</value></data>
+  <data name="Connect_SavedTitle" xml:space="preserve"><value>Consolas que ya usaste</value></data>
+  <data name="Connect_SavedHelp" xml:space="preserve"><value>Ponle un nombre a cada una. "Conectar" usa la dirección de la última vez; si el router se la cambió, usa "Buscar PS3".</value></data>
+  <data name="Connect_SavedName" xml:space="preserve"><value>Nombre de la consola</value></data>
+  <data name="Connect_SavedConnect" xml:space="preserve"><value>Conectar</value></data>
+  <data name="Connect_SavedForget" xml:space="preserve"><value>Quitar de la lista</value></data>
+  <data name="About_SwitchLanguage" xml:space="preserve"><value>Cambiar a e_spañol</value></data>
+  <data name="About_SwitchDone" xml:space="preserve"><value>Listo. Cierra el programa y vuelve a abrirlo para verlo en español.</value></data>
+  <data name="Tools_PickAnyTitle" xml:space="preserve"><value>Elige el archivo</value></data>
+  <data name="Tools_PickIsoTitle" xml:space="preserve"><value>Elige la imagen de disco (.iso) que quieres extraer</value></data>
+  <data name="Tools_PickTargetTitle" xml:space="preserve"><value>Elige dónde crear la carpeta con los archivos extraídos</value></data>
+  <data name="Programs_PickTitle" xml:space="preserve"><value>Elige el archivo que ya descargaste</value></data>
+  <data name="Main_Faq" xml:space="preserve"><value>Preguntas frecuentes</value></data>
+  <data name="Main_About" xml:space="preserve"><value>Acerca de</value></data>
+  <data name="Close_QueueActive" xml:space="preserve"><value>La cola todavía está en marcha. Si cierras ahora, el envío se corta y el programa deja de seguir la instalación, pero no se pierde nada: la cola queda guardada, la PS3 termina sola la instalación que ya empezó y, cuando vuelvas a abrir el programa, podrás continuar (en el modo de red inestable, el archivo que se estaba enviando empieza de nuevo).
+
+¿Cerrar de todos modos?</value></data>
+  <data name="Resume_Question" xml:space="preserve"><value>La última cola no llegó al final: faltan {0} archivo(s), de {1} elemento(s).
+
+¿Quieres continuar donde quedó? Lo que ya se envió no se vuelve a enviar.</value></data>
+  <data name="Resume_FileGone" xml:space="preserve"><value>estaba en la cola guardada, pero el archivo ya no está en ese lugar del PC.</value></data>
+  <data name="Resume_Ps3Silent" xml:space="preserve"><value>La PS3 no respondió al comprobar la cola guardada. No se perdió nada: comprueba que esté encendida y haz clic otra vez en Enviar e instalar.</value></data>
+  <data name="Connect_Title" xml:space="preserve"><value>Conectar con la PS3</value></data>
+  <data name="Connect_Intro" xml:space="preserve"><value>Enciende la PS3, activa el HEN y espera a que aparezca el aviso de webMAN en la pantalla. La PS3 y el PC tienen que estar conectados al mismo router.</value></data>
+  <data name="Connect_ScanTitle" xml:space="preserve"><value>PS3 en la red</value></data>
+  <data name="Connect_ScanHelp" xml:space="preserve"><value>El programa busca webMAN en todos los dispositivos de tu red. Tarda unos segundos.</value></data>
+  <data name="Connect_Scan" xml:space="preserve"><value>_Buscar PS3</value></data>
+  <data name="Connect_EmptyBeforeScan" xml:space="preserve"><value>Haz clic en Buscar PS3 para encontrar la consola en la red, o escribe su dirección abajo.</value></data>
+  <data name="Connect_Searching" xml:space="preserve"><value>Buscando la PS3 en la red…</value></data>
+  <data name="Connect_NoneFound" xml:space="preserve"><value>No respondió ninguna PS3. Mira los consejos de abajo o escribe la dirección de la PS3.</value></data>
+  <data name="Connect_FoundOne" xml:space="preserve"><value>Encontré una PS3 y ya escribí su dirección. Haz clic en Conectar.</value></data>
+  <data name="Connect_FoundMany" xml:space="preserve"><value>Encontré {0} PS3. Elige una de la lista y haz clic en Conectar (o haz doble clic en ella).</value></data>
+  <data name="Connect_FoundLine" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Connect_InfoLine" xml:space="preserve"><value>firmware {0}, webMAN {1}, {2} GB libres</value></data>
+  <data name="Connect_Unknown" xml:space="preserve"><value>?</value></data>
+  <data name="Connect_IpTitle" xml:space="preserve"><value>Dirección de la PS3</value></data>
+  <data name="Connect_IpHelp" xml:space="preserve"><value>En la PS3: Ajustes &gt; Ajustes de red &gt; Ajustes y lista de estado de conexión. Ejemplo: 192.168.0.50</value></data>
+  <data name="Connect_Connect" xml:space="preserve"><value>C_onectar</value></data>
+  <data name="Connect_Connecting" xml:space="preserve"><value>Conectando con {0}…</value></data>
+  <data name="Connect_Connected" xml:space="preserve"><value>Conectado con {0}.</value></data>
+  <data name="Connect_NoAnswer" xml:space="preserve"><value>webMAN no respondió en {0}. Mira los consejos de abajo.</value></data>
+  <data name="Connect_Failed" xml:space="preserve"><value>No se pudo conectar con la PS3.</value></data>
+  <data name="Connect_ScanFailed" xml:space="preserve"><value>No se pudo buscar en la red.</value></data>
+  <data name="Connect_HintsTitle" xml:space="preserve"><value>Consejos</value></data>
+  <data name="Connect_FaqLink" xml:space="preserve"><value>Preguntas frecuentes: la PS3 no aparece, Wi-Fi lento, firewall…</value></data>
+  <data name="Dialog_FilesTitle" xml:space="preserve"><value>Elige los archivos para la PS3</value></data>
+  <data name="Dialog_FilesFilter" xml:space="preserve"><value>Archivos de PS3 (*.pkg;*.p3t;*.iso;*.iso.*;*.cue;*.bin;*.enc;*.jpg;*.png)|*.pkg;*.p3t;*.iso;*.iso.*;*.cue;*.bin;*.enc;*.jpg;*.jpeg;*.png|Todos los archivos (*.*)|*.*</value></data>
+  <data name="Kind_Package" xml:space="preserve"><value>paquete (PKG)</value></data>
+  <data name="Family_GameOrApp" xml:space="preserve"><value>paquete de juego o programa</value></data>
+  <data name="Family_GameData" xml:space="preserve"><value>paquete de datos (actualización, contenido adicional o programa)</value></data>
+  <data name="Family_Theme" xml:space="preserve"><value>paquete de tema</value></data>
+  <data name="Family_Ps1" xml:space="preserve"><value>paquete de clásico de PS1</value></data>
+  <data name="Family_Ps2" xml:space="preserve"><value>paquete de clásico de PS2</value></data>
+  <data name="Family_Psp" xml:space="preserve"><value>paquete de PSP</value></data>
+  <data name="Family_License" xml:space="preserve"><value>paquete de licencia</value></data>
+  <data name="Queue_KindWithId" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Queue_Truncated" xml:space="preserve"><value>Archivo incompleto: {0} pesa menos de lo que declara el propio paquete. Lo más probable es que la copia o la descarga se haya cortado, y la instalación en la PS3 suele fallar. Conviene conseguir el archivo completo antes de enviarlo.</value></data>
+  <data name="Kind_Ps1" xml:space="preserve"><value>juego de PS1</value></data>
+  <data name="Kind_Ps2" xml:space="preserve"><value>juego de PS2</value></data>
+  <data name="Kind_Psp" xml:space="preserve"><value>juego de PSP</value></data>
+  <data name="Kind_Dvd" xml:space="preserve"><value>película en DVD</value></data>
+  <data name="Kind_BluRay" xml:space="preserve"><value>película en Blu-ray</value></data>
+  <data name="Choose_Ok" xml:space="preserve"><value>_Aceptar</value></data>
+  <data name="Choose_Cancel" xml:space="preserve"><value>_Cancelar</value></data>
+  <data name="Ask_DiscQuestion" xml:space="preserve"><value>No se pudo averiguar de qué tipo es la imagen de disco "{0}". Cada tipo va a una carpeta distinta de la PS3; si eliges el que no es, aparecerá en otro lugar del menú o no se abrirá.
+
+¿Qué es?</value></data>
+  <data name="Ask_Ps3" xml:space="preserve"><value>Juego de PS3</value></data>
+  <data name="Ask_Ps2" xml:space="preserve"><value>Juego de PS2</value></data>
+  <data name="Ask_Ps1" xml:space="preserve"><value>Juego de PS1</value></data>
+  <data name="Ask_Psp" xml:space="preserve"><value>Juego de PSP</value></data>
+  <data name="Ask_Dvd" xml:space="preserve"><value>Película en DVD</value></data>
+  <data name="Ask_BluRay" xml:space="preserve"><value>Película en Blu-ray</value></data>
+  <data name="Ask_NotSent" xml:space="preserve"><value>tipo no reconocido y sin elegir; el archivo quedó fuera de la cola.</value></data>
+  <data name="Queue_WarningLine" xml:space="preserve"><value>{0} — aviso: {1}</value></data>
+  <data name="Summary_ApplyTheme" xml:space="preserve"><value>Aplicar el tema {0}</value></data>
+  <data name="Summary_ThemeQuestion" xml:space="preserve"><value>¿Aplicar el tema "{0}" en la PS3 ahora?
+
+Reemplaza al que está en uso. Para volver atrás, elige otro en Ajustes de tema, en la PS3.</value></data>
+  <data name="Summary_ThemeDone" xml:space="preserve"><value>Orden enviada: la PS3 aplicó el tema.</value></data>
+  <data name="Summary_ThemeFailed" xml:space="preserve"><value>La PS3 no respondió a la orden de aplicar el tema.</value></data>
+  <data name="Summary_PlayTitle" xml:space="preserve"><value>Usar ahora en la PS3</value></data>
+  <data name="Summary_PlayNote" xml:space="preserve"><value>Abre un juego en la TV o aplica un tema desde aquí, sin ir hasta la consola.</value></data>
+  <data name="Summary_Play" xml:space="preserve"><value>Iniciar {0}</value></data>
+  <data name="Summary_PlayQuestion" xml:space="preserve"><value>¿Abrir "{0}" en la TV ahora?
+
+Lo que esté abierto en la PS3 se cerrará.</value></data>
+  <data name="Summary_PlayDone" xml:space="preserve"><value>Orden enviada a la PS3. Míralo en la TV: el programa no tiene forma de saber si el juego se abrió.</value></data>
+  <data name="Summary_PlayFailed" xml:space="preserve"><value>La PS3 no respondió a la orden de abrir el juego.</value></data>
+  <data name="Kind_Theme" xml:space="preserve"><value>tema</value></data>
+  <data name="Kind_GameFolder" xml:space="preserve"><value>Juego de PS3 en carpeta</value></data>
+  <data name="Queue_AddFolder" xml:space="preserve"><value>Añadir _carpeta…</value></data>
+  <data name="Dialog_FolderTitle" xml:space="preserve"><value>Elige la carpeta del juego, o una carpeta con los archivos que quieres enviar</value></data>
+  <data name="Kind_Iso" xml:space="preserve"><value>ISO de PS3</value></data>
+  <data name="Queue_Title" xml:space="preserve"><value>Cola de envío</value></data>
+  <data name="Queue_Ps3Line" xml:space="preserve"><value>PS3 {0} — firmware {1}, webMAN {2}{3}</value></data>
+  <data name="Queue_FreeSpace" xml:space="preserve"><value>{0} GB libres en la PS3</value></data>
+  <data name="Queue_DropHere" xml:space="preserve"><value>Arrastra los archivos aquí</value></data>
+  <data name="Queue_Empty" xml:space="preserve"><value>Paquetes PKG, temas .p3t, imágenes de disco de PS3, PS2, PS1 o PSP (.iso, .cue + .bin, .BIN.ENC), películas en ISO, la carpeta de un juego de PS3 o ROMs (la carpeta con el nombre del sistema, como SNES o MAME). Puedes arrastrar carpetas con varios archivos o usar los botones Añadir.</value></data>
+  <data name="Queue_Add" xml:space="preserve"><value>_Añadir archivos…</value></data>
+  <data name="Queue_Clear" xml:space="preserve"><value>_Vaciar la cola</value></data>
+  <data name="Queue_NotifyOnTv" xml:space="preserve"><value>Avisar en la TV al terminar</value></data>
+  <data name="Queue_NotifyOnTvTip" xml:space="preserve"><value>La PS3 muestra un aviso en pantalla al terminar cada juego y emite un pitido al final de la cola.</value></data>
+  <data name="Queue_ShutdownWhenDone" xml:space="preserve"><value>Apagar la PS3 al terminar</value></data>
+  <data name="Queue_ShutdownWhenDoneTip" xml:space="preserve"><value>Solo se apaga si todo termina con la instalación confirmada. Si algo falla, se omite o queda sin confirmar, la PS3 sigue encendida. Vale solo para esta cola.</value></data>
+  <data name="Queue_ShutdownDone" xml:space="preserve"><value>La cola terminó y la PS3 se apagó, como pediste.</value></data>
+  <data name="Queue_ShutdownNotSafe" xml:space="preserve"><value>La PS3 sigue encendida: no todo terminó con la instalación confirmada, y apagarla ahora podría cortar una instalación a la mitad.</value></data>
+  <data name="Queue_ShutdownFailed" xml:space="preserve"><value>La cola terminó, pero la PS3 no respondió a la orden de apagarse. Sigue encendida.</value></data>
+  <data name="Tv_GameDone" xml:space="preserve"><value>PS3 Kit: {0} instalado</value></data>
+  <data name="Tv_QueueDone" xml:space="preserve"><value>PS3 Kit: cola terminada, {0} instalado(s)</value></data>
+  <data name="Tv_QueueDoneWithProblems" xml:space="preserve"><value>PS3 Kit: cola terminada, {0} instalado(s), {1} con problemas. Míralo en el PC.</value></data>
+  <data name="Queue_PullMode" xml:space="preserve"><value>Modo de red inestable (la PS3 descarga)</value></data>
+  <data name="Queue_PullModeTip" xml:space="preserve"><value>La PS3 descarga los paquetes (.pkg) desde un servidor temporal en este PC, en vez de recibirlos por FTP. Úsalo cuando el envío se corta a la mitad. Los temas, las imágenes de disco y las carpetas de juego siguen yendo por FTP: la PS3 solo descarga paquetes. La TV muestra la descarga, y el programa cierra el aviso que queda al final. La primera vez, Windows puede pedirte que permitas el programa en el firewall.</value></data>
+  <data name="Queue_Start" xml:space="preserve"><value>_Enviar e instalar</value></data>
+  <data name="Queue_PartLine" xml:space="preserve"><value>Parte {0}: {1} ({2})</value></data>
+  <data name="Queue_StateWithReason" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Queue_RejectedLine" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Queue_FolderUnreadable" xml:space="preserve"><value>No se pudo leer esta carpeta.</value></data>
+  <data name="Queue_SendingTitle" xml:space="preserve"><value>Enviando {0}, parte {1}</value></data>
+  <data name="Queue_InstallingTitle" xml:space="preserve"><value>Instalando {0}, parte {1} (la PS3 trabaja sola; no la apagues)</value></data>
+  <data name="Queue_InstallingNext" xml:space="preserve"><value>Cuando la PS3 termine de instalar, el siguiente elemento se enviará automáticamente.</value></data>
+  <data name="Queue_InstallingLast" xml:space="preserve"><value>Ya casi está. Espera a que se instale el último elemento.</value></data>
+  <data name="Queue_SendWaiting" xml:space="preserve"><value>Se cortó la conexión con la PS3. El envío seguirá solo cuando vuelva a responder; puede tardar unos minutos.</value></data>
+  <data name="Queue_ProgressDetail" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="Queue_Stopped" xml:space="preserve"><value>Cola detenida. Lo que no terminó sigue en la lista. El envío interrumpido continúa donde quedó; en el modo de red inestable, el archivo que se estaba enviando empieza de nuevo.</value></data>
+  <data name="Queue_AlreadyOnPs3" xml:space="preserve"><value>La PS3 ya tiene contenido con este identificador ({0}). Si es el mismo archivo, enviarlo otra vez solo lo reinstala encima.</value></data>
+  <data name="Queue_Remaining" xml:space="preserve"><value>Tiempo restante de la cola: {0}</value></data>
+  <data name="Queue_RunFailed" xml:space="preserve"><value>La cola se detuvo por un error inesperado.</value></data>
+  <data name="State_Waiting" xml:space="preserve"><value>En la cola</value></data>
+  <data name="State_Sending" xml:space="preserve"><value>Enviando…</value></data>
+  <data name="State_Installing" xml:space="preserve"><value>Instalando…</value></data>
+  <data name="State_Done" xml:space="preserve"><value>Listo</value></data>
+  <data name="State_Unconfirmed" xml:space="preserve"><value>Enviado, sin confirmar</value></data>
+  <data name="State_Skipped" xml:space="preserve"><value>Omitido</value></data>
+  <data name="State_Failed" xml:space="preserve"><value>Falló</value></data>
+  <data name="Reason_Busy" xml:space="preserve"><value>Espera a que termine lo que está en curso.</value></data>
+  <data name="Reason_TypeIp" xml:space="preserve"><value>Escribe la dirección de la PS3 (cuatro números separados por puntos, como 192.168.0.50).</value></data>
+  <data name="Reason_NotConnected" xml:space="preserve"><value>Primero conéctate con la PS3.</value></data>
+  <data name="Reason_QueueEmpty" xml:space="preserve"><value>Primero arrastra archivos a la cola.</value></data>
+  <data name="Reason_QueueRunning" xml:space="preserve"><value>Espera a que termine la cola o haz clic en Cancelar.</value></data>
+  <data name="Summary_Title" xml:space="preserve"><value>Resumen</value></data>
+  <data name="Summary_DoneTitle" xml:space="preserve"><value>Instalados ({0})</value></data>
+  <data name="Summary_FailedTitle" xml:space="preserve"><value>Con error ({0})</value></data>
+  <data name="Summary_NoReason" xml:space="preserve"><value>sin motivo indicado</value></data>
+  <data name="Summary_SkippedPrompt" xml:space="preserve"><value>{0} estuvo {1} minutos sin avanzar y se omitió. ¿Quieres volver a intentarlo?</value></data>
+  <data name="Summary_Yes" xml:space="preserve"><value>_Sí</value></data>
+  <data name="Summary_No" xml:space="preserve"><value>_No</value></data>
+  <data name="Summary_Requeued" xml:space="preserve"><value>Está otra vez en la cola. Haz clic en Volver a la cola y después en Enviar e instalar.</value></data>
+  <data name="Summary_LeftOut" xml:space="preserve"><value>Quedó fuera.</value></data>
+  <data name="Summary_Back" xml:space="preserve"><value>_Volver a la cola</value></data>
+  <data name="Summary_RefreshNote" xml:space="preserve"><value>La lista de juegos de la PS3 ya está actualizada; lo nuevo aparece en el menú XMB.</value></data>
+  <data name="Summary_UnconfirmedTitle" xml:space="preserve"><value>Enviados, con la instalación sin confirmar ({0})</value></data>
+  <data name="Summary_UnconfirmedNote" xml:space="preserve"><value>El archivo llegó a la PS3 y se pidió la instalación, pero el programa no pudo confirmar que se hiciera. Mira si aparece en la PS3. Si no aparece, instálalo desde allí: Package Manager, Install Package Files, Standard.</value></data>
+  <data name="Summary_NothingDone" xml:space="preserve"><value>Esta vez no se instaló nada nuevo en la PS3. El motivo de cada elemento está en esta pantalla.</value></data>
+  <data name="PartFailure_Space" xml:space="preserve"><value>falta espacio en la PS3: hay {0} GB libres y se necesitan {1} GB (el paquete y el juego instalado conviven durante un rato). Libera espacio y vuelve a intentarlo.</value></data>
+  <data name="PartFailure_SendIncomplete" xml:space="preserve"><value>el envío no llegó completo a la PS3. Vuelve a intentarlo; si se repite, cambia el modo de red inestable (márcalo si no lo estaba, desmárcalo si lo estaba). En ese modo, mira también si la PS3 muestra un aviso en la TV y ciérralo.</value></data>
+  <data name="PartFailure_Unreachable" xml:space="preserve"><value>se cortó la conexión con la PS3. Comprueba que esté encendida y en la red, y vuelve a intentarlo.</value></data>
+  <data name="PartFailure_FtpLogin" xml:space="preserve"><value>la PS3 rechazó el usuario o la contraseña del FTP. Revísalos en "FTP con contraseña", en la pantalla Conectar; si el FTP de tu webMAN no tiene contraseña, deja los dos campos vacíos.</value></data>
+  <data name="Connect_FtpTitle" xml:space="preserve"><value>FTP con contraseña (solo si configuraste una en webMAN)</value></data>
+  <data name="Connect_FtpHelp" xml:space="preserve"><value>La mayoría de las PS3 no usan contraseña en el FTP: en ese caso, deja esto en blanco. Windows guarda la contraseña cifrada, solo para tu cuenta en este PC.</value></data>
+  <data name="Connect_FtpUser" xml:space="preserve"><value>Usuario</value></data>
+  <data name="Connect_FtpPassword" xml:space="preserve"><value>Contraseña</value></data>
+  <data name="Connect_FtpSaved" xml:space="preserve"><value>Hay una contraseña guardada. Escribe otra para cambiarla, o borra el usuario para volver al FTP sin contraseña.</value></data>
+  <data name="PartFailure_LocalPort" xml:space="preserve"><value>este PC no pudo abrir el puerto por el que la PS3 descargaría el archivo (puede que lo use otro programa o que Windows lo haya bloqueado). Cierra otros programas de envío o desmarca el modo de red inestable, y vuelve a intentarlo.</value></data>
+  <data name="PartFailure_Refused" xml:space="preserve"><value>la PS3 respondió, pero rechazó el envío. Comprueba que webMAN MOD esté actualizado y vuelve a intentarlo; si se repite, desmarca el modo de red inestable.</value></data>
+  <data name="PartFailure_InstallRefused" xml:space="preserve"><value>el archivo llegó a la PS3, pero la consola rechazó la orden de instalarlo. Vuelve a intentarlo; si se repite, instálalo desde la propia PS3, en Package Manager, Install Package Files.</value></data>
+  <data name="PartFailure_Stalled" xml:space="preserve"><value>la instalación dejó de avanzar.</value></data>
+  <data name="PartFailure_Unexpected" xml:space="preserve"><value>error inesperado durante el envío. Los detalles quedaron en el registro de errores.</value></data>
+  <data name="Main_Themes" xml:space="preserve"><value>Temas</value></data>
+  <data name="Themes_Title" xml:space="preserve"><value>Temas de ThemeLab PS</value></data>
+  <data name="Themes_Intro" xml:space="preserve"><value>Temas de PS3 del catálogo de ThemeLab PS, con el autor y la licencia de cada uno. La lista se lee del sitio de ThemeLab PS al abrir esta pantalla, así que los temas nuevos aparecen aquí solos. Cuando haces clic en enviar, PS3 Kit descarga el tema, comprueba el tamaño y la suma de verificación que publica el catálogo y pone el archivo en la cola; nada de lo descargado se abre en este PC.</value></data>
+  <data name="Themes_Refresh" xml:space="preserve"><value>Actualizar la lista</value></data>
+  <data name="Themes_Loading" xml:space="preserve"><value>Leyendo el catálogo de ThemeLab PS…</value></data>
+  <data name="Themes_Empty" xml:space="preserve"><value>Por ahora, el catálogo no tiene ningún tema de PS3 que PS3 Kit pueda mostrar.</value></data>
+  <data name="Themes_Offline" xml:space="preserve"><value>El sitio de ThemeLab PS no responde. Comprueba la conexión a internet del PC y haz clic en Actualizar la lista. El resto del programa sigue funcionando.</value></data>
+  <data name="Themes_NotFound" xml:space="preserve"><value>No se encontró el catálogo de ThemeLab PS en la dirección esperada; puede que el sitio esté caído. El resto del programa sigue funcionando.</value></data>
+  <data name="Themes_Unreadable" xml:space="preserve"><value>El sitio de ThemeLab PS respondió con algo que no es el catálogo de temas. Vuelve a intentarlo más tarde.</value></data>
+  <data name="Themes_NewerFormat" xml:space="preserve"><value>El catálogo de ThemeLab PS cambió de formato y esta versión de PS3 Kit no sabe leer el nuevo. Descarga la versión más reciente de PS3 Kit.</value></data>
+  <data name="Themes_NoSource" xml:space="preserve"><value>En la demostración, PS3 Kit no usa internet, así que la lista de temas no se carga.</value></data>
+  <data name="Themes_Credit" xml:space="preserve"><value>Autor: {0} — Licencia: {1}</value></data>
+  <data name="Themes_CreditVersion" xml:space="preserve"><value>Autor: {0} — Licencia: {1} — Versión {2}</value></data>
+  <data name="Themes_Unknown" xml:space="preserve"><value>sin información</value></data>
+  <data name="Themes_PreviewName" xml:space="preserve"><value>Vista previa del tema {0}</value></data>
+  <data name="Themes_Send" xml:space="preserve"><value>Enviar a la PS3</value></data>
+  <data name="Themes_OpenPage" xml:space="preserve"><value>Ver en el sitio</value></data>
+  <data name="Themes_Downloading" xml:space="preserve"><value>Descargando y comprobando…</value></data>
+  <data name="Themes_Queued" xml:space="preserve"><value>{0} pasó la comprobación y está en la cola. Haz clic en Enviar e instalar en la pantalla de la cola; en el resumen aparece el botón para aplicar el tema.</value></data>
+  <data name="Themes_Mismatch" xml:space="preserve"><value>Rechazado: {0}. El archivo descargado se borró. Vuelve a intentarlo; si se repite, no lo envíes y avisa a ThemeLab PS.</value></data>
+  <data name="Themes_DownloadFailed" xml:space="preserve"><value>La descarga no terminó (se cortó internet o la carpeta no aceptó el archivo). No quedó nada a medias; vuelve a intentarlo.</value></data>
+  <data name="Programs_PickOdd" xml:space="preserve"><value>El archivo elegido ({0}) no tiene el nombre con el que el autor publica {1}. Puede ser otro programa, o el mismo con el nombre cambiado. ¿Ponerlo en la cola de todos modos?</value></data>
+  <data name="Tray_QueueDoneTitle" xml:space="preserve"><value>La cola de envío terminó</value></data>
+  <data name="Tray_QueueDoneText" xml:space="preserve"><value>Completados: {0} — Sin confirmar: {1} — Con error: {2} — Omitidos: {3}</value></data>
+  <data name="Tools_BuildTitle" xml:space="preserve"><value>Crear una ISO a partir de una carpeta de juego</value></data>
+  <data name="Tools_BuildNote" xml:space="preserve"><value>Reúne una carpeta de juego de PS3 (la que contiene PS3_GAME) en un único archivo .iso, que PS3 Kit envía y webMAN monta. La carpeta no se modifica y no se descifra nada. La actualización del sistema que viene en el disco (PS3_UPDATE) no se incluye. Función en pruebas: conserva la carpeta original hasta ver que la imagen se abre en la PS3.</value></data>
+  <data name="Tools_BuildButton" xml:space="preserve"><value>Elegir la carpeta y el destino…</value></data>
+  <data name="Tools_BuildCancelName" xml:space="preserve"><value>Detener la creación de la imagen</value></data>
+  <data name="Tools_PickGameFolderTitle" xml:space="preserve"><value>Elige la carpeta del juego (la que contiene PS3_GAME)</value></data>
+  <data name="Tools_PickIsoTargetTitle" xml:space="preserve"><value>Elige dónde guardar el archivo .iso</value></data>
+  <data name="Tools_BuildReading" xml:space="preserve"><value>Leyendo la carpeta {0}…</value></data>
+  <data name="Tools_Building" xml:space="preserve"><value>Creando la imagen de "{0}": {1} archivos, {2}.</value></data>
+  <data name="Tools_Built" xml:space="preserve"><value>Imagen creada en {0} ({1}). Para enviarla a la PS3, arrastra ese archivo a la cola de envío.</value></data>
+  <data name="Tools_BuildSkippedUpdate" xml:space="preserve"><value>Los archivos de PS3_UPDATE no se incluyeron.</value></data>
+  <data name="Tools_BuildTargetExists" xml:space="preserve"><value>Ya existe un archivo en {0}. No se guardó nada; elige otro lugar o quita ese archivo.</value></data>
+  <data name="Tools_BuildCancelled" xml:space="preserve"><value>Detenido, como pediste. El archivo incompleto se borró.</value></data>
+  <data name="Tools_BuildNotAGame" xml:space="preserve"><value>{0} no es una carpeta de juego de PS3: falta PS3_GAME\PARAM.SFO con el identificador del juego. Elige la carpeta que contiene PS3_GAME.</value></data>
+  <data name="Tools_BuildNameTooLong" xml:space="preserve"><value>Este nombre es demasiado largo para una imagen de disco: {0}</value></data>
+  <data name="Tools_BuildChanged" xml:space="preserve"><value>Un archivo cambió mientras se creaba la imagen: {0}. No se guardó nada; vuelve a intentarlo cuando nada esté usando la carpeta.</value></data>
+  <data name="Tools_BuildFailed" xml:space="preserve"><value>La creación de la imagen se detuvo: {0}</value></data>
+  <data name="Update_Text" xml:space="preserve"><value>Ya salió PS3 Kit {0}. Estás usando la {1}.</value></data>
+  <data name="Update_Open" xml:space="preserve"><value>Ver la versión nueva</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Ahora no</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Avisarme al abrir si hay una versión nueva de PS3 Kit</value></data>
+  <data name="Reason_ReadingFiles" xml:space="preserve"><value>Leyendo los archivos elegidos…</value></data>
+  <data name="Reason_SaveCopying" xml:space="preserve"><value>Espera a que termine la copia de la partida, en la pantalla Partidas.</value></data>
+  <data name="Console_SaveCopying" xml:space="preserve"><value>Se está copiando una partida: reiniciar o apagar ahora cortaría la copia.</value></data>
+  <data name="Close_SaveCopying" xml:space="preserve"><value>Todavía se está copiando una partida. Si cierras ahora, la copia se corta a la mitad; si la estabas devolviendo a la PS3, puede quedar incompleta en la consola.
+
+¿Cerrar de todos modos?</value></data>
+  <data name="Close_ToolWriting" xml:space="preserve"><value>Todavía se está creando o extrayendo una ISO. Si cierras ahora, lo que ya se escribió queda a medias y no sirve.
+
+¿Cerrar de todos modos?</value></data>
+  <data name="Queue_TakesNothingNow" xml:space="preserve"><value>{0} se descargó y pasó la comprobación, pero no entró en la cola porque está en marcha. Espera a que termine y haz clic otra vez.</value></data>
+  <data name="Programs_PickedNotTaken" xml:space="preserve"><value>El archivo no entró en la cola porque está en marcha. Espera a que termine y vuelve a elegirlo.</value></data>
+  <data name="Library_ReadFailed" xml:space="preserve"><value>No se pudo armar la lista de lo que hay en la PS3. Los detalles quedaron en el registro de errores. Haz clic en Volver a leer.</value></data>
+  <data name="Tools_BuildLink" xml:space="preserve"><value>La carpeta tiene un acceso directo, o un archivo que solo está en la nube, y la imagen saldría sin él: {0}. Cámbialo por el archivo real y vuelve a intentarlo.</value></data>
+  <data name="Tools_BuildMissingPart" xml:space="preserve"><value>Falta una parte de un archivo dividido (.66600, .66601…). A este le falta la anterior: {0}</value></data>
+  <data name="PartFailure_LocalFile" xml:space="preserve"><value>no se pudo leer el archivo en este PC. Comprueba que siga en su lugar y que no lo esté usando otro programa, y vuelve a intentarlo.</value></data>
+  <data name="Kind_Rom" xml:space="preserve"><value>ROM</value></data>
+  <data name="Library_Roms" xml:space="preserve"><value>ROMs</value></data>
+  <data name="Connect_CardTitle" xml:space="preserve"><value>Adaptador de red para comunicarse con la PS3</value></data>
+  <data name="Connect_CardHelp" xml:space="preserve"><value>Déjalo en Automático. Elige un adaptador solo si tienes una VPN o un adaptador virtual activo y la PS3 no aparece.</value></data>
+  <data name="Connect_CardAuto" xml:space="preserve"><value>Automático (recomendado)</value></data>
+  <data name="Connect_CardLine" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Connect_CardVirtualLine" xml:space="preserve"><value>{0} ({1}), adaptador virtual</value></data>
+  <data name="Connect_CardMissing" xml:space="preserve"><value>El adaptador que elegiste no está conectado ahora. El programa está usando el modo automático.</value></data>
+  <data name="Connect_DirectTitle" xml:space="preserve"><value>Cable directo a la PS3</value></data>
+  <data name="Connect_DirectSteps" xml:space="preserve"><value>El cable del adaptador "{0}" está conectado a algo que no le da una dirección al PC, como pasa cuando la PS3 se conecta directamente. Si es tu caso, no hay que cambiar nada en Windows; solo tienes que darle una dirección a la PS3:
+
+1. En la PS3: Ajustes &gt; Ajustes de red &gt; Ajustes de conexión a Internet &gt; Personalizados &gt; Por cable &gt; Detección automática.
+2. En Ajuste de dirección IP, elige Manual y completa:
+   Dirección IP: {1}
+   Máscara de subred: {2}
+   Router predeterminado y DNS principal: {3}
+3. Deja el resto como está y guarda. La prueba de conexión a internet va a fallar, y es normal: la PS3 queda conectada solo al PC.
+4. Vuelve aquí y haz clic en Buscar PS3.
+
+Para que la PS3 vuelva al router, repite el paso 1 y elige Fáciles.</value></data>
+</root>

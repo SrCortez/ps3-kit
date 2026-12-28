@@ -12,14 +12,23 @@
             <TextBlock Text="{x:Static app:Strings.App_Title}" Style="{StaticResource PageTitle}" AutomationProperties.HeadingLevel="Level1" />
             <TextBlock Text="{Binding VersionText}" Style="{StaticResource Muted}" />
         </StackPanel>
-        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <Button x:Name="CloseButton" DockPanel.Dock="Right" Content="{x:Static app:Strings.About_Close}" Style="{StaticResource PrimaryButton}"
                     IsDefault="True" IsCancel="True" Click="OnClose" />
-            <Button DockPanel.Dock="Left" HorizontalAlignment="Left" Content="{x:Static app:Strings.About_ShowLicense}" Command="{Binding ShowLicensesCommand}" />
-            <Button DockPanel.Dock="Left" HorizontalAlignment="Left" Margin="8,0,0,0" Content="{x:Static app:Strings.About_SwitchLanguage}" Command="{Binding SwitchLanguageCommand}"
-                    Visibility="{Binding CanSwitchLanguage, Converter={StaticResource BoolToVisible}}" />
-            <TextBlock Text="{Binding LanguageNote}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0" AutomationProperties.LiveSetting="Polite" />
+            <Button DockPanel.Dock="Left" HorizontalAlignment="Left" VerticalAlignment="Center" Content="{x:Static app:Strings.About_ShowLicense}" Command="{Binding ShowLicensesCommand}" />
+            <ItemsControl ItemsSource="{Binding OtherLanguages}" Focusable="False" VerticalAlignment="Center">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Margin="8,0,0,0" Content="{Binding Label}" CommandParameter="{Binding Code}"
+                                Command="{Binding DataContext.SwitchLanguageCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </DockPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding LanguageNote}" TextWrapping="Wrap" Margin="0,12,0,0" AutomationProperties.LiveSetting="Polite" />
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="True">
             <StackPanel Margin="0,0,10,0">
                 <TextBlock Text="{x:Static app:Strings.About_Free}" TextWrapping="Wrap" Margin="0,0,0,4" />

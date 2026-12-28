@@ -34,6 +34,8 @@ public class DemoTests
         {
             Language.Apply(Language.English);
             Assert.Equal(["Sample Game", "Stuck Game", "Blue Theme"], DemoNetwork.SampleItems().Select(i => i.Title).Distinct());
+            Language.Apply(Language.Spanish);
+            Assert.Equal(["Juego de ejemplo", "Juego atascado", "Tema azul"], DemoNetwork.SampleItems().Select(i => i.Title).Distinct());
         }
         finally { Language.Apply(Language.Portuguese); }
         Assert.Equal(["Jogo de Exemplo", "Jogo Travado", "Tema Azul"], DemoNetwork.SampleItems().Select(i => i.Title).Distinct());

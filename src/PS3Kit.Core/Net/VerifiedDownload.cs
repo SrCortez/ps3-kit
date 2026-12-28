@@ -42,7 +42,7 @@ public static class VerifiedDownload
             stalled.CancelAfter(idle);
             HttpResponseMessage answer;
             try { answer = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, stalled.Token); }
-            catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new IOException(Say.In("o site não respondeu", "the site did not answer")); }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new IOException(Say.In("o site não respondeu", "the site did not answer", "el sitio no respondió")); }
             using var response = answer;
             response.EnsureSuccessStatusCode();
             using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
@@ -58,20 +58,20 @@ public static class VerifiedDownload
                     try { read = await input.ReadAsync(buffer, stalled.Token); }
                     catch (OperationCanceledException) when (!ct.IsCancellationRequested)
                     {
-                        throw new IOException(Say.In("o download parou de receber dados", "the download stopped receiving data"));
+                        throw new IOException(Say.In("o download parou de receber dados", "the download stopped receiving data", "la descarga dejó de recibir datos"));
                     }
                     if (read <= 0) break;
                     total += read;
                     // Mais do que o anunciado: para já, sem encher o disco.
-                    if (total > size) throw new DownloadMismatchException(Say.In("o arquivo é maior do que o anunciado", "the file is larger than announced"));
+                    if (total > size) throw new DownloadMismatchException(Say.In("o arquivo é maior do que o anunciado", "the file is larger than announced", "el archivo es más grande de lo anunciado"));
                     sha.AppendData(buffer, 0, read);
                     await output.WriteAsync(buffer.AsMemory(0, read), ct);
                     progress?.Report((double)total / size);
                 }
             }
-            if (total != size) throw new DownloadMismatchException(Say.In("o arquivo chegou incompleto", "the file arrived incomplete"));
+            if (total != size) throw new DownloadMismatchException(Say.In("o arquivo chegou incompleto", "the file arrived incomplete", "el archivo llegó incompleto"));
             if (!string.Equals(Convert.ToHexStringLower(sha.GetHashAndReset()), sha256, StringComparison.Ordinal))
-                throw new DownloadMismatchException(Say.In("a soma do arquivo baixado não confere com a publicada", "the checksum of the downloaded file does not match the published one"));
+                throw new DownloadMismatchException(Say.In("a soma do arquivo baixado não confere com a publicada", "the checksum of the downloaded file does not match the published one", "la suma de verificación del archivo descargado no coincide con la publicada"));
             File.Move(part, final, overwrite: true);
             ok = true;
             return final;
