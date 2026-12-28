@@ -3,6 +3,16 @@
 As mudanças de cada versão, a mais nova primeiro. O número da versão fica num lugar só: `Directory.Build.props`. A
 janela **Sobre** mostra esse número.
 
+## [0.5.3] — versão de testes
+
+- **Tempo restante:** quando a instalação demora mais que o previsto, ou a rede cai e o programa espera o PS3, a previsão
+  some em vez de mostrar "cerca de 1 s" ou um número parado. Com medições espaçadas, uma velocidade em queda não passa
+  mais por estável.
+- **Contraste:** links, texto de sucesso e contorno dos campos de digitar e de escolher ficaram mais escuros, para serem
+  lidos e vistos com mais facilidade.
+- **Modo demonstração:** não grava mais nada no registro de envios de verdade, abre sempre com a fila de exemplo limpa,
+  guarda a troca de idioma, mostra os nomes de exemplo no idioma do programa e calcula o tempo restante no ritmo dele.
+
 ## [0.5.2] — versão de testes
 
 - **Aviso de versão nova em inglês:** com o programa em inglês, o botão da faixa abre a página Update do site em inglês,

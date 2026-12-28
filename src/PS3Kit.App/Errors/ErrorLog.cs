@@ -19,7 +19,7 @@ public sealed class ErrorLog(string folder)
     public static ErrorLog Default => _override ?? DefaultLog.Value;
 
     /// <summary>Tests point the shared record at a folder of their own, so they never write to the real one.</summary>
-    internal static void UseFolderForTests(string folder) => _override = new ErrorLog(folder);
+    internal static void UseFolder(string folder) => _override = new ErrorLog(folder);
 
     public string Folder { get; } = folder;
 

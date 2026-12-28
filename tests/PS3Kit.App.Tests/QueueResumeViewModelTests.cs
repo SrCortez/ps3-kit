@@ -18,8 +18,8 @@ public sealed class QueueResumeViewModelTests : IDisposable
     public QueueResumeViewModelTests()
     {
         SynchronizationContext.SetSynchronizationContext(null);
-        PS3Kit.App.Errors.SendLog.UseFolderForTests(_dir);
-        PS3Kit.App.Errors.ErrorLog.UseFolderForTests(_dir);
+        PS3Kit.App.Errors.SendLog.UseFolder(_dir);
+        PS3Kit.App.Errors.ErrorLog.UseFolder(_dir);
         Directory.CreateDirectory(_dir);
         _journal = new QueueJournal(Path.Combine(_dir, "fila.json"));
     }

@@ -9,6 +9,10 @@
     <SolidColorBrush x:Key="BrushOutline" Color="Transparent" />
     <SolidColorBrush x:Key="BrushAccent" Color="#2F6FEB" />
     <SolidColorBrush x:Key="BrushAccentHover" Color="#2559C4" />
+    <!-- Links are small text on grey or on the soft blue: the accent itself stays under 4.5:1 there. -->
+    <SolidColorBrush x:Key="BrushLink" Color="#2559C4" />
+    <!-- The edge of what is typed in or chosen from, and the scroll thumb: 3:1 on every background. -->
+    <SolidColorBrush x:Key="BrushInputBorder" Color="#7D8595" />
     <SolidColorBrush x:Key="BrushAccentSoft" Color="#E8F0FE" />
     <SolidColorBrush x:Key="BrushOnAccentSoft" Color="#1F2430" />
     <SolidColorBrush x:Key="BrushSelectionOutline" Color="Transparent" />
@@ -26,7 +30,7 @@
     <SolidColorBrush x:Key="BrushErrorBackground" Color="#FDECEA" />
     <SolidColorBrush x:Key="BrushWarning" Color="#7A4F00" />
     <SolidColorBrush x:Key="BrushWarningBackground" Color="#FFF4D6" />
-    <SolidColorBrush x:Key="BrushSuccess" Color="#1B7F3B" />
+    <SolidColorBrush x:Key="BrushSuccess" Color="#187237" />
     <SolidColorBrush x:Key="BrushSuccessBackground" Color="#E6F4EA" />
     <SolidColorBrush x:Key="BrushInfo" Color="#1F4FB0" />
     <SolidColorBrush x:Key="BrushInfoBackground" Color="#E8F0FE" />

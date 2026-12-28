@@ -18,8 +18,8 @@ public sealed class QueueEndTests : IDisposable
         SynchronizationContext.SetSynchronizationContext(null);
         Directory.CreateDirectory(_dir);
         _net.Web.Finishes = true;
-        PS3Kit.App.Errors.SendLog.UseFolderForTests(_dir);
-        PS3Kit.App.Errors.ErrorLog.UseFolderForTests(_dir);
+        PS3Kit.App.Errors.SendLog.UseFolder(_dir);
+        PS3Kit.App.Errors.ErrorLog.UseFolder(_dir);
     }
 
     public void Dispose()

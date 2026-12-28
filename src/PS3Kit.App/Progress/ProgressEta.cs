@@ -55,6 +55,7 @@ public sealed class ProgressEta(Func<TimeSpan> clock)
         {
             _lastAt = now;
             _lastDone = done;
+            _first = now;   // measuring starts over, and so does the wait before the first promise
             _speed = null;
             _history.Clear();
             return;
@@ -67,7 +68,9 @@ public sealed class ProgressEta(Func<TimeSpan> clock)
         _lastAt = now;
         _lastDone = done;
         _history.Add((now, _speed.Value));
-        _history.RemoveAll(h => now - h.At > StableWindow);
+        // The sample before this one always stays: with reports further apart than the window, one speed alone would pass
+        // for a stable one.
+        while (_history.Count > 2 && now - _history[0].At > StableWindow) _history.RemoveAt(0);
     }
 
     /// <summary>Units per second, smoothed; null until a speed was measured.</summary>
@@ -77,7 +80,7 @@ public sealed class ProgressEta(Func<TimeSpan> clock)
     {
         get
         {
-            if (_history.Count == 0) return false;
+            if (_history.Count < 2) return false;
             var max = _history.Max(h => h.Speed);
             var min = _history.Min(h => h.Speed);
             return max > 0 && (max - min) / max < StableWithin;

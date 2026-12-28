@@ -24,8 +24,8 @@ public sealed class SendLog(string folder)
 
     public static SendLog Default => _override ?? DefaultLog.Value;
 
-    /// <summary>Tests point the shared record at a folder of their own.</summary>
-    internal static void UseFolderForTests(string folder) => _override = new SendLog(folder);
+    /// <summary>The demo and the tests point the shared record at a folder of their own.</summary>
+    internal static void UseFolder(string folder) => _override = new SendLog(folder);
 
     public string Path => System.IO.Path.Combine(folder, FileName);
 

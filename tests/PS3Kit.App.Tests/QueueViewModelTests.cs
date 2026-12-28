@@ -24,8 +24,8 @@ public sealed class QueueViewModelTests : IDisposable
         // The view model posts screen updates to the context it starts on; the tests run them inline.
         SynchronizationContext.SetSynchronizationContext(null);
         // The records go to the test folder, never to the real ones of whoever runs the tests.
-        PS3Kit.App.Errors.SendLog.UseFolderForTests(_dir);
-        PS3Kit.App.Errors.ErrorLog.UseFolderForTests(_dir);
+        PS3Kit.App.Errors.SendLog.UseFolder(_dir);
+        PS3Kit.App.Errors.ErrorLog.UseFolder(_dir);
     }
 
     public void Dispose()

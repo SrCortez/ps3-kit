@@ -24,6 +24,8 @@ public sealed class DemoNetwork : IPs3Network
 
     public IClock Clock => _clock;
 
+    public double TimeScale => Speed;
+
     public async Task<IReadOnlyList<FoundPs3>> ScanAsync(CancellationToken ct)
     {
         await Task.Delay(TimeSpan.FromSeconds(1), ct);
@@ -45,12 +47,16 @@ public sealed class DemoNetwork : IPs3Network
     {
         const long Gb = 1024L * 1024 * 1024;
         const string Folder = @"C:\Demo\";
+        var english = Language.Current == Language.English;
+        var game = english ? "Sample Game" : "Jogo de Exemplo";
+        var stuck = english ? "Stuck Game" : "Jogo Travado";
+        var theme = english ? "Blue Theme" : "Tema Azul";
         return
         [
-            new(Folder + "1 - Jogo de Exemplo.pkg", ItemKind.Package, "EP0000-DEMO00001_00-0000000000000001", "Jogo de Exemplo", 1, 3 * Gb / 2, ItemClassifier.PackageDir),
-            new(Folder + "2 - Jogo de Exemplo.pkg", ItemKind.Package, "EP0000-DEMO00001_00-0000000000000001", "Jogo de Exemplo", 2, 6 * Gb / 5, ItemClassifier.PackageDir),
-            new(Folder + "Jogo Travado.pkg", ItemKind.Package, "EP0000-DEMO00002_00-0000000000000002", "Jogo Travado", 1, 4 * Gb / 5, ItemClassifier.PackageDir),
-            new(Folder + "Tema Azul.p3t", ItemKind.Theme, "Tema Azul", "Tema Azul", 1, 12L * 1024 * 1024, ItemClassifier.ThemeDir),
+            new(Folder + $"1 - {game}.pkg", ItemKind.Package, "EP0000-DEMO00001_00-0000000000000001", game, 1, 3 * Gb / 2, ItemClassifier.PackageDir),
+            new(Folder + $"2 - {game}.pkg", ItemKind.Package, "EP0000-DEMO00001_00-0000000000000001", game, 2, 6 * Gb / 5, ItemClassifier.PackageDir),
+            new(Folder + $"{stuck}.pkg", ItemKind.Package, "EP0000-DEMO00002_00-0000000000000002", stuck, 1, 4 * Gb / 5, ItemClassifier.PackageDir),
+            new(Folder + $"{theme}.p3t", ItemKind.Theme, theme, theme, 1, 12L * 1024 * 1024, ItemClassifier.ThemeDir),
         ];
     }
 
@@ -64,7 +70,7 @@ public sealed class DemoNetwork : IPs3Network
         public Task Delay(TimeSpan delay, CancellationToken ct) => Task.Delay(delay / speed, ct);
     }
 
-    /// <summary>webMAN of the demo: a sent package vanishes two minutes after "install", except the one named "Travado".</summary>
+    /// <summary>webMAN of the demo: a sent package vanishes two minutes after "install", except the one that stands still.</summary>
     private sealed class FakeWebMan(IClock clock) : IWebMan
     {
         private readonly object _gate = new();
@@ -86,7 +92,7 @@ public sealed class DemoNetwork : IPs3Network
             foreach (var (path, started) in _installs.ToList())
             {
                 var name = Path.GetFileName(path);
-                if (name.Contains("Travado", StringComparison.Ordinal) || clock.Now - started < TimeSpan.FromMinutes(2)) continue;
+                if (name is "Jogo Travado.pkg" or "Stuck Game.pkg" || clock.Now - started < TimeSpan.FromMinutes(2)) continue;
                 _packages.Remove(name);
                 _installs.Remove(path);
             }
@@ -126,7 +132,15 @@ public sealed class DemoNetwork : IPs3Network
             }
         }
         public Task RefreshAsync(CancellationToken ct) => Task.CompletedTask;
-        public Task DeleteAsync(string remotePath, CancellationToken ct) => Task.CompletedTask;
+        public Task DeleteAsync(string remotePath, CancellationToken ct)
+        {
+            lock (_gate)
+            {
+                _installs.Remove(remotePath);
+                if (_packages.Remove(Path.GetFileName(remotePath), out var size)) _freeGb += size / (1024d * 1024 * 1024);
+            }
+            return Task.CompletedTask;
+        }
     }
 
     /// <summary>Sends nothing: the size grows at <c>mbps</c> MB/s of demo time.</summary>

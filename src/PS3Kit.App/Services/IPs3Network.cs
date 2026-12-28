@@ -35,6 +35,9 @@ public interface IPs3Network
 {
     IClock Clock { get; }
 
+    /// <summary>How many times faster than the wall clock this network runs: 1, except in the demo.</summary>
+    double TimeScale => 1;
+
     /// <summary>The network cards that are on, for the person to choose one; empty where there is nothing to choose (the demo).</summary>
     IReadOnlyList<NetworkCard> Cards() => [];
 

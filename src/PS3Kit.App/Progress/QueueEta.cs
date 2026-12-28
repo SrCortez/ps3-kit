@@ -84,7 +84,10 @@ public sealed class QueueEta
         p.Ended = true;
     }
 
-    /// <summary>Null while there is something to send and the send speed is not known yet.</summary>
+    /// <summary>
+    /// Null while there is something to send and the send speed is not known yet, and when an install is taking longer than
+    /// estimated: nothing says how much longer, and counting it as zero would promise "about 1 s" for minutes.
+    /// </summary>
     public TimeSpan? Remaining
     {
         get
@@ -99,7 +102,12 @@ public sealed class QueueEta
             {
                 if (p.Ended || !p.Installs) continue;
                 var whole = InstallEstimate(p.Bytes);
-                seconds += p.InstallStartedAt is { } at ? Math.Max(0, whole - (_clock() - at).TotalSeconds) : whole;
+                if (p.InstallStartedAt is { } at)
+                {
+                    whole -= (_clock() - at).TotalSeconds;
+                    if (whole <= 0) return null;
+                }
+                seconds += whole;
             }
             return TimeSpan.FromSeconds(seconds);
         }

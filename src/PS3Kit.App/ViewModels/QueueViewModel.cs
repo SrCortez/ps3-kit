@@ -460,7 +460,7 @@ public sealed partial class QueueViewModel : ObservableObject
         long doneBytes = 0;
         var index = items.Select((item, i) => (item, i)).ToDictionary(x => x.item, x => x.i);
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        var eta = new QueueEta(() => watch.Elapsed, items.Select(i => (i.SizeBytes, i.Kind == ItemKind.Package)).ToList());
+        var eta = new QueueEta(() => watch.Elapsed * _net.TimeScale, items.Select(i => (i.SizeBytes, i.Kind == ItemKind.Package)).ToList());
         void ShowRemaining()
         {
             TimeSpan? left;
@@ -571,7 +571,9 @@ public sealed partial class QueueViewModel : ObservableObject
                 operation.Report(sent, totalBytes);
                 if (timing.TryGetValue(item, out var t) && p.BytesPerSecond > 0) timing[item] = t with { Speed = p.BytesPerSecond };
                 lock (eta) eta.SendProgress(index[item], p.Sent);
-                ShowRemaining();
+                // Waiting for the PS3 to come back: nobody knows for how long.
+                if (p.Waiting) RemainingText = null;
+                else ShowRemaining();
             });
 
             skipped = await queue.RunAsync(work, _cts.Token);

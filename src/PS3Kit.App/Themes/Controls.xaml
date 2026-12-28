@@ -154,7 +154,7 @@
         </Style.Triggers>
     </Style>
     <Style x:Key="LinkButton" TargetType="Button">
-        <Setter Property="Foreground" Value="{DynamicResource BrushAccent}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrushLink}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
         <Setter Property="Template">
@@ -241,7 +241,7 @@
     <Style TargetType="TextBox">
         <Setter Property="Foreground" Value="{DynamicResource BrushText}" />
         <Setter Property="Background" Value="{DynamicResource BrushSurface}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrushInputBorder}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="4,3" />
         <Setter Property="CaretBrush" Value="{DynamicResource BrushText}" />
@@ -300,7 +300,7 @@
     <Style TargetType="ComboBox">
         <Setter Property="Foreground" Value="{DynamicResource BrushText}" />
         <Setter Property="Background" Value="{DynamicResource BrushSurface}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrushInputBorder}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="8,1,4,1" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
@@ -551,7 +551,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
-                    <Border x:Name="Bd" Margin="2" CornerRadius="4" Background="{DynamicResource BrushDisabled}"
+                    <Border x:Name="Bd" Margin="2" CornerRadius="4" Background="{DynamicResource BrushInputBorder}"
                             BorderBrush="{DynamicResource BrushOutline}" BorderThickness="1" />
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">

@@ -9,6 +9,8 @@
     <x:Static x:Key="BrushOutline" Member="SystemColors.WindowTextBrush" />
     <x:Static x:Key="BrushAccent" Member="SystemColors.HotTrackBrush" />
     <x:Static x:Key="BrushAccentHover" Member="SystemColors.HotTrackBrush" />
+    <x:Static x:Key="BrushLink" Member="SystemColors.HotTrackBrush" />
+    <x:Static x:Key="BrushInputBorder" Member="SystemColors.WindowTextBrush" />
     <x:Static x:Key="BrushAccentSoft" Member="SystemColors.WindowBrush" />
     <x:Static x:Key="BrushSelectionOutline" Member="SystemColors.HotTrackBrush" />
     <x:Static x:Key="BrushOnAccentSoft" Member="SystemColors.WindowTextBrush" />

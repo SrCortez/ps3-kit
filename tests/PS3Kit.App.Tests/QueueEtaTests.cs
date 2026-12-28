@@ -69,8 +69,8 @@ public class QueueEtaTests
         _now += TimeSpan.FromSeconds(100);
         Assert.Equal(atStart.TotalSeconds - 100, eta.Remaining!.Value.TotalSeconds, 0);
 
-        _now += TimeSpan.FromHours(1);   // longer than estimated: never negative
-        Assert.Equal(TimeSpan.Zero, eta.Remaining!.Value);
+        _now += TimeSpan.FromHours(1);   // longer than estimated: nothing is promised, instead of "about 1 s" for minutes
+        Assert.Null(eta.Remaining);
     }
 
     [Fact]
@@ -101,6 +101,34 @@ public class QueueEtaTests
         Send(eta, 0, 0, 100 * Mb);
         eta.InstallStarted(0);
         Assert.Equal(QueueEta.SmallInstall, eta.Remaining!.Value);
+    }
+
+    [Fact]
+    public void SparseReports_ASpeedThatIsFalling_IsNotStable()
+    {
+        var now = TimeSpan.Zero;
+        var eta = new ProgressEta(() => now);
+        eta.Report(0, 1000 * Mb);
+        for (var i = 1; i <= 5; i++) { now += TimeSpan.FromSeconds(3); eta.Report(i * 30 * Mb, 1000 * Mb); }
+        Assert.Equal(85, eta.Remaining!.Value.TotalSeconds, 0);   // 850 MB at 10 MB/s: reports 3 s apart are enough
+        now += TimeSpan.FromSeconds(3);
+        eta.Report(150 * Mb, 1000 * Mb);   // nothing went out
+        Assert.Null(eta.Remaining);
+    }
+
+    [Fact]
+    public void Restart_WaitsAgainBeforePromising()
+    {
+        var now = TimeSpan.Zero;
+        var eta = new ProgressEta(() => now);
+        for (var i = 0; i <= 10; i++) { eta.Report(i * 10 * Mb, 1000 * Mb); now += TimeSpan.FromSeconds(1); }
+        Assert.NotNull(eta.Remaining);
+        eta.Report(0, 1000 * Mb);
+        now += TimeSpan.FromSeconds(1); eta.Report(10 * Mb, 1000 * Mb);
+        now += TimeSpan.FromSeconds(1); eta.Report(20 * Mb, 1000 * Mb);
+        Assert.Null(eta.Remaining);
+        now += TimeSpan.FromSeconds(1); eta.Report(30 * Mb, 1000 * Mb);
+        Assert.Equal(97, eta.Remaining!.Value.TotalSeconds, 0);
     }
 
     [Fact]

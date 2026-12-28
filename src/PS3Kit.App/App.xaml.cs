@@ -31,7 +31,9 @@ public partial class App : Application
     {
         var demo = IsDemo(e.Args);
         // Before the first text is shown, even the "already open" notice.
-        PS3Kit.App.Language.Apply(PS3Kit.App.Language.FromArgs(e.Args) ?? new AppConfig(AppPaths.Config).LoadLanguage());
+        PS3Kit.App.Language.Apply(PS3Kit.App.Language.FromArgs(e.Args)
+            ?? (demo ? new AppConfig(Path.Combine(DemoFiles.Folder, "config.json")).LoadLanguage() : null) ?? new AppConfig(AppPaths.Config).LoadLanguage());
+        if (demo) DemoFiles.Prepare(DemoFiles.Folder);
         if (!demo)
         {
             _singleInstance = new Mutex(initiallyOwned: true, @"Local\PS3Kit.SingleInstance", out bool createdNew);
@@ -57,7 +59,7 @@ public partial class App : Application
         };
 
         // The demo keeps its own files apart, so it never touches the real record of what was sent.
-        var dataDir = demo ? Path.Combine(Path.GetTempPath(), "PS3Kit-demo") : AppPaths.DataDir;
+        var dataDir = demo ? DemoFiles.Folder : AppPaths.DataDir;
         var registry = new SentRegistry(demo ? Path.Combine(dataDir, "enviados.json") : AppPaths.SentRegistry);
         var config = new AppConfig(demo ? Path.Combine(dataDir, "config.json") : AppPaths.Config);
         // WebManClient applies its own timeout to each call; the HttpClient must not cut a long refresh short.
